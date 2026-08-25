@@ -48,16 +48,12 @@ export const footerNav = {
   shop: [
     { title: "All Fabrics", href: "/shop" },
     { title: "Pre-Order", href: "/preorder" },
-    { title: "New Arrivals", href: "/collections/new-arrivals" },
-    { title: "Stone & Beaded Lace", href: "/collections/stone-lace" },
-    { title: "Wedding Collection", href: "/collections/wedding" },
     { title: "Wishlist", href: "/wishlist" },
   ],
   house: [
     { title: "Our Story", href: "/about" },
     { title: "Services", href: "/services" },
-    { title: "Gallery", href: "/gallery" },
-      { title: "Contact", href: "/contact" },
+    { title: "Contact", href: "/contact" },
   ],
   care: [
     { title: "FAQs", href: "/faqs" },
