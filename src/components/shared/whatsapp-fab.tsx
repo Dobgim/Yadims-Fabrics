@@ -66,8 +66,11 @@ export function WhatsAppFab() {
             onClick={() => setExpanded((v) => !v)}
             aria-expanded={expanded}
             aria-label={expanded ? "Close WhatsApp panel" : "Chat with us on WhatsApp"}
-            className="grid h-14 w-14 place-items-center rounded-full bg-brand-500 text-white shadow-lift transition-transform duration-500 ease-luxe hover:scale-105"
+            className="relative grid h-14 w-14 place-items-center rounded-full bg-brand-500 text-white shadow-lift transition-all duration-500 ease-luxe hover:scale-110 active:scale-95"
           >
+            {!expanded ? (
+              <span className="absolute inset-0 -z-10 rounded-full bg-brand-400/35 animate-ping" aria-hidden />
+            ) : null}
             {expanded ? <X className="h-5 w-5" /> : <MessageCircle className="h-6 w-6" />}
           </button>
         </motion.div>

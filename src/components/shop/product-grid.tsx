@@ -36,9 +36,10 @@ export function ProductGrid({
     // and the shop looking empty. Products are the whole point of the page,
     // so their visibility must not depend on a scroll threshold.
     <motion.div
-      variants={stagger(0, 0.07)}
+      variants={stagger(0, 0.06)}
       initial="hidden"
-      animate="show"
+      whileInView="show"
+      viewport={{ once: true, amount: 0.05 }}
       className={cn(
         "grid gap-x-6 gap-y-12",
         view === "grid" ? columnClass[columns] : "grid-cols-1 gap-y-5",

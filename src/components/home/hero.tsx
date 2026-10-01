@@ -85,7 +85,7 @@ export function Hero() {
         aria-hidden
       />
       <div
-        className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_center,rgba(4,35,21,0.18)_10%,rgba(4,35,21,0.7)_100%)]"
+        className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_center,rgba(16,44,102,0.22)_10%,rgba(6,16,38,0.85)_100%)]"
         aria-hidden
       />
 

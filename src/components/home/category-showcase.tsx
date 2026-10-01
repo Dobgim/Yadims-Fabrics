@@ -28,8 +28,10 @@ export function CategoryShowcase({ categories }: { categories: CategoryRow[] }) 
         <motion.article
           key={category.id}
           variants={fadeUp}
+          whileHover={{ y: -5, scale: 1.01 }}
+          transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
           className={cn(
-            "group relative isolate overflow-hidden rounded-4xl bg-brand-900",
+            "group relative isolate overflow-hidden rounded-4xl bg-brand-900 transition-shadow duration-500 ease-luxe hover:shadow-lift",
             i === 0 ? "lg:col-span-2 lg:row-span-2" : "",
           )}
         >

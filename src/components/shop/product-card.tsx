@@ -33,8 +33,13 @@ export function ProductCard({ product, view = "grid", priority, className }: Pro
       <>
         <motion.article
           variants={fadeUp}
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true, amount: 0.05 }}
+          whileHover={{ y: -4 }}
+          transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
           className={cn(
-            "group grid gap-6 rounded-4xl border border-border/60 bg-card p-4 transition-shadow duration-500 ease-luxe hover:shadow-lift sm:grid-cols-[minmax(0,220px)_1fr] sm:p-5",
+            "group grid gap-6 rounded-4xl border border-border/60 bg-card p-4 transition-all duration-500 ease-luxe hover:shadow-lift sm:grid-cols-[minmax(0,220px)_1fr] sm:p-5",
             className,
           )}
         >
@@ -85,7 +90,15 @@ export function ProductCard({ product, view = "grid", priority, className }: Pro
 
   return (
     <>
-      <motion.article variants={fadeUp} className={cn("group flex flex-col", className)}>
+      <motion.article
+        variants={fadeUp}
+        initial="hidden"
+        whileInView="show"
+        viewport={{ once: true, amount: 0.05 }}
+        whileHover={{ y: -6 }}
+        transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+        className={cn("group flex flex-col transition-all duration-500 ease-luxe", className)}
+      >
         <div className="relative aspect-[4/5] overflow-hidden rounded-4xl bg-muted">
           <Link href={`/shop/${product.slug}`} className="absolute inset-0 z-10">
             <span className="sr-only">View {product.name}</span>

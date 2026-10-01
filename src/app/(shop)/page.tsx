@@ -18,6 +18,7 @@ import { ProductGrid } from "@/components/shop/product-grid";
 import { SectionHeading } from "@/components/shared/section-heading";
 import { WhyChooseUs } from "@/components/shared/why-choose-us";
 import { ContactBanner } from "@/components/shared/contact-banner";
+import { Reveal } from "@/components/shared/reveal";
 
 export const revalidate = 300;
 
@@ -48,9 +49,6 @@ export default async function HomePage() {
       <Hero />
 
       {/* -------------------------------------------------- Categories */}
-      {/* Every band below is conditional. A shop that has not been filled in
-          yet should look unfinished, not broken: an empty heading over an
-          empty grid reads as a fault. */}
       {categories.length ? (
       <section className="section">
         <div className="container">
@@ -67,7 +65,9 @@ export default async function HomePage() {
             }
             className="mb-14"
           />
-          <CategoryShowcase categories={categories} />
+          <Reveal preset="up">
+            <CategoryShowcase categories={categories} />
+          </Reveal>
         </div>
       </section>
       ) : null}
@@ -82,7 +82,9 @@ export default async function HomePage() {
             description="The bolts we would reach for first — and the ones we most often talk customers into."
             className="mb-14"
           />
-          <ProductCarousel products={featured} />
+          <Reveal preset="fade">
+            <ProductCarousel products={featured} />
+          </Reveal>
         </div>
       </section>
       ) : null}
@@ -104,7 +106,9 @@ export default async function HomePage() {
             }
             className="mb-14"
           />
-          <ProductGrid products={newArrivals.slice(0, 4)} columns={4} />
+          <Reveal preset="up">
+            <ProductGrid products={newArrivals.slice(0, 4)} columns={4} />
+          </Reveal>
         </div>
       </section>
       ) : null}
@@ -119,7 +123,11 @@ export default async function HomePage() {
               tone="dark"
               productCount={weddingCount}
             />
-            {wedding.length ? <ProductGrid products={wedding} columns={4} /> : null}
+            {wedding.length ? (
+              <Reveal preset="up">
+                <ProductGrid products={wedding} columns={4} />
+              </Reveal>
+            ) : null}
           </div>
         </section>
       ) : null}
@@ -133,7 +141,11 @@ export default async function HomePage() {
               eyebrow="Collection"
               productCount={laceCount}
             />
-            {lace.length ? <ProductGrid products={lace} columns={4} /> : null}
+            {lace.length ? (
+              <Reveal preset="up">
+                <ProductGrid products={lace} columns={4} />
+              </Reveal>
+            ) : null}
           </div>
         </section>
       ) : null}
@@ -155,7 +167,9 @@ export default async function HomePage() {
             }
             className="mb-14"
           />
-          <ProductGrid products={premium} columns={3} />
+          <Reveal preset="up">
+            <ProductGrid products={premium} columns={3} />
+          </Reveal>
         </div>
       </section>
       ) : null}
@@ -168,11 +182,15 @@ export default async function HomePage() {
             title="What a family shop can do that a warehouse cannot"
             className="mb-16"
           />
-          <WhyChooseUs items={whyChooseUs} />
+          <Reveal preset="up">
+            <WhyChooseUs items={whyChooseUs} />
+          </Reveal>
         </div>
       </section>
 
-      <ContactBanner />
+      <Reveal preset="up">
+        <ContactBanner />
+      </Reveal>
     </>
   );
 }
