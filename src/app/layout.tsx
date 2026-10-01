@@ -75,15 +75,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" suppressHydrationWarning className={`${inter.variable} ${playfair.variable}`}>
       <head>
         {/*
-          Apply the stored colour-palette before first paint so there is no
-          flash of the default green theme if the visitor chose another one.
-        */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `(function(){try{var t=localStorage.getItem("yadims.theme.v1");if(t&&["emerald","velvet","earth"].indexOf(t)!==-1){document.documentElement.setAttribute("data-theme",t)}}catch(e){}})()`,
-          }}
-        />
-        {/*
           Scroll-reveal sections are animated in by JavaScript, which means
           their server HTML starts hidden. Without scripting they would never
           be revealed, so force everything visible up front in that case.

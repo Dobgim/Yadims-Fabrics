@@ -3,49 +3,9 @@
 @tailwind utilities;
 
 @layer base {
-  /*
-   * ─────────────────────────────────────────────────────────────────
-   *  THEME TOKENS
-   *
-   *  Three curated palettes that restyle the entire site. The active
-   *  palette is selected by a `data-theme` attribute on <html>.
-   *
-   *  1. emerald  — the house default: deep green + burnished gold
-   *  2. velvet   — midnight navy + rose-gold accents
-   *  3. earth    — warm terracotta + amber
-   *
-   *  Each theme defines the brand-* and gold-* scales, plus the
-   *  shadcn-style semantic tokens.
-   * ─────────────────────────────────────────────────────────────────
-   */
-
-  /* ═══ 1. EMERALD & GOLD (default) ═══════════════════════════════ */
-  :root,
-  [data-theme="emerald"] {
-    /* Brand greens */
-    --brand-50: 145 33% 94%;
-    --brand-100: 149 35% 86%;
-    --brand-200: 152 34% 71%;
-    --brand-300: 153 30% 55%;
-    --brand-400: 154 52% 38%;
-    --brand-500: 155 77% 24%;
-    --brand-600: 155 76% 20%;
-    --brand-700: 155 71% 16%;
-    --brand-800: 155 67% 12%;
-    --brand-900: 155 69% 8%;
-
-    /* Gold accents */
-    --gold-50: 44 80% 94%;
-    --gold-100: 43 72% 85%;
-    --gold-200: 44 60% 73%;
-    --gold-300: 45 60% 62%;
-    --gold-400: 46 65% 52%;
-    --gold-500: 45 63% 44%;
-    --gold-600: 44 64% 35%;
-    --gold-700: 43 63% 26%;
-
-    /* Semantic — Light */
-    --background: 40 33% 99%;
+  :root {
+    /* Clean white canvas */
+    --background: 0 0% 100%;
     --foreground: 150 32% 8%;
 
     --card: 0 0% 100%;
@@ -53,8 +13,9 @@
     --popover: 0 0% 100%;
     --popover-foreground: 150 32% 8%;
 
+    /* Primary Green #0E6B43 */
     --primary: 155 77% 24%;
-    --primary-foreground: 40 33% 99%;
+    --primary-foreground: 0 0% 100%;
 
     --secondary: 150 20% 96%;
     --secondary-foreground: 155 60% 16%;
@@ -62,6 +23,7 @@
     --muted: 150 16% 95%;
     --muted-foreground: 150 8% 42%;
 
+    /* Gold #D4AF37 */
     --accent: 46 65% 52%;
     --accent-foreground: 150 40% 10%;
 
@@ -75,8 +37,7 @@
     --radius: 0.875rem;
   }
 
-  .dark:not([data-theme]),
-  .dark[data-theme="emerald"] {
+  .dark {
     --background: 155 38% 5%;
     --foreground: 40 20% 95%;
 
@@ -103,170 +64,6 @@
     --border: 155 20% 17%;
     --input: 155 20% 20%;
     --ring: 152 45% 46%;
-  }
-
-  /* ═══ 2. MIDNIGHT VELVET ════════════════════════════════════════ */
-  [data-theme="velvet"] {
-    /* Brand — deep navy / indigo */
-    --brand-50: 230 40% 96%;
-    --brand-100: 228 38% 88%;
-    --brand-200: 227 36% 76%;
-    --brand-300: 228 34% 60%;
-    --brand-400: 230 42% 46%;
-    --brand-500: 232 55% 32%;
-    --brand-600: 234 58% 26%;
-    --brand-700: 236 60% 20%;
-    --brand-800: 238 62% 15%;
-    --brand-900: 240 64% 10%;
-
-    /* Gold → Rose-gold */
-    --gold-50: 20 60% 95%;
-    --gold-100: 18 55% 88%;
-    --gold-200: 16 48% 76%;
-    --gold-300: 14 50% 66%;
-    --gold-400: 12 56% 58%;
-    --gold-500: 10 54% 50%;
-    --gold-600: 8 52% 42%;
-    --gold-700: 6 50% 34%;
-
-    /* Semantic — Light */
-    --background: 240 20% 99%;
-    --foreground: 232 40% 10%;
-
-    --card: 0 0% 100%;
-    --card-foreground: 232 40% 10%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 232 40% 10%;
-
-    --primary: 232 55% 32%;
-    --primary-foreground: 240 20% 99%;
-
-    --secondary: 230 22% 96%;
-    --secondary-foreground: 234 50% 18%;
-
-    --muted: 230 16% 95%;
-    --muted-foreground: 230 8% 42%;
-
-    --accent: 12 56% 58%;
-    --accent-foreground: 232 50% 10%;
-
-    --destructive: 0 72% 45%;
-    --destructive-foreground: 0 0% 100%;
-
-    --border: 230 14% 90%;
-    --input: 230 14% 88%;
-    --ring: 232 55% 32%;
-  }
-
-  .dark[data-theme="velvet"] {
-    --background: 240 40% 5%;
-    --foreground: 220 20% 95%;
-
-    --card: 238 34% 8%;
-    --card-foreground: 220 20% 95%;
-    --popover: 238 34% 8%;
-    --popover-foreground: 220 20% 95%;
-
-    --primary: 228 45% 54%;
-    --primary-foreground: 240 40% 6%;
-
-    --secondary: 236 26% 13%;
-    --secondary-foreground: 220 20% 95%;
-
-    --muted: 236 24% 13%;
-    --muted-foreground: 228 10% 66%;
-
-    --accent: 12 50% 62%;
-    --accent-foreground: 240 40% 6%;
-
-    --destructive: 0 62% 48%;
-    --destructive-foreground: 0 0% 100%;
-
-    --border: 236 22% 17%;
-    --input: 236 22% 20%;
-    --ring: 228 45% 54%;
-  }
-
-  /* ═══ 3. WARM EARTH / TERRACOTTA ════════════════════════════════ */
-  [data-theme="earth"] {
-    /* Brand — terracotta */
-    --brand-50: 18 50% 96%;
-    --brand-100: 16 48% 88%;
-    --brand-200: 14 44% 76%;
-    --brand-300: 12 40% 60%;
-    --brand-400: 10 52% 44%;
-    --brand-500: 8 62% 34%;
-    --brand-600: 6 64% 28%;
-    --brand-700: 4 66% 22%;
-    --brand-800: 2 68% 16%;
-    --brand-900: 0 70% 11%;
-
-    /* Gold → Amber */
-    --gold-50: 48 70% 95%;
-    --gold-100: 46 65% 86%;
-    --gold-200: 44 58% 72%;
-    --gold-300: 42 56% 60%;
-    --gold-400: 40 60% 50%;
-    --gold-500: 38 58% 42%;
-    --gold-600: 36 56% 34%;
-    --gold-700: 34 54% 26%;
-
-    /* Semantic — Light */
-    --background: 36 40% 99%;
-    --foreground: 8 40% 10%;
-
-    --card: 36 30% 100%;
-    --card-foreground: 8 40% 10%;
-    --popover: 36 30% 100%;
-    --popover-foreground: 8 40% 10%;
-
-    --primary: 8 62% 34%;
-    --primary-foreground: 36 40% 99%;
-
-    --secondary: 20 24% 96%;
-    --secondary-foreground: 6 56% 18%;
-
-    --muted: 20 18% 95%;
-    --muted-foreground: 16 8% 42%;
-
-    --accent: 40 60% 50%;
-    --accent-foreground: 8 50% 10%;
-
-    --destructive: 0 72% 45%;
-    --destructive-foreground: 0 0% 100%;
-
-    --border: 20 14% 90%;
-    --input: 20 14% 88%;
-    --ring: 8 62% 34%;
-  }
-
-  .dark[data-theme="earth"] {
-    --background: 8 36% 5%;
-    --foreground: 36 24% 95%;
-
-    --card: 6 30% 8%;
-    --card-foreground: 36 24% 95%;
-    --popover: 6 30% 8%;
-    --popover-foreground: 36 24% 95%;
-
-    --primary: 12 48% 52%;
-    --primary-foreground: 8 36% 6%;
-
-    --secondary: 6 26% 13%;
-    --secondary-foreground: 36 24% 95%;
-
-    --muted: 6 24% 13%;
-    --muted-foreground: 12 10% 66%;
-
-    --accent: 40 52% 56%;
-    --accent-foreground: 8 36% 6%;
-
-    --destructive: 0 62% 48%;
-    --destructive-foreground: 0 0% 100%;
-
-    --border: 6 22% 17%;
-    --input: 6 22% 20%;
-    --ring: 12 48% 52%;
   }
 }
 

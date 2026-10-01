@@ -15,7 +15,6 @@ import { useStore } from "@/components/providers/store-provider";
 import { SearchCommand } from "@/components/layout/search-command";
 import type { SearchIndexEntry } from "@/lib/queries/products";
 import { Wordmark } from "@/components/layout/wordmark";
-import { ThemeSwitcher } from "@/components/layout/theme-switcher";
 
 export function Navbar({ searchIndex = [] }: { searchIndex?: SearchIndexEntry[] }) {
   const pathname = usePathname();
@@ -91,7 +90,6 @@ export function Navbar({ searchIndex = [] }: { searchIndex?: SearchIndexEntry[] 
               <Search />
             </Button>
 
-            <ThemeSwitcher />
 
             <Button variant="ghost" size="icon" asChild className="relative">
               <Link href="/wishlist" aria-label="Saved fabrics">
