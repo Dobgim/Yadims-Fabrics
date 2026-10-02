@@ -15,20 +15,23 @@ import { ArrowRight, ArrowUpRight, ChevronDown } from "lucide-react";
 
 import { siteConfig } from "@/config/site";
 import { storeStats } from "@/data/company";
-import { brand, shopPhotos } from "@/data/images";
+import { brand, shopPhotos, shopVideos } from "@/data/images";
+import { SilkBackdrop } from "@/components/home/silk-backdrop";
 import { Button } from "@/components/ui/button";
 
 /**
- * Three stacked layers, painted back to front:
+ * Stacked layers, painted back to front:
  *
  *   1. the vector drape  — 4KB, guarantees the hero is never a flat colour
- *   2. photographed silk — the real texture, tinted burgundy by the scrims
+ *   2. animated silk     — live WebGL satin folds, the moving background
  *   3. shop photography  — the owner's own shelves, once supplied
+ *   4. shop footage      — the owner's own fabric video, once supplied
  *
  * Each is optional above the first, so the hero looks finished at every stage.
  */
 const BACKDROP = brand.backdrop;
 const PHOTO = shopPhotos.laceShelves;
+const VIDEO = shopVideos.hero;
 
 /**
  * The entrance is CSS-driven (see `globals.css`) rather than JavaScript-driven.
@@ -87,6 +90,7 @@ export function Hero() {
   const reduceMotion = useReducedMotion();
   const { scrollYProgress } = useScroll();
   const [photoLoaded, setPhotoLoaded] = React.useState(false);
+  const [videoReady, setVideoReady] = React.useState(false);
 
   const bgY = useTransform(scrollYProgress, [0, 0.4], ["0%", reduceMotion ? "0%" : "14%"]);
   const bgScale = useTransform(scrollYProgress, [0, 0.4], [1, reduceMotion ? 1 : 1.14]);
@@ -128,6 +132,9 @@ export function Hero() {
         */}
         <div className="absolute inset-0 bg-brand-600 mix-blend-multiply" aria-hidden />
 
+        {/* 2 — animated silk; transparent until WebGL draws its first frame */}
+        <SilkBackdrop className="absolute inset-0 h-full w-full" />
+
         {/*
           2 — the owner's own shelves, if supplied. A plain <img>: routing a
           not-yet-uploaded file through the optimiser answers 400 and fills the
@@ -144,6 +151,28 @@ export function Hero() {
             photoLoaded ? "opacity-45" : "opacity-0"
           }`}
         />
+
+        {/*
+          4 — the owner's own footage. Hidden until it can play, so a missing
+          file costs one quiet 404 and the silk shows through. Not autoplayed
+          for visitors who ask for reduced motion.
+        */}
+        {!reduceMotion ? (
+          <video
+            src={VIDEO}
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="auto"
+            aria-hidden
+            onCanPlay={() => setVideoReady(true)}
+            onError={() => setVideoReady(false)}
+            className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-[1600ms] ease-luxe ${
+              videoReady ? "opacity-60" : "opacity-0"
+            }`}
+          />
+        ) : null}
       </motion.div>
 
       {/*

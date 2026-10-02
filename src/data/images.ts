@@ -36,3 +36,13 @@ export const shopPhotos = {
 } as const;
 
 export const allShopPhotos = Object.values(shopPhotos);
+
+/**
+ * The owner's own footage, dropped into `public/shop/` by hand. Optional, like
+ * the photographs: a missing file simply does not render, and the animated
+ * silk behind it shows instead. Keep it short, muted and small (under ~4 MB),
+ * since most visitors are on mobile data.
+ */
+export const shopVideos = {
+  hero: "/shop/hero-fabric.mp4",
+} as const;
