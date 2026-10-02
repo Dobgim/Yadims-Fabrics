@@ -7,7 +7,7 @@ import { motion } from "framer-motion";
 import { Eye, Heart } from "lucide-react";
 
 import { cn } from "@/lib/utils";
-import { fadeUp } from "@/lib/motion";
+import { curtain, curtainImage, fadeUp } from "@/lib/motion";
 import { Button } from "@/components/ui/button";
 import { useStore } from "@/components/providers/store-provider";
 import { QuickViewDialog } from "@/components/shop/quick-view-dialog";
@@ -99,11 +99,16 @@ export function ProductCard({ product, view = "grid", priority, className }: Pro
         transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
         className={cn("group flex flex-col transition-all duration-500 ease-luxe", className)}
       >
-        <div className="relative aspect-[4/5] overflow-hidden rounded-4xl bg-muted">
+        {/* Unrolls upward on entrance — see `curtain` in lib/motion */}
+        <motion.div
+          variants={curtain}
+          className="relative aspect-[4/5] overflow-hidden rounded-4xl bg-muted"
+        >
           <Link href={`/shop/${product.slug}`} className="absolute inset-0 z-10">
             <span className="sr-only">View {product.name}</span>
           </Link>
 
+          <motion.div variants={curtainImage} className="absolute inset-0">
           {cover ? (
             <Image
               src={cover}
@@ -128,6 +133,10 @@ export function ProductCard({ product, view = "grid", priority, className }: Pro
               className="scale-105 object-cover opacity-0 transition-opacity duration-1000 ease-luxe group-hover:opacity-100"
             />
           ) : null}
+          </motion.div>
+
+          {/* Gold sheen that sweeps across the cloth on hover */}
+          <span className="sheen pointer-events-none absolute inset-0 z-[5]" aria-hidden />
 
           {/* Badges */}
           <div className="pointer-events-none absolute left-4 top-4 z-20 flex flex-col items-start gap-2">
@@ -162,7 +171,7 @@ export function ProductCard({ product, view = "grid", priority, className }: Pro
               <Eye /> Quick view
             </Button>
           </div>
-        </div>
+        </motion.div>
 
         <div className="flex flex-1 flex-col gap-2 px-1 pt-5">
           <p className="eyebrow">{product.material}</p>

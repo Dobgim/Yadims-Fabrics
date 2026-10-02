@@ -11,6 +11,7 @@ import {
 } from "@/lib/queries/products";
 import { Button } from "@/components/ui/button";
 import { Hero } from "@/components/home/hero";
+import { FabricRibbon } from "@/components/home/fabric-ribbon";
 import { CategoryShowcase } from "@/components/home/category-showcase";
 import { CollectionFeature } from "@/components/home/collection-feature";
 import { ProductCarousel } from "@/components/shop/product-carousel";
@@ -47,6 +48,7 @@ export default async function HomePage() {
   return (
     <>
       <Hero />
+      <FabricRibbon categories={categories} />
 
       {/* -------------------------------------------------- Categories */}
       {categories.length ? (

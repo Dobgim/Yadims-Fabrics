@@ -2,7 +2,15 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import {
+  motion,
+  useMotionTemplate,
+  useMotionValue,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+  useTransform,
+} from "framer-motion";
 import { ArrowRight, ArrowUpRight, ChevronDown } from "lucide-react";
 
 import { siteConfig } from "@/config/site";
@@ -30,6 +38,51 @@ const PHOTO = shopPhotos.laceShelves;
  */
 const delay = (seconds: number) => ({ animationDelay: `${seconds}s` });
 
+/**
+ * Splits a line into per-letter spans for the `.hero-char` entrance. Words
+ * stay unbroken (`whitespace-nowrap`) so a narrow screen never wraps mid-word.
+ */
+function SplitLetters({ text, start, step = 0.04 }: { text: string; start: number; step?: number }) {
+  const words = text.split(" ");
+  let index = 0;
+  return (
+    <span aria-hidden className="[perspective:600px]">
+      {words.map((word, w) => (
+        <React.Fragment key={`${word}-${w}`}>
+          <span className="inline-block whitespace-nowrap">
+            {Array.from(word).map((char) => {
+              const i = index++;
+              return (
+                <span key={i} className="hero-char" style={delay(start + i * step)}>
+                  {char}
+                </span>
+              );
+            })}
+          </span>
+          {w < words.length - 1 ? " " : null}
+        </React.Fragment>
+      ))}
+    </span>
+  );
+}
+
+/*
+ * Gold dust. Fixed positions rather than Math.random(), so the server and
+ * client render the same markup.
+ */
+const DUST = [
+  { left: "6%", bottom: "4%", size: 3, duration: "14s", delay: "0s", drift: "18px" },
+  { left: "14%", bottom: "18%", size: 2, duration: "18s", delay: "4s", drift: "-12px" },
+  { left: "23%", bottom: "8%", size: 4, duration: "16s", delay: "8s", drift: "26px" },
+  { left: "34%", bottom: "2%", size: 2, duration: "20s", delay: "2s", drift: "-20px" },
+  { left: "45%", bottom: "12%", size: 3, duration: "15s", delay: "10s", drift: "14px" },
+  { left: "57%", bottom: "6%", size: 2, duration: "19s", delay: "6s", drift: "-16px" },
+  { left: "66%", bottom: "16%", size: 4, duration: "17s", delay: "1s", drift: "22px" },
+  { left: "76%", bottom: "3%", size: 2, duration: "21s", delay: "9s", drift: "-24px" },
+  { left: "86%", bottom: "10%", size: 3, duration: "16s", delay: "5s", drift: "12px" },
+  { left: "94%", bottom: "20%", size: 2, duration: "18s", delay: "12s", drift: "-10px" },
+];
+
 export function Hero() {
   const reduceMotion = useReducedMotion();
   const { scrollYProgress } = useScroll();
@@ -40,8 +93,26 @@ export function Hero() {
   const copyY = useTransform(scrollYProgress, [0, 0.32], ["0%", reduceMotion ? "0%" : "-18%"]);
   const copyOpacity = useTransform(scrollYProgress, [0, 0.28], [1, reduceMotion ? 1 : 0]);
 
+  // A soft gold light that trails the mouse. Touch input is ignored: on a
+  // phone it would only jump to wherever the thumb last landed.
+  const pointerX = useMotionValue(50);
+  const pointerY = useMotionValue(40);
+  const glowX = useSpring(pointerX, { stiffness: 60, damping: 20 });
+  const glowY = useSpring(pointerY, { stiffness: 60, damping: 20 });
+  const glow = useMotionTemplate`radial-gradient(38rem circle at ${glowX}% ${glowY}%, rgba(212,175,55,0.16), transparent 65%)`;
+
+  const onPointerMove = (event: React.PointerEvent<HTMLElement>) => {
+    if (event.pointerType !== "mouse" || reduceMotion) return;
+    const rect = event.currentTarget.getBoundingClientRect();
+    pointerX.set(((event.clientX - rect.left) / rect.width) * 100);
+    pointerY.set(((event.clientY - rect.top) / rect.height) * 100);
+  };
+
   return (
-    <section className="relative isolate flex min-h-[min(100svh,54rem)] items-center justify-center overflow-hidden bg-brand-900 text-white">
+    <section
+      onPointerMove={onPointerMove}
+      className="relative isolate flex min-h-[min(100svh,54rem)] items-center justify-center overflow-hidden bg-brand-900 text-white"
+    >
       {/* ------------------------------------------------- Backdrop */}
       <motion.div style={{ y: bgY, scale: bgScale }} className="absolute inset-0 -z-20">
         {/* 1 — vector drape, paints instantly from CSS */}
@@ -85,9 +156,37 @@ export function Hero() {
         aria-hidden
       />
       <div
-        className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_center,rgba(16,44,102,0.22)_10%,rgba(6,16,38,0.85)_100%)]"
+        className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_center,rgba(8,75,42,0.22)_10%,rgba(4,35,21,0.85)_100%)]"
         aria-hidden
       />
+
+      {/* Pointer-following glow */}
+      <motion.div
+        style={{ backgroundImage: glow }}
+        className="pointer-events-none absolute inset-0 -z-10 hidden md:block"
+        aria-hidden
+      />
+
+      {/* Rising gold dust */}
+      <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden" aria-hidden>
+        {DUST.map((speck) => (
+          <span
+            key={speck.left}
+            className="gold-dust absolute rounded-full bg-gold-300 shadow-[0_0_8px_2px_rgba(222,194,96,0.45)]"
+            style={
+              {
+                left: speck.left,
+                bottom: speck.bottom,
+                width: speck.size,
+                height: speck.size,
+                animationDuration: speck.duration,
+                animationDelay: speck.delay,
+                "--dust-x": speck.drift,
+              } as React.CSSProperties
+            }
+          />
+        ))}
+      </div>
 
       {/* Slow drifting gold threads, purely atmospheric */}
       <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden" aria-hidden>
@@ -120,24 +219,26 @@ export function Hero() {
         </p>
 
         <h1 className="mt-8 text-display-xl text-white">
-          <span className="hero-line block" style={delay(0.1)}>
-            The Art of
+          <span className="sr-only">The Art of Fine Fabrics</span>
+          <span className="block" aria-hidden>
+            <SplitLetters text="The Art of" start={0.1} />
           </span>
-          <span className="hero-line block italic text-gold-300" style={delay(0.26)}>
-            Fine Fabrics
+          {/* Whole-line entrance here: per-letter spans would break the shimmer's text clip */}
+          <span className="hero-line block italic" style={delay(0.5)} aria-hidden>
+            <span className="text-shimmer pr-[0.08em]">Fine Fabrics</span>
           </span>
         </h1>
 
         {/* Gold rule draws outward from the centre */}
         <span
           className="hero-rule mt-10 block h-px w-32 origin-center bg-gradient-to-r from-transparent via-gold-400 to-transparent"
-          style={delay(0.55)}
+          style={delay(0.75)}
           aria-hidden
         />
 
         <p
           className="hero-rise mt-9 max-w-2xl text-balance text-lg leading-relaxed text-white/75"
-          style={delay(0.62)}
+          style={delay(0.82)}
         >
           Lace, silk, wax print and velvet — sourced directly from the mills and artisan houses
           that make them, and sold by someone who has sewn with every one.
@@ -145,7 +246,7 @@ export function Hero() {
 
         <div
           className="hero-rise mt-12 flex flex-wrap items-center justify-center gap-4"
-          style={delay(0.76)}
+          style={delay(0.96)}
         >
           <Button asChild size="lg" variant="gold">
             <Link href="/shop">
@@ -162,7 +263,7 @@ export function Hero() {
         {/* Stats cascade in last */}
         <dl className="mt-20 grid w-full max-w-3xl grid-cols-2 gap-x-8 gap-y-9 border-t border-white/15 pt-10 sm:grid-cols-4">
           {storeStats.map((stat, i) => (
-            <div key={stat.label} className="hero-rise" style={delay(0.95 + i * 0.11)}>
+            <div key={stat.label} className="hero-rise" style={delay(1.1 + i * 0.11)}>
               <dt className="sr-only">{stat.label}</dt>
               <dd>
                 <span className="block font-display text-3xl text-gold-300 md:text-4xl">
@@ -179,7 +280,7 @@ export function Hero() {
 
       {/* --------------------------------------------- Scroll cue */}
       <motion.div style={{ opacity: copyOpacity }} className="absolute inset-x-0 bottom-7">
-        <div className="hero-rise flex flex-col items-center gap-3" style={delay(1.5)}>
+        <div className="hero-rise flex flex-col items-center gap-3" style={delay(1.7)}>
           <span className="text-[0.6rem] uppercase tracking-[0.24em] text-white/40">
             {siteConfig.contact.address.line1}
           </span>

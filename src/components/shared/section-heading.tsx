@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 
 import { cn } from "@/lib/utils";
-import { fadeUp, inView, stagger } from "@/lib/motion";
+import { drawRule, fadeUp, inView, maskUp, stagger } from "@/lib/motion";
 
 interface SectionHeadingProps {
   eyebrow?: string;
@@ -64,14 +64,16 @@ export function SectionHeading({
           </motion.span>
         ) : null}
 
-        <motion.div variants={fadeUp} className={cn(centered && "flex justify-center")}>
+        <motion.div variants={maskUp} className={cn(centered && "flex justify-center")}>
           <Tag className={cn(sizeMap[size], "max-w-3xl text-balance text-foreground")}>{title}</Tag>
         </motion.div>
 
         {/* The rule fades both ways when centred, one way when left-aligned */}
         <motion.span
-          variants={fadeUp}
-          className={cn(centered ? "rule-gold-center" : "rule-gold-center md:rule-gold")}
+          variants={drawRule}
+          className={cn(
+            centered ? "rule-gold-center origin-center" : "rule-gold-center origin-center md:rule-gold md:origin-left",
+          )}
           aria-hidden
         />
 

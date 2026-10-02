@@ -6,7 +6,7 @@ import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 
 import { cn } from "@/lib/utils";
-import { fadeUp, inView, stagger } from "@/lib/motion";
+import { curtain, curtainImage, inView, stagger } from "@/lib/motion";
 import type { CategoryRow } from "@/types/database";
 
 /**
@@ -27,7 +27,7 @@ export function CategoryShowcase({ categories }: { categories: CategoryRow[] }) 
       {tiles.map((category, i) => (
         <motion.article
           key={category.id}
-          variants={fadeUp}
+          variants={curtain}
           whileHover={{ y: -5, scale: 1.01 }}
           transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
           className={cn(
@@ -49,6 +49,7 @@ export function CategoryShowcase({ categories }: { categories: CategoryRow[] }) 
               )}
             >
               {category.image_url ? (
+                <motion.div variants={curtainImage} className="absolute inset-0">
                 <Image
                   src={category.image_url}
                   alt=""
@@ -56,7 +57,9 @@ export function CategoryShowcase({ categories }: { categories: CategoryRow[] }) 
                   sizes={i === 0 ? "(min-width: 1024px) 50vw, 100vw" : "(min-width: 1024px) 25vw, 50vw"}
                   className="object-cover transition-transform duration-1000 ease-luxe group-hover:scale-110"
                 />
+                </motion.div>
               ) : null}
+              <span className="sheen pointer-events-none absolute inset-0 z-[1]" aria-hidden />
               <div
                 className="absolute inset-0 bg-gradient-to-t from-brand-900 via-brand-900/25 to-transparent transition-opacity duration-700 group-hover:from-brand-900/95"
                 aria-hidden

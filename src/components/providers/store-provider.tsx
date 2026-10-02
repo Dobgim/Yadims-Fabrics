@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { MotionConfig } from "framer-motion";
 import { toast } from "sonner";
 
 const WISHLIST_KEY = "yadims.wishlist.v1";
@@ -70,7 +71,13 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     [wishlist, hydrated, toggleWishlist],
   );
 
-  return <StoreContext.Provider value={value}>{children}</StoreContext.Provider>;
+  // `reducedMotion="user"` makes every Framer animation honour the OS
+  // "reduce motion" setting, matching the CSS rule in globals.css.
+  return (
+    <MotionConfig reducedMotion="user">
+      <StoreContext.Provider value={value}>{children}</StoreContext.Provider>
+    </MotionConfig>
+  );
 }
 
 export function useStore() {

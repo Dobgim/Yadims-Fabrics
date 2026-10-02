@@ -13,16 +13,16 @@ const config: Config = {
     extend: {
       colors: {
         brand: {
-          50: "#F0F5FD",
-          100: "#D8E5F9",
-          200: "#B2CDF3",
-          300: "#7CA9E9",
-          400: "#4B81DB",
-          500: "#1E52B7",
-          600: "#163D8C",
-          700: "#102C66",
-          800: "#0B1E45",
-          900: "#061026",
+          50: "#EAF5EF",
+          100: "#CDE8D9",
+          200: "#9BD1B4",
+          300: "#63B78C",
+          400: "#2E9265",
+          500: "#0E6B43",
+          600: "#0B5A38",
+          700: "#084B2A",
+          800: "#063720",
+          900: "#042315",
         },
         gold: {
           50: "#FBF6E6",
@@ -99,10 +99,10 @@ const config: Config = {
         "5xl": "2.5rem",
       },
       boxShadow: {
-        soft: "0 1px 3px rgba(6, 16, 38, 0.04), 0 8px 24px -12px rgba(6, 16, 38, 0.08)",
-        lift: "0 6px 20px rgba(6, 16, 38, 0.06), 0 24px 48px -18px rgba(6, 16, 38, 0.16)",
-        glass: "inset 0 1px 0 rgba(255,255,255,0.4), 0 16px 40px -20px rgba(6, 16, 38, 0.22)",
-        glow: "0 0 30px -5px rgba(30, 82, 183, 0.25)",
+        soft: "0 1px 3px rgba(4, 35, 21, 0.04), 0 8px 24px -12px rgba(4, 35, 21, 0.08)",
+        lift: "0 6px 20px rgba(4, 35, 21, 0.06), 0 24px 48px -18px rgba(4, 35, 21, 0.16)",
+        glass: "inset 0 1px 0 rgba(255,255,255,0.4), 0 16px 40px -20px rgba(4, 35, 21, 0.22)",
+        glow: "0 0 30px -5px rgba(14, 107, 67, 0.25)",
       },
       transitionTimingFunction: {
         luxe: "cubic-bezier(0.22, 1, 0.36, 1)",

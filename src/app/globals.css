@@ -4,66 +4,66 @@
 
 @layer base {
   :root {
-    /* Clean pure white canvas */
-    --background: 0 0% 100%;
-    --foreground: 222 47% 11%;
+    /* Warm ivory canvas — fabric photography reads richer than on pure white */
+    --background: 40 50% 96%;
+    --foreground: 155 25% 10%;
 
     --card: 0 0% 100%;
-    --card-foreground: 222 47% 11%;
+    --card-foreground: 155 25% 10%;
     --popover: 0 0% 100%;
-    --popover-foreground: 222 47% 11%;
+    --popover-foreground: 155 25% 10%;
 
-    /* Royal Midnight Sapphire #162E5C */
-    --primary: 220 62% 23%;
+    /* Deep forest green #084B2A, from the shop sign's house green */
+    --primary: 150 81% 16%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 220 30% 97%;
-    --secondary-foreground: 220 55% 18%;
+    --secondary: 40 35% 92%;
+    --secondary-foreground: 150 70% 14%;
 
-    --muted: 220 20% 96%;
-    --muted-foreground: 220 12% 44%;
+    --muted: 40 25% 92%;
+    --muted-foreground: 150 8% 36%;
 
     /* Champagne Gold #D4AF37 */
     --accent: 43 74% 53%;
-    --accent-foreground: 222 47% 11%;
+    --accent-foreground: 155 40% 8%;
 
     --destructive: 0 72% 45%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 220 18% 90%;
-    --input: 220 18% 88%;
-    --ring: 220 62% 28%;
+    --border: 40 20% 86%;
+    --input: 40 18% 83%;
+    --ring: 150 70% 22%;
 
     --radius: 0.875rem;
   }
 
   .dark {
-    --background: 222 50% 6%;
-    --foreground: 215 25% 95%;
+    --background: 152 45% 5%;
+    --foreground: 40 30% 94%;
 
-    --card: 222 45% 9%;
-    --card-foreground: 215 25% 95%;
-    --popover: 222 45% 9%;
-    --popover-foreground: 215 25% 95%;
+    --card: 152 38% 8%;
+    --card-foreground: 40 30% 94%;
+    --popover: 152 38% 8%;
+    --popover-foreground: 40 30% 94%;
 
-    --primary: 217 65% 58%;
-    --primary-foreground: 222 50% 6%;
+    --primary: 149 38% 55%;
+    --primary-foreground: 152 45% 5%;
 
-    --secondary: 222 35% 14%;
-    --secondary-foreground: 215 25% 95%;
+    --secondary: 152 30% 13%;
+    --secondary-foreground: 40 30% 94%;
 
-    --muted: 222 30% 14%;
-    --muted-foreground: 217 18% 65%;
+    --muted: 152 25% 13%;
+    --muted-foreground: 145 12% 65%;
 
     --accent: 43 74% 58%;
-    --accent-foreground: 222 50% 6%;
+    --accent-foreground: 152 45% 5%;
 
     --destructive: 0 62% 48%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 222 30% 18%;
-    --input: 222 30% 20%;
-    --ring: 217 65% 58%;
+    --border: 152 25% 17%;
+    --input: 152 25% 19%;
+    --ring: 149 38% 55%;
   }
 }
 
@@ -258,6 +258,139 @@
 
   .thread-drift {
     animation: thread-drift linear infinite;
+  }
+
+  /*
+   * Hero headline, letter by letter: each character tips up out of a slot,
+   * like thread pulled through cloth. Delays are set inline per character.
+   */
+  .hero-char {
+    display: inline-block;
+    transform-origin: 50% 100%;
+    animation: hero-char 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  @keyframes hero-char {
+    from {
+      opacity: 0;
+      transform: translateY(0.55em) rotateX(-75deg);
+      filter: blur(6px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) rotateX(0);
+      filter: blur(0);
+    }
+  }
+
+  /* Slow gold light travelling along a line of text */
+  .text-shimmer {
+    background-image: linear-gradient(
+      100deg,
+      theme("colors.gold.300") 0%,
+      theme("colors.gold.300") 38%,
+      theme("colors.gold.50") 50%,
+      theme("colors.gold.300") 62%,
+      theme("colors.gold.300") 100%
+    );
+    background-size: 250% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: text-shimmer 6s ease-in-out 1.6s infinite;
+  }
+
+  @keyframes text-shimmer {
+    0% {
+      background-position: 100% 0;
+    }
+    60%,
+    100% {
+      background-position: 0% 0;
+    }
+  }
+
+  /* Specks of gold dust rising through the hero */
+  .gold-dust {
+    animation: gold-dust linear infinite;
+  }
+
+  @keyframes gold-dust {
+    0% {
+      transform: translate3d(0, 0, 0) scale(0.6);
+      opacity: 0;
+    }
+    15% {
+      opacity: 0.9;
+    }
+    85% {
+      opacity: 0.6;
+    }
+    100% {
+      transform: translate3d(var(--dust-x, 20px), -60vh, 0) scale(1);
+      opacity: 0;
+    }
+  }
+
+  /*
+   * Route entrance. `backwards` rather than `both`, so no transform is left on
+   * the wrapper afterwards — a lingering transform would become the containing
+   * block for every fixed or sticky element on the page.
+   */
+  .page-enter {
+    animation: page-enter 0.7s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+
+  @keyframes page-enter {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+  }
+
+  /* A band of light that crosses a button on hover */
+  .btn-shine {
+    @apply overflow-hidden;
+  }
+  .btn-shine::before {
+    content: "";
+    @apply pointer-events-none absolute inset-0 bg-gradient-to-r from-transparent
+           via-white/40 to-transparent transition-transform duration-1000 ease-luxe;
+    transform: translateX(-120%);
+  }
+  .btn-shine:hover::before {
+    transform: translateX(120%);
+  }
+
+  /* The same light, crossing a fabric photograph when its card is hovered */
+  .sheen {
+    @apply overflow-hidden;
+  }
+  .sheen::before {
+    content: "";
+    @apply absolute inset-y-0 -left-full w-3/4 bg-gradient-to-r
+           from-transparent via-gold-100/35 to-transparent transition-transform
+           ease-luxe;
+    transition-duration: 1400ms;
+    transform: skewX(-12deg);
+  }
+  .group:hover .sheen::before {
+    transform: skewX(-12deg) translateX(260%);
+  }
+
+  /* A soft glow that follows the pointer; position fed via --mx / --my */
+  .spotlight::after {
+    content: "";
+    @apply pointer-events-none absolute inset-0 rounded-[inherit] opacity-0
+           transition-opacity duration-500;
+    background: radial-gradient(
+      22rem circle at var(--mx, 50%) var(--my, 50%),
+      theme("colors.gold.400 / 14%"),
+      transparent 60%
+    );
+  }
+  .spotlight:hover::after {
+    @apply opacity-100;
   }
 }
 

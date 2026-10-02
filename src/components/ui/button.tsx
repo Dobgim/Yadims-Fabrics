@@ -17,11 +17,11 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          "bg-brand-500 text-white shadow-soft hover:bg-brand-600 hover:shadow-lift hover:-translate-y-0.5",
+          "btn-shine bg-brand-500 text-white shadow-soft hover:bg-brand-600 hover:shadow-lift hover:-translate-y-0.5",
         /** House primary: deep green with a gold hairline that warms on hover. */
-        luxe: "bg-brand-700 text-white shadow-soft ring-1 ring-inset ring-gold-400/0 hover:bg-brand-600 hover:ring-gold-400/60 hover:shadow-lift hover:-translate-y-0.5",
+        luxe: "btn-shine bg-brand-700 text-white shadow-soft ring-1 ring-inset ring-gold-400/0 hover:bg-brand-600 hover:ring-gold-400/60 hover:shadow-lift hover:-translate-y-0.5",
         /** Gold call-to-action, used sparingly. */
-        gold: "bg-gold-400 text-brand-900 shadow-soft hover:bg-gold-300 hover:shadow-lift hover:-translate-y-0.5",
+        gold: "btn-shine bg-gold-400 text-brand-900 shadow-soft hover:bg-gold-300 hover:shadow-lift hover:-translate-y-0.5",
         destructive: "bg-destructive text-destructive-foreground shadow-sm hover:bg-destructive/90",
         outline:
           "border border-brand-700/25 bg-transparent text-brand-700 hover:border-brand-700 hover:bg-brand-500 hover:text-white dark:text-brand-100 dark:hover:text-white",
