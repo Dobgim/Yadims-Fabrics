@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 export function ContactBanner() {
   return (
     <section className="relative isolate overflow-hidden">
-      {/* House green over the drawn drape — no photograph, since the only
+      {/* House burgundy over the drawn drape — no photograph, since the only
           photographs on this site are ones the shop took itself. */}
       <div className="absolute inset-0 -z-10 bg-brand-900" aria-hidden />
       <div

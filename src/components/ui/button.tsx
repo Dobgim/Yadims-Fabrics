@@ -18,7 +18,7 @@ const buttonVariants = cva(
       variant: {
         default:
           "btn-shine bg-brand-500 text-white shadow-soft hover:bg-brand-600 hover:shadow-lift hover:-translate-y-0.5",
-        /** House primary: deep green with a gold hairline that warms on hover. */
+        /** House primary: deep burgundy with a gold hairline that warms on hover. */
         luxe: "btn-shine bg-brand-700 text-white shadow-soft ring-1 ring-inset ring-gold-400/0 hover:bg-brand-600 hover:ring-gold-400/60 hover:shadow-lift hover:-translate-y-0.5",
         /** Gold call-to-action, used sparingly. */
         gold: "btn-shine bg-gold-400 text-brand-900 shadow-soft hover:bg-gold-300 hover:shadow-lift hover:-translate-y-0.5",

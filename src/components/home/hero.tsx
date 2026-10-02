@@ -22,7 +22,7 @@ import { Button } from "@/components/ui/button";
  * Three stacked layers, painted back to front:
  *
  *   1. the vector drape  — 4KB, guarantees the hero is never a flat colour
- *   2. photographed silk — the real texture, tinted green by the scrims
+ *   2. photographed silk — the real texture, tinted burgundy by the scrims
  *   3. shop photography  — the owner's own shelves, once supplied
  *
  * Each is optional above the first, so the hero looks finished at every stage.
@@ -123,7 +123,7 @@ export function Hero() {
         />
 
         {/*
-          Green wash over the vector drape. Multiply keeps the drawn folds
+          Burgundy wash over the vector drape. Multiply keeps the drawn folds
           reading through it instead of flattening them.
         */}
         <div className="absolute inset-0 bg-brand-600 mix-blend-multiply" aria-hidden />
@@ -156,7 +156,7 @@ export function Hero() {
         aria-hidden
       />
       <div
-        className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_center,rgba(8,75,42,0.22)_10%,rgba(4,35,21,0.85)_100%)]"
+        className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_center,rgba(114,34,57,0.22)_10%,rgba(30,8,15,0.85)_100%)]"
         aria-hidden
       />
 
