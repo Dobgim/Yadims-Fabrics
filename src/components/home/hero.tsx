@@ -24,15 +24,15 @@ import { Button } from "@/components/ui/button";
  *
  *   1. the vector drape  — 4KB, guarantees the hero is never a flat colour
  *   2. live silk         — WebGL satin folds, moving from the first paint
- *   3. silk video        — the looping background film, once it can play
+ *   3. gown film         — the looping background video, once it can play
  *   4. shop photography  — the owner's own shelves, once supplied
  *
  * Each is optional above the first, so the hero looks finished at every stage.
  */
 const BACKDROP = brand.backdrop;
 const PHOTO = shopPhotos.laceShelves;
-const VIDEO = brand.silkVideo;
-const POSTER = brand.silkPoster;
+const VIDEO = brand.heroVideo;
+const POSTER = brand.heroPoster;
 
 /**
  * The entrance is CSS-driven (see `globals.css`) rather than JavaScript-driven.
@@ -137,8 +137,7 @@ export function Hero() {
         <SilkBackdrop className="absolute inset-0 h-full w-full" />
 
         {/*
-          3 — the looping silk film. It matches the live silk beneath, so it
-          can fade in whenever it is ready without a visible change of scene.
+          3 — the gown film. The live silk beneath covers its loading time.
           Skipped under reduced motion, where the live silk holds a still frame.
         */}
         {!reduceMotion ? (
@@ -158,6 +157,18 @@ export function Hero() {
             }`}
           />
         ) : null}
+
+        {/*
+          Burgundy tint over the film. The gowns are near-white, and without
+          this the white headline would sit on white lace. Fades in with the
+          film so the live silk underneath is not darkened twice.
+        */}
+        <div
+          className={`absolute inset-0 bg-brand-900/55 transition-opacity duration-[1600ms] ease-luxe ${
+            videoReady ? "opacity-100" : "opacity-0"
+          }`}
+          aria-hidden
+        />
 
         {/*
           4 — the owner's own shelves, if supplied. A plain <img>: routing a

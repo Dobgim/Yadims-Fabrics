@@ -5,10 +5,10 @@
  * uploaded by the shop through the dashboard and lives in Supabase Storage, so
  * a customer looking at a listing is looking at cloth the shop actually has.
  *
- * Decorative brand media is allowed alongside that (the owner relaxed the
- * original no-stock rule for backgrounds): the logo, the mark, a vector drape,
- * and the looping silk film behind the hero. These set the mood; none of them
- * is presented as a product.
+ * Decorative media is allowed alongside that (the owner relaxed the original
+ * no-stock rule for backgrounds): the logo, the mark, a vector drape, and the
+ * stock film of gowns behind the hero. These set the mood; none of them is
+ * presented as something the shop sells.
  */
 
 export const brand = {
@@ -19,13 +19,16 @@ export const brand = {
   /** Vector drape painted behind the hero, so it is never a flat colour. */
   backdrop: "/brand/fabric-backdrop.svg",
   /**
-   * 20-second seamless loop of burgundy satin folds (1280×720 H.264, ~1.3 MB),
-   * rendered from the same folds as the live hero silk. Replace the file to
-   * change the film; keep it muted, looping and small for mobile data.
+   * Hero background film: a bridal boutique, racks of lace gowns, a client
+   * choosing a dress. Stock footage from Mixkit (clip 51221, Mixkit Free
+   * License: commercial use, no attribution required), re-encoded to
+   * 1280×720 H.264, muted, ~1.5 MB, with a burgundy fade at each end so the
+   * loop restarts cleanly. Replace the file to change the film; keep it
+   * muted, landscape and small for mobile data.
    */
-  silkVideo: "/brand/silk-loop.mp4",
-  /** First frame of the film, shown while it loads. */
-  silkPoster: "/brand/silk-loop-poster.jpg",
+  heroVideo: "/brand/hero-dresses.mp4",
+  /** A frame of the film, shown while it loads. */
+  heroPoster: "/brand/hero-dresses-poster.jpg",
 } as const;
 
 /** Shown wherever a photograph has not been uploaded yet. */
