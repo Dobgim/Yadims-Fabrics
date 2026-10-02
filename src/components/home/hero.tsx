@@ -15,7 +15,7 @@ import { ArrowRight, ArrowUpRight, ChevronDown } from "lucide-react";
 
 import { siteConfig } from "@/config/site";
 import { storeStats } from "@/data/company";
-import { brand, shopPhotos, shopVideos } from "@/data/images";
+import { brand, shopPhotos } from "@/data/images";
 import { SilkBackdrop } from "@/components/home/silk-backdrop";
 import { Button } from "@/components/ui/button";
 
@@ -23,15 +23,16 @@ import { Button } from "@/components/ui/button";
  * Stacked layers, painted back to front:
  *
  *   1. the vector drape  — 4KB, guarantees the hero is never a flat colour
- *   2. animated silk     — live WebGL satin folds, the moving background
- *   3. shop photography  — the owner's own shelves, once supplied
- *   4. shop footage      — the owner's own fabric video, once supplied
+ *   2. live silk         — WebGL satin folds, moving from the first paint
+ *   3. silk video        — the looping background film, once it can play
+ *   4. shop photography  — the owner's own shelves, once supplied
  *
  * Each is optional above the first, so the hero looks finished at every stage.
  */
 const BACKDROP = brand.backdrop;
 const PHOTO = shopPhotos.laceShelves;
-const VIDEO = shopVideos.hero;
+const VIDEO = brand.silkVideo;
+const POSTER = brand.silkPoster;
 
 /**
  * The entrance is CSS-driven (see `globals.css`) rather than JavaScript-driven.
@@ -132,11 +133,34 @@ export function Hero() {
         */}
         <div className="absolute inset-0 bg-brand-600 mix-blend-multiply" aria-hidden />
 
-        {/* 2 — animated silk; transparent until WebGL draws its first frame */}
+        {/* 2 — live silk; transparent until WebGL draws its first frame */}
         <SilkBackdrop className="absolute inset-0 h-full w-full" />
 
         {/*
-          2 — the owner's own shelves, if supplied. A plain <img>: routing a
+          3 — the looping silk film. It matches the live silk beneath, so it
+          can fade in whenever it is ready without a visible change of scene.
+          Skipped under reduced motion, where the live silk holds a still frame.
+        */}
+        {!reduceMotion ? (
+          <video
+            src={VIDEO}
+            poster={POSTER}
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="auto"
+            aria-hidden
+            onCanPlay={() => setVideoReady(true)}
+            onError={() => setVideoReady(false)}
+            className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-[1600ms] ease-luxe ${
+              videoReady ? "opacity-100" : "opacity-0"
+            }`}
+          />
+        ) : null}
+
+        {/*
+          4 — the owner's own shelves, if supplied. A plain <img>: routing a
           not-yet-uploaded file through the optimiser answers 400 and fills the
           console with noise, whereas a native <img> fails silently.
         */}
@@ -152,27 +176,6 @@ export function Hero() {
           }`}
         />
 
-        {/*
-          4 — the owner's own footage. Hidden until it can play, so a missing
-          file costs one quiet 404 and the silk shows through. Not autoplayed
-          for visitors who ask for reduced motion.
-        */}
-        {!reduceMotion ? (
-          <video
-            src={VIDEO}
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="auto"
-            aria-hidden
-            onCanPlay={() => setVideoReady(true)}
-            onError={() => setVideoReady(false)}
-            className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-[1600ms] ease-luxe ${
-              videoReady ? "opacity-60" : "opacity-0"
-            }`}
-          />
-        ) : null}
       </motion.div>
 
       {/*

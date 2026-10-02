@@ -1,15 +1,14 @@
 /**
- * Brand assets only.
+ * Brand assets.
  *
- * There is no stock photography in this project. Every photograph on the site
- * is uploaded by the shop through the dashboard and lives in Supabase Storage
- * — fabrics, gallery, everything. The owner asked for it that way, and it is
- * the honest arrangement: a customer looking at a photograph on this site is
- * looking at cloth the shop actually has.
+ * Product photographs are never stock: every picture of a fabric for sale is
+ * uploaded by the shop through the dashboard and lives in Supabase Storage, so
+ * a customer looking at a listing is looking at cloth the shop actually has.
  *
- * What remains here is drawn artwork, not photography: the logo, the mark and
- * a vector drape used as a background. Those are part of the brand rather than
- * a claim about stock.
+ * Decorative brand media is allowed alongside that (the owner relaxed the
+ * original no-stock rule for backgrounds): the logo, the mark, a vector drape,
+ * and the looping silk film behind the hero. These set the mood; none of them
+ * is presented as a product.
  */
 
 export const brand = {
@@ -19,6 +18,14 @@ export const brand = {
   mark: "/brand/yadims-mark.svg",
   /** Vector drape painted behind the hero, so it is never a flat colour. */
   backdrop: "/brand/fabric-backdrop.svg",
+  /**
+   * 20-second seamless loop of burgundy satin folds (1280×720 H.264, ~1.3 MB),
+   * rendered from the same folds as the live hero silk. Replace the file to
+   * change the film; keep it muted, looping and small for mobile data.
+   */
+  silkVideo: "/brand/silk-loop.mp4",
+  /** First frame of the film, shown while it loads. */
+  silkPoster: "/brand/silk-loop-poster.jpg",
 } as const;
 
 /** Shown wherever a photograph has not been uploaded yet. */
@@ -37,12 +44,3 @@ export const shopPhotos = {
 
 export const allShopPhotos = Object.values(shopPhotos);
 
-/**
- * The owner's own footage, dropped into `public/shop/` by hand. Optional, like
- * the photographs: a missing file simply does not render, and the animated
- * silk behind it shows instead. Keep it short, muted and small (under ~4 MB),
- * since most visitors are on mobile data.
- */
-export const shopVideos = {
-  hero: "/shop/hero-fabric.mp4",
-} as const;
