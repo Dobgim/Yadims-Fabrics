@@ -24,7 +24,7 @@ interface BackgroundVideoProps {
 export function BackgroundVideo({
   src = brand.heroVideo,
   poster = brand.heroPoster,
-  tintClassName = "bg-brand-900/65",
+  tintClassName = "bg-brand-900/45",
   className,
 }: BackgroundVideoProps) {
   const reduceMotion = useReducedMotion();

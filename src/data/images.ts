@@ -21,9 +21,9 @@ export const brand = {
   /**
    * Hero background film: a bridal boutique, racks of lace gowns, a client
    * choosing a dress. Stock footage from Mixkit (clip 51221, Mixkit Free
-   * License: commercial use, no attribution required), re-encoded to
-   * 1280×720 H.264, muted, ~1.5 MB, with a burgundy fade at each end so the
-   * loop restarts cleanly. Replace the file to change the film; keep it
+   * License: commercial use, no attribution required), the first 12 s
+   * re-encoded at 1920×1080 H.264, muted, ~3.1 MB, with a green fade at each
+   * end so the loop restarts cleanly. Replace the file to change the film; keep it
    * muted, landscape and small for mobile data.
    */
   heroVideo: "/brand/hero-dresses.mp4",

@@ -75,16 +75,16 @@ function SplitLetters({ text, start, step = 0.04 }: { text: string; start: numbe
  * client render the same markup.
  */
 const DUST = [
-  { left: "6%", bottom: "4%", size: 3, duration: "14s", delay: "0s", drift: "18px" },
-  { left: "14%", bottom: "18%", size: 2, duration: "18s", delay: "4s", drift: "-12px" },
-  { left: "23%", bottom: "8%", size: 4, duration: "16s", delay: "8s", drift: "26px" },
-  { left: "34%", bottom: "2%", size: 2, duration: "20s", delay: "2s", drift: "-20px" },
-  { left: "45%", bottom: "12%", size: 3, duration: "15s", delay: "10s", drift: "14px" },
-  { left: "57%", bottom: "6%", size: 2, duration: "19s", delay: "6s", drift: "-16px" },
-  { left: "66%", bottom: "16%", size: 4, duration: "17s", delay: "1s", drift: "22px" },
-  { left: "76%", bottom: "3%", size: 2, duration: "21s", delay: "9s", drift: "-24px" },
-  { left: "86%", bottom: "10%", size: 3, duration: "16s", delay: "5s", drift: "12px" },
-  { left: "94%", bottom: "20%", size: 2, duration: "18s", delay: "12s", drift: "-10px" },
+  { left: "6%", bottom: "4%", size: 5, duration: "14s", delay: "0s", drift: "18px" },
+  { left: "14%", bottom: "18%", size: 4, duration: "18s", delay: "4s", drift: "-12px" },
+  { left: "23%", bottom: "8%", size: 6, duration: "16s", delay: "8s", drift: "26px" },
+  { left: "34%", bottom: "2%", size: 4, duration: "20s", delay: "2s", drift: "-20px" },
+  { left: "45%", bottom: "12%", size: 5, duration: "15s", delay: "10s", drift: "14px" },
+  { left: "57%", bottom: "6%", size: 4, duration: "19s", delay: "6s", drift: "-16px" },
+  { left: "66%", bottom: "16%", size: 6, duration: "17s", delay: "1s", drift: "22px" },
+  { left: "76%", bottom: "3%", size: 4, duration: "21s", delay: "9s", drift: "-24px" },
+  { left: "86%", bottom: "10%", size: 5, duration: "16s", delay: "5s", drift: "12px" },
+  { left: "94%", bottom: "20%", size: 4, duration: "18s", delay: "12s", drift: "-10px" },
 ];
 
 export function Hero() {
@@ -104,7 +104,7 @@ export function Hero() {
   const pointerY = useMotionValue(40);
   const glowX = useSpring(pointerX, { stiffness: 60, damping: 20 });
   const glowY = useSpring(pointerY, { stiffness: 60, damping: 20 });
-  const glow = useMotionTemplate`radial-gradient(38rem circle at ${glowX}% ${glowY}%, rgba(212,175,55,0.16), transparent 65%)`;
+  const glow = useMotionTemplate`radial-gradient(38rem circle at ${glowX}% ${glowY}%, rgba(212,175,55,0.24), transparent 65%)`;
 
   const onPointerMove = (event: React.PointerEvent<HTMLElement>) => {
     if (event.pointerType !== "mouse" || reduceMotion) return;
@@ -128,7 +128,7 @@ export function Hero() {
         />
 
         {/*
-          Burgundy wash over the vector drape. Multiply keeps the drawn folds
+          Green wash over the vector drape. Multiply keeps the drawn folds
           reading through it instead of flattening them.
         */}
         <div className="absolute inset-0 bg-brand-600 mix-blend-multiply" aria-hidden />
@@ -159,12 +159,12 @@ export function Hero() {
         ) : null}
 
         {/*
-          Burgundy tint over the film. The gowns are near-white, and without
-          this the white headline would sit on white lace. Fades in with the
-          film so the live silk underneath is not darkened twice.
+          Light green tint over the film: enough to bed it into the brand
+          without dimming it. The copy's own text shadow does the rest of the
+          legibility work. Fades in with the film.
         */}
         <div
-          className={`absolute inset-0 bg-brand-900/55 transition-opacity duration-[1600ms] ease-luxe ${
+          className={`absolute inset-0 bg-brand-900/30 transition-opacity duration-[1600ms] ease-luxe ${
             videoReady ? "opacity-100" : "opacity-0"
           }`}
           aria-hidden
@@ -195,11 +195,11 @@ export function Hero() {
         contrast for the copy, so the folds stay legible behind it.
       */}
       <div
-        className="absolute inset-0 -z-10 bg-gradient-to-b from-brand-900/55 via-brand-900/25 to-brand-900/80"
+        className="absolute inset-0 -z-10 bg-gradient-to-b from-brand-900/40 via-transparent to-brand-900/60"
         aria-hidden
       />
       <div
-        className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_center,rgba(114,34,57,0.22)_10%,rgba(30,8,15,0.85)_100%)]"
+        className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_center,rgba(4,35,21,0.08)_20%,rgba(4,35,21,0.55)_100%)]"
         aria-hidden
       />
 
@@ -215,7 +215,7 @@ export function Hero() {
         {DUST.map((speck) => (
           <span
             key={speck.left}
-            className="gold-dust absolute rounded-full bg-gold-300 shadow-[0_0_8px_2px_rgba(222,194,96,0.45)]"
+            className="gold-dust absolute rounded-full bg-gold-200 shadow-[0_0_12px_3px_rgba(222,194,96,0.7)]"
             style={
               {
                 left: speck.left,
@@ -245,7 +245,7 @@ export function Hero() {
               animationDuration: thread.duration,
               animationDelay: thread.delay,
             }}
-            className="thread-drift absolute left-0 h-px w-[45%] bg-gradient-to-r from-transparent via-gold-400/70 to-transparent"
+            className="thread-drift absolute left-0 h-0.5 w-[45%] bg-gradient-to-r from-transparent via-gold-300 to-transparent"
           />
         ))}
       </div>
@@ -253,7 +253,7 @@ export function Hero() {
       {/* -------------------------------------------------- Content */}
       <motion.div
         style={{ y: copyY, opacity: copyOpacity }}
-        className="container flex flex-col items-center py-28 text-center md:py-32"
+        className="container flex flex-col items-center py-28 text-center [text-shadow:0_2px_24px_rgba(0,0,0,0.5)] md:py-32"
       >
         <p className="hero-rise flex items-center gap-4 text-eyebrow font-medium uppercase text-gold-400">
           <span className="h-px w-8 bg-gold-400/70 sm:w-12" aria-hidden />

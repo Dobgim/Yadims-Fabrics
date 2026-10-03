@@ -9,17 +9,17 @@ import { BackgroundVideo } from "@/components/shared/background-video";
 export function ContactBanner() {
   return (
     <section className="relative isolate overflow-hidden">
-      {/* House burgundy over the drawn drape, shown until the film is ready */}
+      {/* House green over the drawn drape, shown until the film is ready */}
       <div className="absolute inset-0 -z-10 bg-brand-900" aria-hidden />
       <div
         className="absolute inset-0 -z-10 bg-[url('/brand/fabric-backdrop.svg')] bg-cover bg-center opacity-25"
         aria-hidden
       />
 
-      {/* The same gown film as the hero, under a heavier tint for the body copy */}
-      <BackgroundVideo className="-z-10" tintClassName="bg-brand-900/70" />
+      {/* The same gown film as the hero; the copy carries a soft shadow for legibility */}
+      <BackgroundVideo className="-z-10" tintClassName="bg-brand-900/50" />
 
-      <div className="container flex flex-col items-center gap-9 py-24 text-center text-white md:py-32">
+      <div className="container flex flex-col items-center gap-9 py-24 text-center text-white [text-shadow:0_2px_18px_rgba(0,0,0,0.45)] md:py-32">
         <p className="eyebrow text-gold-400">Come and feel the cloth</p>
 
         <h2 className="max-w-3xl text-display-md text-white">

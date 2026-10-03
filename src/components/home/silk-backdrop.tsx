@@ -20,7 +20,7 @@ attribute vec2 a;
 void main() { gl_Position = vec4(a, 0.0, 1.0); }
 `;
 
-// Colours are the brand burgundy scale (#3A0F1D, #722239, #A63A55) and gold #DEC260.
+// Colours are the brand green scale (#042315, #084B2A, #2E9265) and gold #DEC260.
 const FRAGMENT = `
 precision mediump float;
 uniform vec2 r;
@@ -49,9 +49,9 @@ void main() {
   float diffuse = clamp(dot(n, light), 0.0, 1.0);
   float facing = clamp(dot(n, halfway), 0.0, 1.0);
 
-  vec3 deep = vec3(0.227, 0.059, 0.114);
-  vec3 wine = vec3(0.447, 0.133, 0.224);
-  vec3 rose = vec3(0.651, 0.227, 0.333);
+  vec3 deep = vec3(0.016, 0.137, 0.082);
+  vec3 wine = vec3(0.031, 0.294, 0.165);
+  vec3 rose = vec3(0.180, 0.573, 0.396);
   vec3 gold = vec3(0.871, 0.761, 0.376);
 
   vec3 col = mix(deep, wine, diffuse * diffuse);
