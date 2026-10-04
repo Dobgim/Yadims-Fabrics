@@ -5,6 +5,7 @@ import { siteConfig } from "@/config/site";
 import { whatsappLink } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { BackgroundVideo } from "@/components/shared/background-video";
+import { OpenStatus } from "@/components/shared/open-status";
 
 export function ContactBanner() {
   return (
@@ -58,7 +59,9 @@ export function ContactBanner() {
           </Button>
         </div>
 
-        <dl className="mt-6 grid gap-x-12 gap-y-3 text-sm text-white/60 sm:grid-cols-3">
+        <OpenStatus tone="dark" className="mt-4 [text-shadow:none]" />
+
+        <dl className="grid gap-x-12 gap-y-3 text-sm text-white/60 sm:grid-cols-3">
           {siteConfig.contact.hours.map((slot) => (
             <div key={slot.day} className="flex flex-col gap-1">
               <dt className="text-xs uppercase tracking-[0.16em] text-white/40">{slot.day}</dt>

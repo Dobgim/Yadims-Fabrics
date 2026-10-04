@@ -12,6 +12,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Hero } from "@/components/home/hero";
 import { FabricRibbon } from "@/components/home/fabric-ribbon";
+import { HowToOrder } from "@/components/home/how-to-order";
 import { CategoryShowcase } from "@/components/home/category-showcase";
 import { CollectionFeature } from "@/components/home/collection-feature";
 import { ProductCarousel } from "@/components/shop/product-carousel";
@@ -73,6 +74,9 @@ export default async function HomePage() {
         </div>
       </section>
       ) : null}
+
+      {/* ------------------------------------------------ How to order */}
+      <HowToOrder />
 
       {/* ---------------------------------------------- Featured fabrics */}
       {featured.length ? (

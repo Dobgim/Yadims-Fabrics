@@ -1,8 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { Heart } from "lucide-react";
+import { Heart, MessageCircle } from "lucide-react";
 
+import { siteConfig } from "@/config/site";
+import { whatsappLink } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ProductGrid } from "@/components/shop/product-grid";
@@ -45,16 +47,33 @@ export function WishlistView({ products }: { products: ProductRow[] }) {
   }
 
 
+  // One message for the whole list, so a customer comparing several fabrics
+  // gets every price in a single conversation instead of one chat per bolt.
+  const enquireAll = whatsappLink(
+    siteConfig.contact.whatsapp,
+    [
+      `Hello ${siteConfig.shortName} — I would like prices and availability for these fabrics:`,
+      ...saved.map((p, i) => `${i + 1}. ${p.name} — ${siteConfig.url}/shop/${p.slug}`),
+    ].join("\n"),
+  );
+
   return (
     <div className="space-y-10">
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border pb-6">
         <p className="text-sm text-muted-foreground">
           <span className="font-medium text-foreground tabular-nums">{saved.length}</span>{" "}
-          {saved.length === 1 ? "fabric" : "fabrics"} saved. Open any one to enquire on WhatsApp.
+          {saved.length === 1 ? "fabric" : "fabrics"} saved. Ask about them all in one message.
         </p>
-        <Button asChild variant="outline" size="sm">
-          <Link href="/shop">Browse more</Link>
-        </Button>
+        <div className="flex flex-wrap gap-2">
+          <Button asChild variant="luxe" size="sm">
+            <a href={enquireAll} target="_blank" rel="noreferrer noopener">
+              <MessageCircle /> Ask about {saved.length === 1 ? "it" : `all ${saved.length}`} on WhatsApp
+            </a>
+          </Button>
+          <Button asChild variant="outline" size="sm">
+            <Link href="/shop">Browse more</Link>
+          </Button>
+        </div>
       </div>
 
       <ProductGrid products={saved} columns={3} priorityCount={3} />

@@ -7,6 +7,7 @@ import { whatsappLink } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { PageHeader } from "@/components/shared/page-header";
 import { Reveal } from "@/components/shared/reveal";
+import { OpenStatus } from "@/components/shared/open-status";
 import { ContactForm } from "@/components/contact/contact-form";
 
 export const metadata: Metadata = {
@@ -146,6 +147,7 @@ export default function ContactPage() {
               <h2 className="flex items-center gap-2.5 font-display text-xl">
                 <Clock className="h-4 w-4 text-brand-500" aria-hidden /> Opening hours
               </h2>
+              <OpenStatus className="mt-4" />
               <dl className="mt-5 space-y-3 text-sm">
                 {siteConfig.contact.hours.map((slot) => (
                   <div key={slot.day} className="flex justify-between gap-4">

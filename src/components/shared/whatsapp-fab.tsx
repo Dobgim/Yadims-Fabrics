@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { MessageCircle, X } from "lucide-react";
 
@@ -11,6 +12,7 @@ import { whatsappLink } from "@/lib/utils";
 export function WhatsAppFab() {
   const [expanded, setExpanded] = React.useState(false);
   const [visible, setVisible] = React.useState(false);
+  const pathname = usePathname();
 
   // Hold the button back until the visitor has engaged with the page.
   React.useEffect(() => {
@@ -20,9 +22,14 @@ export function WhatsAppFab() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  // On a fabric's page, the message points at that fabric, so the shop knows
+  // what the customer is looking at without having to ask.
+  const onFabric = pathname.startsWith("/shop/");
   const href = whatsappLink(
     siteConfig.contact.whatsapp,
-    "Hello YADIMS — I have a question about a fabric.",
+    onFabric
+      ? `Hello YADIMS — I have a question about this fabric: ${siteConfig.url}${pathname}`
+      : "Hello YADIMS — I have a question about a fabric.",
   );
 
   return (

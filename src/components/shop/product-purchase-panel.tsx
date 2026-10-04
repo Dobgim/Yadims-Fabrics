@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { ColorPicker } from "@/components/shop/color-picker";
 import { QuantityStepper } from "@/components/shop/quantity-stepper";
+import { ShareFabric } from "@/components/shop/share-fabric";
 import { useStore } from "@/components/providers/store-provider";
 import type { ProductRow } from "@/types/database";
 
@@ -122,6 +123,8 @@ export function ProductPurchasePanel({ product }: { product: ProductRow }) {
           <Heart className={cn(saved && "fill-brand-500 text-brand-500")} />
           {saved ? "Saved" : "Save to my fabrics"}
         </Button>
+
+        <ShareFabric name={product.name} slug={product.slug} />
       </div>
 
       <div className="grid gap-3 sm:grid-cols-2">

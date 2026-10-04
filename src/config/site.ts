@@ -28,6 +28,16 @@ export const siteConfig = {
       { day: "Saturday", time: "8:00 — 19:00" },
       { day: "Sunday", time: "Closed" },
     ],
+    /**
+     * The same hours in machine form, for the live "Open now" badge. Days are
+     * JavaScript weekdays (0 = Sunday); times are shop-local 24-hour clock.
+     * Keep in step with `hours` above.
+     */
+    timeZone: "Africa/Douala",
+    schedule: [
+      { days: [1, 2, 3, 4, 5], open: "08:00", close: "18:30" },
+      { days: [6], open: "08:00", close: "19:00" },
+    ],
   },
   social: {
     instagram: "https://instagram.com/yadimsfabrics",
