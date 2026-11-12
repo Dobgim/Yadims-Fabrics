@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 
+import { pageMetadata } from "@/lib/seo";
 import { galleryCategories } from "@/data/content";
 import { getGalleryItems } from "@/lib/queries/content";
 import { PageHeader } from "@/components/shared/page-header";
@@ -8,12 +9,12 @@ import { ContactBanner } from "@/components/shared/contact-banner";
 
 export const revalidate = 300;
 
-export const metadata: Metadata = {
-  title: "Gallery",
+export const metadata: Metadata = pageMetadata({
+  title: "Inside Our Fabric Shop in Yaoundé – Photo Gallery",
   description:
-    "Inside the YADIMS shop — the bolt wall, fabric displays, new stock arrivals, trunk shows and finished pieces made by our customers.",
-  alternates: { canonical: "/gallery" },
-};
+    "See inside YADIMS Fabrics in Tam-Tam, Yaoundé: our lace and bridal fabric displays, new stock arrivals and finished outfits sewn by our customers.",
+  path: "/gallery",
+});
 
 export default async function GalleryPage() {
   const items = await getGalleryItems();

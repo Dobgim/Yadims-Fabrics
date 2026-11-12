@@ -1,5 +1,6 @@
 import { siteConfig } from "@/config/site";
 import type { ProductRow } from "@/types/database";
+import { DEFAULT_OG_IMAGE, HOME_DESCRIPTION, SEO_BRAND, SEO_KEYWORDS, productDescription } from "@/lib/seo";
 
 // Characters that can break out of a <script> tag. The two separators are
 // built from their code points so no literal U+2028/U+2029 byte ever appears
@@ -45,19 +46,38 @@ export function OrganizationJsonLd() {
     <JsonLd
       data={{
         "@context": "https://schema.org",
-        "@type": "Store",
+        "@type": ["Store", "ClothingStore"],
+        "@id": `${siteConfig.url}/#store`,
         name: siteConfig.name,
-        description: siteConfig.description,
+        alternateName: [SEO_BRAND, "YADIMS", "YADIMS Fabrics Yaoundé"],
+        description: HOME_DESCRIPTION,
         url: siteConfig.url,
+        logo: `${siteConfig.url}/brand/yadims-logo.svg`,
+        image: `${siteConfig.url}${DEFAULT_OG_IMAGE.url}`,
         telephone: siteConfig.contact.phone,
         email: siteConfig.contact.email,
         slogan: siteConfig.tagline,
+        currenciesAccepted: siteConfig.currency,
+        paymentAccepted: "Cash, Mobile Money, Bank Transfer",
+        keywords: SEO_KEYWORDS.slice(0, 12).join(", "),
         address: {
           "@type": "PostalAddress",
           streetAddress: siteConfig.contact.address.line1,
           addressLocality: "Yaoundé",
           addressRegion: "Centre",
           addressCountry: "CM",
+        },
+        hasMap: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(siteConfig.contact.mapQuery)}`,
+        areaServed: [
+          { "@type": "City", name: "Yaoundé" },
+          { "@type": "City", name: "Douala" },
+          { "@type": "Country", name: "Cameroon" },
+        ],
+        contactPoint: {
+          "@type": "ContactPoint",
+          telephone: siteConfig.contact.phone,
+          contactType: "sales",
+          areaServed: "CM",
         },
         openingHoursSpecification: [
           {
@@ -73,7 +93,33 @@ export function OrganizationJsonLd() {
             closes: "19:00",
           },
         ],
-        sameAs: [siteConfig.social.instagram, siteConfig.social.facebook],
+        sameAs: [siteConfig.social.instagram, siteConfig.social.facebook, siteConfig.social.tiktok],
+      }}
+    />
+  );
+}
+
+/** Names the site itself, and tells Google the shop search can be used from results. */
+export function WebsiteJsonLd() {
+  return (
+    <JsonLd
+      data={{
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "@id": `${siteConfig.url}/#website`,
+        name: siteConfig.name,
+        alternateName: SEO_BRAND,
+        url: siteConfig.url,
+        inLanguage: "en",
+        publisher: { "@id": `${siteConfig.url}/#store` },
+        potentialAction: {
+          "@type": "SearchAction",
+          target: {
+            "@type": "EntryPoint",
+            urlTemplate: `${siteConfig.url}/shop?q={search_term_string}`,
+          },
+          "query-input": "required name=search_term_string",
+        },
       }}
     />
   );
@@ -86,12 +132,14 @@ export function ProductJsonLd({ product }: { product: ProductRow }) {
         "@context": "https://schema.org",
         "@type": "Product",
         name: product.name,
-        description: product.short_description ?? product.description ?? undefined,
+        description: product.description || product.short_description || productDescription(product),
         sku: product.sku ?? undefined,
         image: product.images,
         material: product.material ?? undefined,
         color: product.colors.join(", ") || undefined,
-        brand: { "@type": "Brand", name: siteConfig.shortName },
+        brand: { "@type": "Brand", name: SEO_BRAND },
+        category: product.material ?? "Fabric",
+        keywords: [...product.tags, "fabric Yaoundé", "fabric Cameroon"].join(", "),
         offers: {
           "@type": "Offer",
           url: `${siteConfig.url}/shop/${product.slug}`,
@@ -102,7 +150,8 @@ export function ProductJsonLd({ product }: { product: ProductRow }) {
             product.stock_quantity > 0
               ? "https://schema.org/InStock"
               : "https://schema.org/OutOfStock",
-          seller: { "@type": "Organization", name: siteConfig.name },
+          areaServed: "CM",
+          seller: { "@id": `${siteConfig.url}/#store` },
         },
         // No aggregateRating either — the shop has no reviews to cite, and
         // publishing one would assert something to search engines nothing backs.

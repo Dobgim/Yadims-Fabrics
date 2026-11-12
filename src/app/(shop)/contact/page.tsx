@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Clock, Facebook, Instagram, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 
+import { pageMetadata } from "@/lib/seo";
 import { siteConfig } from "@/config/site";
 import { publicEnv } from "@/lib/env";
 import { whatsappLink } from "@/lib/utils";
@@ -10,12 +11,12 @@ import { Reveal } from "@/components/shared/reveal";
 import { OpenStatus } from "@/components/shared/open-status";
 import { ContactForm } from "@/components/contact/contact-form";
 
-export const metadata: Metadata = {
-  title: "Contact",
+export const metadata: Metadata = pageMetadata({
+  title: "Contact Our Fabric Store in Tam-Tam, Yaoundé",
   description:
-    "Visit YADIMS Fabrics & Seams at Tam-Tam, opposite Bali Hotel in Yaoundé. WhatsApp, phone, email and opening hours, plus a form for recommendations and bulk enquiries.",
-  alternates: { canonical: "/contact" },
-};
+    "Visit YADIMS Fabrics at Tam-Tam, opposite Bali Hotel, Yaoundé. WhatsApp +237 677 69 39 01 for lace, bridal and wholesale fabric orders. Open Mon–Sat.",
+  path: "/contact",
+});
 
 /**
  * Google Maps embed. Falls back to a plain Maps link when no API key is set,

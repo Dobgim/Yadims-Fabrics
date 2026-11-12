@@ -8,18 +8,19 @@ import {
   searchProducts,
   type SortKey,
 } from "@/lib/queries/products";
+import { pageMetadata } from "@/lib/seo";
 import { PageHeader } from "@/components/shared/page-header";
 import { FilterDrawer, FilterSidebar } from "@/components/shop/filter-sidebar";
 import { ShopResults } from "@/components/shop/shop-results";
 import { ProductGridSkeleton } from "@/components/shop/product-grid-skeleton";
 import { ContactBanner } from "@/components/shared/contact-banner";
 
-export const metadata: Metadata = {
-  title: "Shop Fabrics",
+export const metadata: Metadata = pageMetadata({
+  title: "Shop Lace, Brocade & Bridal Fabrics in Yaoundé",
   description:
-    "Browse the full YADIMS shelf — luxury lace, mulberry silk, bridal mikado, wax print, velvet and linen. Weight, width and origin published on every bolt.",
-  alternates: { canonical: "/shop" },
-};
+    "Shop beaded lace, sequin net lace, French tulle lace, jacquard brocade and bridal fabrics in stock in Yaoundé. Width, weight and origin on every fabric.",
+  path: "/shop",
+});
 
 const PER_PAGE = 9;
 

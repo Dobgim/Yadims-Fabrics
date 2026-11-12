@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight, Check, MessageCircle } from "lucide-react";
 import * as Icons from "lucide-react";
 
+import { pageMetadata } from "@/lib/seo";
 import { services, whyChooseUs } from "@/data/company";
 import { siteConfig } from "@/config/site";
 import { cn, whatsappLink } from "@/lib/utils";
@@ -13,12 +14,12 @@ import { Reveal } from "@/components/shared/reveal";
 import { WhyChooseUs } from "@/components/shared/why-choose-us";
 import { ContactBanner } from "@/components/shared/contact-banner";
 
-export const metadata: Metadata = {
-  title: "Services",
+export const metadata: Metadata = pageMetadata({
+  title: "Wholesale Fabric, Aso-Ebi & Bridal Fabric Services",
   description:
-    "Fabric sales, wholesale supply, bulk and aso-ebi coordination, fashion consultation, recommendations and special sourcing from YADIMS Fabrics & Seams.",
-  alternates: { canonical: "/services" },
-};
+    "Fabric sales, wholesale fabric supply, aso-ebi and bulk wedding orders, fashion consultation and special sourcing from YADIMS Fabrics in Yaoundé, Cameroon.",
+  path: "/services",
+});
 
 function ServiceIcon({ name }: { name: string }) {
   const Component = (Icons as unknown as Record<string, Icons.LucideIcon>)[name] ?? Icons.Sparkles;

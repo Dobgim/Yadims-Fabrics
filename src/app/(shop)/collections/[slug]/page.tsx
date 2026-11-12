@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { ArrowRight } from "lucide-react";
 
 import { getCollections, getProductsByCollectionSlug } from "@/lib/queries/products";
+import { describeWithTail, pageMetadata } from "@/lib/seo";
 import { Button } from "@/components/ui/button";
 import { PageHeader } from "@/components/shared/page-header";
 import { SectionHeading } from "@/components/shared/section-heading";
@@ -26,16 +27,20 @@ export async function generateMetadata({
   const collection = (await getCollections()).find((c) => c.slug === slug);
   if (!collection) return { title: "Collection not found" };
 
-  return {
-    title: collection.name,
-    description: collection.description ?? collection.tagline ?? undefined,
-    alternates: { canonical: `/collections/${collection.slug}` },
-    openGraph: {
-      title: collection.name,
-      description: collection.description ?? undefined,
-      images: collection.cover_image_url ? [collection.cover_image_url] : undefined,
-    },
-  };
+  const name = /fabric|lace/i.test(collection.name) ? collection.name : `${collection.name} Fabrics`;
+  const intro = collection.description || collection.tagline || `${name} chosen by hand.`;
+
+  return pageMetadata({
+    title: `${name} Collection – Yaoundé, Cameroon`,
+    description: describeWithTail(
+      intro,
+      " Shop in Yaoundé or order on WhatsApp — delivery across Cameroon.",
+    ),
+    path: `/collections/${collection.slug}`,
+    images: collection.cover_image_url
+      ? [{ url: collection.cover_image_url, alt: `${name} at YADIMS Fabrics, Yaoundé` }]
+      : undefined,
+  });
 }
 
 export default async function CollectionPage({

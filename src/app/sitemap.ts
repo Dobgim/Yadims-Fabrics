@@ -2,15 +2,22 @@ import type { MetadataRoute } from "next";
 
 import { siteConfig } from "@/config/site";
 import { legalSlugs } from "@/data/legal";
+import { DEFAULT_OG_IMAGE } from "@/lib/seo";
 import { getAllProducts, getCollections } from "@/lib/queries/products";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = siteConfig.url;
   const now = new Date();
+  const absolute = (src: string) => (src.startsWith("http") ? src : `${base}${src}`);
 
   const staticRoutes: MetadataRoute.Sitemap = (
     [
-      { url: base, changeFrequency: "weekly", priority: 1 },
+      {
+        url: base,
+        changeFrequency: "weekly",
+        priority: 1,
+        images: [`${base}${DEFAULT_OG_IMAGE.url}`],
+      },
       { url: `${base}/shop`, changeFrequency: "daily", priority: 0.9 },
       { url: `${base}/preorder`, changeFrequency: "daily", priority: 0.8 },
       { url: `${base}/collections`, changeFrequency: "weekly", priority: 0.8 },
@@ -31,12 +38,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: now,
       changeFrequency: "weekly" as const,
       priority: 0.7,
+      images: collection.cover_image_url ? [absolute(collection.cover_image_url)] : undefined,
     })),
     ...products.map((product) => ({
       url: `${base}/shop/${product.slug}`,
       lastModified: new Date(product.updated_at),
       changeFrequency: "weekly" as const,
       priority: 0.8,
+      // Image sitemap entries let the fabric photos be found in Google Images.
+      images: product.images.slice(0, 6).map(absolute),
     })),
     ...legalSlugs.map((slug) => ({
       url: `${base}/${slug}`,

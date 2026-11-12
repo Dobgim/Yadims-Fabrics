@@ -6,6 +6,7 @@ import Link from "next/link";
 import { ArrowRight, MessageCircle } from "lucide-react";
 
 import { fabricEnquiryLink } from "@/lib/utils";
+import { productImageAlt } from "@/lib/seo";
 import { siteConfig } from "@/config/site";
 import { Button } from "@/components/ui/button";
 import {
@@ -49,7 +50,7 @@ export function QuickViewDialog({ product, open, onOpenChange }: QuickViewDialog
             {product.images[0] ? (
               <Image
                 src={product.images[0]}
-                alt={product.name}
+                alt={productImageAlt(product)}
                 fill
                 sizes="(min-width: 768px) 24rem, 100vw"
                 className="object-cover"

@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
 
+import { pageMetadata } from "@/lib/seo";
 import { legalDocuments } from "@/data/legal";
 import { LegalPage } from "@/components/legal/legal-page";
 
 const document = legalDocuments["terms"];
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: document.title,
   description: document.summary,
-  alternates: { canonical: "/terms" },
-};
+  path: "/terms",
+});
 
 export default function Page() {
   return <LegalPage document={document} />;

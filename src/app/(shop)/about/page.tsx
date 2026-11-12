@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Compass, Eye, Target } from "lucide-react";
 
+import { pageMetadata } from "@/lib/seo";
 import { coreValues, storeStats, timeline, whyChooseUs } from "@/data/company";
 import { PageHeader } from "@/components/shared/page-header";
 import { SectionHeading } from "@/components/shared/section-heading";
@@ -8,12 +9,12 @@ import { Reveal } from "@/components/shared/reveal";
 import { WhyChooseUs } from "@/components/shared/why-choose-us";
 import { ContactBanner } from "@/components/shared/contact-banner";
 
-export const metadata: Metadata = {
-  title: "About Us",
+export const metadata: Metadata = pageMetadata({
+  title: "About Us – Family-Owned Fabric Shop in Yaoundé",
   description:
-    "YADIMS Fabrics & Seams opened in Yaoundé in 2026 on a single rule: only sell fabric we would sew with ourselves, and publish the numbers that prove it.",
-  alternates: { canonical: "/about" },
-};
+    "YADIMS Fabrics & Seams is a family-owned fabric shop in Tam-Tam, Yaoundé, selling lace, bridal and traditional fabrics we would sew with ourselves.",
+  path: "/about",
+});
 
 export default function AboutPage() {
   return (

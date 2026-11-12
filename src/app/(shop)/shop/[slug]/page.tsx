@@ -7,7 +7,7 @@ import {
   getProductBySlug,
   getRelatedProducts,
 } from "@/lib/queries/products";
-import { siteConfig } from "@/config/site";
+import { pageMetadata, productDescription, productImageAlt, productTitle } from "@/lib/seo";
 import { Separator } from "@/components/ui/separator";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { PageHeader } from "@/components/shared/page-header";
@@ -34,26 +34,13 @@ export async function generateMetadata({
   const product = await getProductBySlug(slug);
   if (!product) return { title: "Fabric not found" };
 
-  const description =
-    product.short_description ?? product.description?.slice(0, 160) ?? siteConfig.description;
-
-  return {
-    title: product.name,
-    description,
-    alternates: { canonical: `/shop/${product.slug}` },
-    openGraph: {
-      type: "website",
-      title: `${product.name} — ${siteConfig.shortName}`,
-      description,
-      images: product.images.slice(0, 1),
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: product.name,
-      description,
-      images: product.images.slice(0, 1),
-    },
-  };
+  return pageMetadata({
+    title: productTitle(product),
+    absoluteTitle: true,
+    description: productDescription(product),
+    path: `/shop/${product.slug}`,
+    images: product.images.slice(0, 1).map((url) => ({ url, alt: productImageAlt(product) })),
+  });
 }
 
 export default async function ProductPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -93,7 +80,10 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
 
       <section className="container py-16 md:py-20">
         <div className="grid gap-14 lg:grid-cols-2 lg:gap-20">
-          <ProductGallery images={product.images} alt={product.name} />
+          <ProductGallery
+            images={product.images}
+            alts={product.images.map((_, i) => productImageAlt(product, i))}
+          />
 
           <div>
             <p className="text-lg leading-relaxed text-muted-foreground">

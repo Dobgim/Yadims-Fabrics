@@ -257,7 +257,7 @@ export function Hero() {
       >
         <p className="hero-rise flex items-center gap-4 text-eyebrow font-medium uppercase text-gold-400">
           <span className="h-px w-8 bg-gold-400/70 sm:w-12" aria-hidden />
-          Yaoundé, since 2026
+          Luxury Lace &amp; Bridal Fabrics · Yaoundé
           <span className="h-px w-8 bg-gold-400/70 sm:w-12" aria-hidden />
         </p>
 
@@ -283,8 +283,9 @@ export function Hero() {
           className="hero-rise mt-9 max-w-2xl text-balance text-lg leading-relaxed text-white/75"
           style={delay(0.82)}
         >
-          Lace, silk, wax print and velvet — sourced directly from the mills and artisan houses
-          that make them, and sold by someone who has sewn with every one.
+          Beaded lace, bridal lace, brocade and aso-ebi wedding fabrics — sourced directly from the
+          mills and artisan houses that make them, and sold in Yaoundé, Cameroon by someone who has
+          sewn with every one.
         </p>
 
         <div

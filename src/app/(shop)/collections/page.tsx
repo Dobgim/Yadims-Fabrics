@@ -4,18 +4,19 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 
 import { getAllProducts, getCollections } from "@/lib/queries/products";
+import { pageMetadata } from "@/lib/seo";
 import { PageHeader } from "@/components/shared/page-header";
 import { Reveal } from "@/components/shared/reveal";
 import { ContactBanner } from "@/components/shared/contact-banner";
 
 export const revalidate = 300;
 
-export const metadata: Metadata = {
-  title: "Collections",
+export const metadata: Metadata = pageMetadata({
+  title: "Wedding, Bridal & Traditional Fabric Collections",
   description:
-    "Seven house collections — Stone & Beaded Lace, Wedding, Traditional, Evening, Bridal, Premium and New Arrivals. Each grouped by what the cloth is actually for.",
-  alternates: { canonical: "/collections" },
-};
+    "Shop fabric by occasion: stone & beaded lace, wedding, bridal, traditional, evening and premium fabric collections at YADIMS Fabrics, Yaoundé, Cameroon.",
+  path: "/collections",
+});
 
 export default async function CollectionsPage() {
   const [collections, products] = await Promise.all([getCollections(), getAllProducts()]);
@@ -53,7 +54,7 @@ export default async function CollectionsPage() {
                     {collection.cover_image_url ? (
                       <Image
                         src={collection.cover_image_url}
-                        alt=""
+                        alt={`${collection.name} collection — fabrics at YADIMS, Yaoundé`}
                         fill
                         sizes={wide ? "100vw" : "(min-width: 768px) 50vw, 100vw"}
                         className="object-cover transition-transform duration-1000 ease-luxe group-hover:scale-[1.07]"

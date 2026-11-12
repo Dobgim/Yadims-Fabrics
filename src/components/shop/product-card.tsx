@@ -7,6 +7,7 @@ import { motion } from "framer-motion";
 import { Eye, Heart } from "lucide-react";
 
 import { cn } from "@/lib/utils";
+import { productImageAlt } from "@/lib/seo";
 import { curtain, curtainImage, fadeUp } from "@/lib/motion";
 import { Button } from "@/components/ui/button";
 import { useStore } from "@/components/providers/store-provider";
@@ -50,7 +51,7 @@ export function ProductCard({ product, view = "grid", priority, className }: Pro
             {cover ? (
               <Image
                 src={cover}
-                alt={product.name}
+                alt={productImageAlt(product)}
                 fill
                 sizes="(min-width: 640px) 220px, 100vw"
                 className="object-cover transition-transform duration-1000 ease-luxe group-hover:scale-105"
@@ -112,7 +113,7 @@ export function ProductCard({ product, view = "grid", priority, className }: Pro
           {cover ? (
             <Image
               src={cover}
-              alt={product.name}
+              alt={productImageAlt(product)}
               fill
               priority={priority}
               sizes="(min-width: 1280px) 30vw, (min-width: 768px) 45vw, 90vw"

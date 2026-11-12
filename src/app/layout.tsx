@@ -6,7 +6,14 @@ import "./globals.css";
 import { siteConfig } from "@/config/site";
 import { Toaster } from "@/components/ui/sonner";
 import { StoreProvider } from "@/components/providers/store-provider";
-import { OrganizationJsonLd } from "@/components/seo/json-ld";
+import { OrganizationJsonLd, WebsiteJsonLd } from "@/components/seo/json-ld";
+import {
+  DEFAULT_OG_IMAGE,
+  HOME_DESCRIPTION,
+  HOME_TITLE,
+  SEO_BRAND,
+  SEO_KEYWORDS,
+} from "@/lib/seo";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -23,39 +30,53 @@ const playfair = Playfair_Display({
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: `${siteConfig.name} — ${siteConfig.tagline}`,
-    template: `%s — ${siteConfig.shortName}`,
+    default: HOME_TITLE,
+    template: `%s | ${SEO_BRAND}`,
   },
-  description: siteConfig.description,
+  description: HOME_DESCRIPTION,
   applicationName: siteConfig.name,
-  keywords: [
-    "fabric store Cameroon",
-    "luxury lace Yaoundé",
-    "bridal fabric",
-    "wax print aso-ebi",
-    "silk by the yard",
-    "wholesale fabric supplier",
-  ],
-  authors: [{ name: siteConfig.name }],
+  keywords: SEO_KEYWORDS,
+  authors: [{ name: siteConfig.name, url: siteConfig.url }],
   creator: siteConfig.name,
+  publisher: siteConfig.name,
+  category: "shopping",
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     locale: siteConfig.locale,
-    url: siteConfig.url,
+    alternateLocale: ["fr_FR"],
+    url: "/",
     siteName: siteConfig.name,
-    title: `${siteConfig.name} — ${siteConfig.tagline}`,
-    description: siteConfig.description,
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
+    images: [DEFAULT_OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
-    title: `${siteConfig.name} — ${siteConfig.tagline}`,
-    description: siteConfig.description,
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
+    images: [DEFAULT_OG_IMAGE.url],
   },
   robots: {
     index: true,
     follow: true,
-    googleBot: { index: true, follow: true, "max-image-preview": "large" },
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
+  formatDetection: { telephone: true, email: true, address: true },
+  // Ownership tags for Google Search Console and Bing Webmaster Tools. Paste
+  // the code each one gives you into Vercel's environment variables; the tag
+  // is only emitted once a value is set.
+  verification: {
+    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || undefined,
+    other: process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION
+      ? { "msvalidate.01": process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION }
+      : undefined,
   },
   // `src/app/icon.png` and `src/app/apple-icon.png` are picked up by Next's
   // file-based metadata convention — no manual `icons` entry required.
@@ -95,6 +116,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
         <Toaster position="bottom-right" richColors closeButton />
         <OrganizationJsonLd />
+        <WebsiteJsonLd />
       </body>
     </html>
   );

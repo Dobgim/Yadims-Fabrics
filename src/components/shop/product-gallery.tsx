@@ -10,14 +10,15 @@ import { luxeEase } from "@/lib/motion";
 
 interface ProductGalleryProps {
   images: string[];
-  alt: string;
+  /** One description per image, in the same order — built server-side. */
+  alts: string[];
 }
 
 /**
  * Main image with thumbnail rail. Hovering the main image magnifies it by
  * moving `transform-origin` to the cursor — no library, no layout shift.
  */
-export function ProductGallery({ images, alt }: ProductGalleryProps) {
+export function ProductGallery({ images, alts }: ProductGalleryProps) {
   const [active, setActive] = React.useState(0);
   const [zooming, setZooming] = React.useState(false);
   const [origin, setOrigin] = React.useState("50% 50%");
@@ -82,7 +83,7 @@ export function ProductGallery({ images, alt }: ProductGalleryProps) {
           >
             <Image
               src={images[active]}
-              alt={`${alt} — image ${active + 1}`}
+              alt={alts[active] ?? alts[0] ?? ""}
               fill
               priority
               sizes="(min-width: 1024px) 45vw, 100vw"

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { MessageCircle } from "lucide-react";
 
+import { pageMetadata } from "@/lib/seo";
 import { faqGroups } from "@/data/content";
 import { siteConfig } from "@/config/site";
 import { whatsappLink } from "@/lib/utils";
@@ -16,12 +17,12 @@ import { PageHeader } from "@/components/shared/page-header";
 import { Reveal } from "@/components/shared/reveal";
 import { FaqJsonLd } from "@/components/seo/json-ld";
 
-export const metadata: Metadata = {
-  title: "FAQs",
+export const metadata: Metadata = pageMetadata({
+  title: "Fabric Buying FAQs – Delivery, Lace & Wholesale",
   description:
-    "How fabric is measured and sold, swatches, dye lots, delivery across Cameroon, returns on cut lengths, and wholesale accounts — answered plainly.",
-  alternates: { canonical: "/faqs" },
-};
+    "How fabric is measured and sold, swatches, dye lots, delivery across Cameroon, returns on cut lengths and wholesale fabric accounts — answered plainly.",
+  path: "/faqs",
+});
 
 const allItems = faqGroups.flatMap((group) => group.items);
 

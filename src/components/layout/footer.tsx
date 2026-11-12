@@ -23,6 +23,10 @@ export function Footer() {
             A family-owned house of fine textiles in Yaoundé. Carefully chosen cloth, honest
             numbers on every bolt, and the same person on the other end of the phone.
           </p>
+          <p lang="fr" className="max-w-xs text-xs leading-relaxed text-white/50">
+            Boutique de tissus à Yaoundé : dentelle perlée, dentelle de mariage, brocart et tissus
+            aso-ebi. Livraison partout au Cameroun.
+          </p>
 
           <ul className="space-y-3 text-sm">
             <li className="flex gap-3">

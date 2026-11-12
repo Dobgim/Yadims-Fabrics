@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Clock, HandCoins, PackageCheck } from "lucide-react";
 
+import { pageMetadata } from "@/lib/seo";
 import { getPreorderProducts } from "@/lib/queries/products";
 import { Button } from "@/components/ui/button";
 import { PageHeader } from "@/components/shared/page-header";
@@ -10,12 +11,12 @@ import { ContactBanner } from "@/components/shared/contact-banner";
 
 export const revalidate = 300;
 
-export const metadata: Metadata = {
-  title: "Pre-Order Fabrics",
+export const metadata: Metadata = pageMetadata({
+  title: "Pre-Order Lace & Wedding Fabrics in Cameroon",
   description:
-    "Reserve made-to-order cloth from YADIMS. Pre-order fabrics are brought in specially — reserve yours with a 60% deposit and we bring it in for you.",
-  alternates: { canonical: "/preorder" },
-};
+    "Pre-order lace and wedding fabrics we bring in specially for you. Reserve with a 60% deposit at YADIMS Fabrics, Yaoundé — delivery across Cameroon.",
+  path: "/preorder",
+});
 
 const STEPS = [
   {
