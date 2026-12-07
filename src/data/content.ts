@@ -56,7 +56,7 @@ export const faqGroups: FaqGroup[] = [
     items: [
       {
         q: "Where do you deliver?",
-        a: "Across Cameroon, and internationally by courier. Yaoundé is usually same-day, Douala next-day, and other regions two to four working days. International delivery is quoted per consignment.",
+        a: "To all ten regions of Cameroon — Yaoundé, Douala, Buea, Limbe, Bamenda, Bafoussam, Ngaoundéré, Garoua, Maroua, Bertoua, Ebolowa, Kribi and every town in between — and internationally by courier. Yaoundé is usually same-day, Douala next-day, and other regions two to four working days. International delivery is quoted per consignment.",
       },
       {
         q: "How much is delivery?",

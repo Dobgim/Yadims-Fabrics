@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 
 import { siteConfig } from "@/config/site";
 import { legalSlugs } from "@/data/legal";
+import { locations } from "@/data/locations";
 import { DEFAULT_OG_IMAGE } from "@/lib/seo";
 import { getAllProducts, getCollections } from "@/lib/queries/products";
 
@@ -26,6 +27,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       { url: `${base}/about`, changeFrequency: "monthly", priority: 0.7 },
       { url: `${base}/faqs`, changeFrequency: "monthly", priority: 0.6 },
       { url: `${base}/contact`, changeFrequency: "monthly", priority: 0.7 },
+      { url: `${base}/christmas`, changeFrequency: "daily", priority: 0.9 },
+      { url: `${base}/cameroon`, changeFrequency: "weekly", priority: 0.9 },
     ] satisfies MetadataRoute.Sitemap
   ).map((entry) => ({ ...entry, lastModified: now }));
 
@@ -33,6 +36,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   return [
     ...staticRoutes,
+    // One page per region of Cameroon, so "fabric Douala", "tissu Bafoussam"
+    // and the rest each have a page that answers them.
+    ...locations.map((location) => ({
+      url: `${base}/cameroon/${location.slug}`,
+      lastModified: now,
+      changeFrequency: "weekly" as const,
+      priority: 0.85,
+    })),
     ...collections.map((collection) => ({
       url: `${base}/collections/${collection.slug}`,
       lastModified: now,

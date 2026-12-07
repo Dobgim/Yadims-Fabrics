@@ -21,6 +21,7 @@ import { SectionHeading } from "@/components/shared/section-heading";
 import { WhyChooseUs } from "@/components/shared/why-choose-us";
 import { ContactBanner } from "@/components/shared/contact-banner";
 import { Reveal } from "@/components/shared/reveal";
+import { FestiveBanner, RegionLinks } from "@/components/locations/location-blocks";
 
 export const revalidate = 300;
 
@@ -49,6 +50,7 @@ export default async function HomePage() {
   return (
     <>
       <Hero />
+      <FestiveBanner />
       <FabricRibbon categories={categories} />
 
       {/* -------------------------------------------------- Categories */}
@@ -179,6 +181,19 @@ export default async function HomePage() {
         </div>
       </section>
       ) : null}
+
+      {/* ------------------------------------------ All ten regions */}
+      <section className="section">
+        <div className="container">
+          <SectionHeading
+            eyebrow="Livraison partout au Cameroun"
+            title="Delivered to all ten regions"
+            description="Same day in Yaoundé, next day in Douala, two to four working days everywhere else. Choose your town to see how to order."
+            className="mb-12"
+          />
+          <RegionLinks />
+        </div>
+      </section>
 
       {/* --------------------------------------------- Why choose us */}
       <section className="section">

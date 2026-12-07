@@ -27,7 +27,7 @@ export const DEFAULT_OG_IMAGE = {
 export const HOME_TITLE = "YADIMS Fabrics | Luxury Lace & Bridal Fabric Store in Yaoundé";
 
 export const HOME_DESCRIPTION =
-  "Luxury lace, beaded bridal lace, brocade and aso-ebi wedding fabrics at YADIMS Fabrics, Tam-Tam, Yaoundé. Order on WhatsApp — delivery across Cameroon.";
+  "Luxury lace, beaded bridal lace, brocade and aso-ebi fabrics at YADIMS Fabrics, Yaoundé. Order on WhatsApp — delivered to Douala, Buea, Bamenda & all 10 regions.";
 
 export const SEO_KEYWORDS = [
   // English
@@ -59,6 +59,22 @@ export const SEO_KEYWORDS = [
   "tissu de mariage Cameroun",
   "brocart",
   "tissu en gros Cameroun",
+  // Every region — the shop delivers to all ten
+  "fabric shop Douala",
+  "lace fabric Douala",
+  "fabric shop Buea",
+  "lace fabric Limbe",
+  "fabric shop Bamenda",
+  "wedding fabric Bamenda",
+  "tissu Bafoussam",
+  "tissu Garoua",
+  "tissu Maroua",
+  "tissu Ngaoundéré",
+  "tissu Bertoua",
+  "tissu Ebolowa",
+  "dentelle Douala",
+  "Christmas fabric Cameroon",
+  "tissus de fête Cameroun",
 ];
 
 /** Cuts text to `max` characters at a word boundary, adding an ellipsis. */

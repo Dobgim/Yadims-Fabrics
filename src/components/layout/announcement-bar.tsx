@@ -1,5 +1,8 @@
-const messages = [
+import { getFestiveSeason } from "@/lib/season";
+
+const baseMessages = [
   "Same-day delivery within Yaoundé",
+  "Delivery to all 10 regions — Douala next day",
   "Swatch service — five samples, refunded against your order",
   "Matched dye lots held for aso-ebi parties",
   "Wholesale pricing from 50 metres",
@@ -10,6 +13,10 @@ const messages = [
  * which makes the loop seamless at any viewport width.
  */
 export function AnnouncementBar() {
+  const season = getFestiveSeason();
+  const messages = season
+    ? [season.beforeChristmas ? "Christmas fabrics — order early" : "New Year fabrics — order now", ...baseMessages]
+    : baseMessages;
   return (
     <div className="overflow-hidden border-b border-brand-800/40 bg-brand-700 py-2.5 text-white">
       <div className="flex w-max animate-marquee gap-12 whitespace-nowrap pl-12 hover:[animation-play-state:paused]">

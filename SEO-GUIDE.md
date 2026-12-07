@@ -5,6 +5,45 @@ description, a canonical link, share images, structured data (store, website,
 product, breadcrumb, FAQ), descriptive image alt text, and an image sitemap at
 **https://www.yadimsfabrics.com/sitemap.xml**.
 
+## December checklist — do these first
+
+The site now has a page for every region of Cameroon and a Christmas page:
+
+| Page | Targets searches like |
+| --- | --- |
+| /cameroon | fabric delivery Cameroon, livraison tissu Cameroun |
+| /cameroon/yaounde | fabric shop Yaoundé, magasin de tissus Yaoundé |
+| /cameroon/douala | lace fabric Douala, tissu Douala, dentelle Douala |
+| /cameroon/buea | fabric Buea, lace Limbe, Kumba |
+| /cameroon/bamenda | fabric shop Bamenda, wedding fabric Bamenda |
+| /cameroon/bafoussam | tissu Bafoussam, Dschang, Foumban |
+| /cameroon/ngaoundere | tissu Ngaoundéré |
+| /cameroon/garoua | tissu Garoua |
+| /cameroon/maroua | tissu Maroua, Kousséri |
+| /cameroon/bertoua | tissu Bertoua |
+| /cameroon/ebolowa | tissu Ebolowa, Kribi, Sangmélima |
+| /christmas | Christmas fabric Cameroon, tissus de fête |
+
+1. **Search Console → URL inspection → Request indexing** for `/christmas`,
+   `/cameroon`, `/cameroon/douala`, `/cameroon/bamenda`, `/cameroon/buea`
+   today, and the rest tomorrow (about 10 per day). Re-submit `sitemap.xml`.
+2. **Share the links where customers already are.** A regional page is a
+   ready-made link: post `yadimsfabrics.com/cameroon/douala` in Douala
+   WhatsApp and Facebook groups, `…/cameroon/bamenda` in Bamenda groups, and
+   `…/christmas` on WhatsApp Status, Facebook, Instagram and TikTok every few
+   days until 31 December. Organic Google ranking takes weeks; sharing brings
+   customers this week.
+3. **Google Business Profile**: add a "Christmas fabrics" post with photos,
+   the link to `/christmas`, and set the service area to the ten regions.
+4. **Paid boost, if there is any budget**: a small Facebook/Instagram ad
+   targeted at Douala, Buea, Bamenda and Bafoussam pointing to that city's
+   page reaches people within hours.
+5. The order-by dates (17 Dec for the regions, 22 Dec Douala, 23 Dec
+   Yaoundé) live in `src/lib/season.ts` — change them there if the courier
+   timing is different.
+
+## Getting indexed
+
 Google will not index a new site quickly until someone tells it the site
 exists. These steps are done once, in Google's and Bing's dashboards, by the
 site owner.

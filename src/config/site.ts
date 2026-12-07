@@ -57,12 +57,14 @@ export const mainNav = [
 export const footerNav = {
   shop: [
     { title: "All Fabrics", href: "/shop" },
+    { title: "Christmas Fabrics", href: "/christmas" },
     { title: "Pre-Order", href: "/preorder" },
     { title: "Wishlist", href: "/wishlist" },
   ],
   house: [
     { title: "Our Story", href: "/about" },
     { title: "Services", href: "/services" },
+    { title: "Delivery Across Cameroon", href: "/cameroon" },
     { title: "Contact", href: "/contact" },
   ],
   care: [

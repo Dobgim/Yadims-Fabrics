@@ -1,4 +1,5 @@
 import { siteConfig } from "@/config/site";
+import { deliveryCopy, locations, type Location } from "@/data/locations";
 import type { ProductRow } from "@/types/database";
 import { DEFAULT_OG_IMAGE, HOME_DESCRIPTION, SEO_BRAND, SEO_KEYWORDS, productDescription } from "@/lib/seo";
 
@@ -69,8 +70,11 @@ export function OrganizationJsonLd() {
         },
         hasMap: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(siteConfig.contact.mapQuery)}`,
         areaServed: [
-          { "@type": "City", name: "Yaoundé" },
-          { "@type": "City", name: "Douala" },
+          ...locations.map((l) => ({ "@type": "City", name: l.city })),
+          ...locations.map((l) => ({
+            "@type": "AdministrativeArea",
+            name: `${l.region} Region, Cameroon`,
+          })),
           { "@type": "Country", name: "Cameroon" },
         ],
         contactPoint: {
@@ -188,6 +192,45 @@ export function FaqJsonLd({ items }: { items: { q: string; a: string }[] }) {
           name: item.q,
           acceptedAnswer: { "@type": "Answer", text: item.a },
         })),
+      }}
+    />
+  );
+}
+
+/**
+ * Fabric sales delivered to one city. The provider is the Yaoundé store, so
+ * the page claims a service area, never a branch that does not exist.
+ */
+export function LocationServiceJsonLd({ location }: { location: Location }) {
+  return (
+    <JsonLd
+      data={{
+        "@context": "https://schema.org",
+        "@type": "Service",
+        "@id": `${siteConfig.url}/cameroon/${location.slug}#service`,
+        name: `Lace and wedding fabric delivery to ${location.city}`,
+        serviceType: "Fabric sales and delivery",
+        description: location.description,
+        url: `${siteConfig.url}/cameroon/${location.slug}`,
+        provider: { "@id": `${siteConfig.url}/#store` },
+        areaServed: [
+          {
+            "@type": "City",
+            name: location.city,
+            containedInPlace: {
+              "@type": "AdministrativeArea",
+              name: `${location.region} Region, Cameroon`,
+            },
+          },
+          ...location.towns.map((town) => ({ "@type": "City", name: town })),
+        ],
+        availableChannel: {
+          "@type": "ServiceChannel",
+          servicePhone: siteConfig.contact.phone,
+          serviceUrl: `${siteConfig.url}/cameroon/${location.slug}`,
+        },
+        termsOfService: `${siteConfig.url}/shipping-policy`,
+        disambiguatingDescription: `${deliveryCopy[location.tier].label} to ${location.city}.`,
       }}
     />
   );

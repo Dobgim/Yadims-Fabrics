@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Facebook, Instagram, Mail, MapPin, Phone } from "lucide-react";
 
 import { footerNav, siteConfig } from "@/config/site";
+import { locations } from "@/data/locations";
 import { Wordmark } from "@/components/layout/wordmark";
 import { NewsletterForm } from "@/components/shared/newsletter-form";
 
@@ -75,6 +76,26 @@ export function Footer() {
             </ul>
           </nav>
         ))}
+      </div>
+
+      <div className="border-t border-white/10">
+        <nav aria-label="We deliver to" className="container py-10">
+          <h2 className="text-eyebrow font-medium uppercase text-gold-400">
+            Fabric delivery across Cameroon · Livraison de tissus
+          </h2>
+          <ul className="mt-5 flex flex-wrap gap-x-6 gap-y-3 text-sm">
+            {locations.map((location) => (
+              <li key={location.slug}>
+                <Link
+                  href={`/cameroon/${location.slug}`}
+                  className="link-underline text-white/70 hover:text-white"
+                >
+                  Fabrics in {location.city}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
       </div>
 
       <div className="border-t border-white/10">
