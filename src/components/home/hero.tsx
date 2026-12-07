@@ -11,13 +11,14 @@ import {
   useSpring,
   useTransform,
 } from "framer-motion";
-import { ArrowRight, ArrowUpRight, ChevronDown } from "lucide-react";
+import { ArrowRight, ChevronDown, MessageCircle } from "lucide-react";
 
 import { siteConfig } from "@/config/site";
 import { storeStats } from "@/data/company";
 import { brand, shopPhotos } from "@/data/images";
 import { SilkBackdrop } from "@/components/home/silk-backdrop";
 import { Button } from "@/components/ui/button";
+import { whatsappLink } from "@/lib/utils";
 
 /**
  * Stacked layers, painted back to front:
@@ -285,21 +286,30 @@ export function Hero() {
         >
           Beaded lace, bridal lace, brocade and aso-ebi wedding fabrics — sourced directly from the
           mills and artisan houses that make them, and sold in Yaoundé, Cameroon by someone who has
-          sewn with every one.
+          sewn with every one. Same-day delivery anywhere in Yaoundé — Bastos, Mendong,
+          Biyem-Assi, Odza and every quartier — and to all ten regions of Cameroon.
         </p>
 
         <div
           className="hero-rise mt-12 flex flex-wrap items-center justify-center gap-4"
           style={delay(0.96)}
         >
+          {/* The shop sells over WhatsApp, so that is the first thing offered. */}
           <Button asChild size="lg" variant="gold">
-            <Link href="/shop">
-              Shop the collection <ArrowRight />
-            </Link>
+            <a
+              href={whatsappLink(
+                siteConfig.contact.whatsapp,
+                "Hello YADIMS — I would like to order fabric. Please send me photos and prices.",
+              )}
+              target="_blank"
+              rel="noreferrer noopener"
+            >
+              <MessageCircle /> Order on WhatsApp
+            </a>
           </Button>
           <Button asChild size="lg" variant="glass">
-            <Link href="/collections">
-              Explore collections <ArrowUpRight />
+            <Link href="/shop">
+              See the fabrics <ArrowRight />
             </Link>
           </Button>
         </div>

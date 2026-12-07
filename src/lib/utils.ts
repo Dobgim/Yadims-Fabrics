@@ -1,5 +1,19 @@
 import { clsx, type ClassValue } from "clsx";
-import { twMerge } from "tailwind-merge";
+import { extendTailwindMerge } from "tailwind-merge";
+
+/**
+ * tailwind-merge does not know the custom font sizes in tailwind.config.ts, so
+ * it read `text-display-lg` as a text *colour* and dropped it whenever a colour
+ * such as `text-foreground` followed — every page heading rendered at body
+ * size. Registering them as font sizes stops that.
+ */
+const twMerge = extendTailwindMerge({
+  extend: {
+    classGroups: {
+      "font-size": [{ text: ["display-xl", "display-lg", "display-md", "display-sm", "eyebrow"] }],
+    },
+  },
+});
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));

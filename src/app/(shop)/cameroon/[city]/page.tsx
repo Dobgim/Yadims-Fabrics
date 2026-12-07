@@ -4,7 +4,13 @@ import { notFound } from "next/navigation";
 import { ArrowRight, Banknote, Check, MapPin, MessageCircle, Phone, Truck } from "lucide-react";
 
 import { siteConfig } from "@/config/site";
-import { deliveryCopy, getLocation, locationFaqs, locations } from "@/data/locations";
+import {
+  deliveryCopy,
+  getLocation,
+  locationFaqs,
+  locations,
+  yaoundeQuartiers,
+} from "@/data/locations";
 import { getFeaturedProducts, getNewArrivals } from "@/lib/queries/products";
 import { pageMetadata } from "@/lib/seo";
 import { Button } from "@/components/ui/button";
@@ -24,6 +30,7 @@ import {
   RegionLinks,
   locationWhatsappHref,
 } from "@/components/locations/location-blocks";
+import { QuartierOrder } from "@/components/locations/quartier-order";
 
 export const revalidate = 300;
 export const dynamicParams = false;
@@ -61,6 +68,9 @@ export async function generateMetadata({
       `dentelle ${location.city}`,
       `tissu de mariage ${location.city}`,
       ...location.towns.flatMap((town) => [`fabric ${town}`, `tissu ${town}`]),
+      ...(location.slug === "yaounde"
+        ? yaoundeQuartiers.flatMap((q) => [`tissu ${q}`, `fabric ${q} Yaoundé`])
+        : []),
     ],
   };
 }
@@ -133,6 +143,14 @@ export default async function LocationPage({
 
       <FestiveBanner location={location} />
 
+      {isHome ? (
+        <section className="pt-12 md:pt-16">
+          <div className="container max-w-3xl">
+            <QuartierOrder />
+          </div>
+        </section>
+      ) : null}
+
       {/* ------------------------------------------------ At a glance */}
       <section className="section">
         <div className="container">
@@ -176,6 +194,30 @@ export default async function LocationPage({
               </p>
             </div>
           </div>
+
+          {isHome ? (
+            <div className="mt-14">
+              <h2 className="text-display-sm">Same-day delivery to every quartier of Yaoundé</h2>
+              <p lang="fr" className="mt-2 text-muted-foreground">
+                Livraison de tissus le jour même dans tous les quartiers de Yaoundé.
+              </p>
+              <ul className="mt-6 flex flex-wrap gap-2">
+                {yaoundeQuartiers.map((q) => (
+                  <li
+                    key={q}
+                    className="rounded-full border border-border bg-card px-4 py-1.5 text-sm text-muted-foreground"
+                  >
+                    {q}
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-4 text-sm text-muted-foreground">
+                Not listed? We deliver to every part of Yaoundé — just tell us where you are on
+                WhatsApp. Nearby towns such as Soa, Mfou and Obala are covered too; we confirm the
+                delivery day when you order.
+              </p>
+            </div>
+          ) : null}
 
           {location.note ? (
             <p className="mt-6 rounded-3xl bg-secondary/60 px-6 py-4 text-sm text-muted-foreground">

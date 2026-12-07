@@ -22,6 +22,7 @@ import { WhyChooseUs } from "@/components/shared/why-choose-us";
 import { ContactBanner } from "@/components/shared/contact-banner";
 import { Reveal } from "@/components/shared/reveal";
 import { FestiveBanner, RegionLinks } from "@/components/locations/location-blocks";
+import { QuartierOrder } from "@/components/locations/quartier-order";
 
 export const revalidate = 300;
 
@@ -51,6 +52,13 @@ export default async function HomePage() {
     <>
       <Hero />
       <FestiveBanner />
+
+      {/* ----------------------------------- Order from your quartier */}
+      <section className="py-12 md:py-16">
+        <div className="container max-w-3xl">
+          <QuartierOrder />
+        </div>
+      </section>
       <FabricRibbon categories={categories} />
 
       {/* -------------------------------------------------- Categories */}
