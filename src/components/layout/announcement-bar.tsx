@@ -2,8 +2,8 @@ import { dailyMessage, getFestiveSeason, shopWeekday } from "@/lib/season";
 
 const baseMessages = [
   "Same-day delivery within Yaoundé",
-  "Delivery to all 10 regions — Douala next day",
-  "Swatch service — five samples, refunded against your order",
+  "Delivery to all 10 regions, Douala next day",
+  "Swatch service, five samples, refunded against your order",
   "Matched dye lots held for aso-ebi parties",
   "Wholesale pricing from 50 metres",
 ];
@@ -16,7 +16,7 @@ export function AnnouncementBar() {
   const season = getFestiveSeason();
   const today = dailyMessage(shopWeekday(), Boolean(season)).title;
   const messages = season
-    ? [today, season.beforeChristmas ? "Christmas fabrics — order early" : "New Year fabrics — order now", ...baseMessages]
+    ? [today, season.beforeChristmas ? "Christmas fabrics, order early" : "New Year fabrics, order now", ...baseMessages]
     : [today, ...baseMessages];
   return (
     <div className="overflow-hidden border-b border-brand-800/40 bg-brand-700 py-2.5 text-white">

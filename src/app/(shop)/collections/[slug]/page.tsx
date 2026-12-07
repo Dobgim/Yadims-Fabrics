@@ -31,10 +31,10 @@ export async function generateMetadata({
   const intro = collection.description || collection.tagline || `${name} chosen by hand.`;
 
   return pageMetadata({
-    title: `${name} Collection – Yaoundé, Cameroon`,
+    title: `${name} Collection: Yaoundé, Cameroon`,
     description: describeWithTail(
       intro,
-      " Shop in Yaoundé or order on WhatsApp — delivery across Cameroon.",
+      " Shop in Yaoundé or order on WhatsApp, delivery across Cameroon.",
     ),
     path: `/collections/${collection.slug}`,
     images: collection.cover_image_url

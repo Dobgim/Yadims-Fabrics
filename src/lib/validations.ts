@@ -33,7 +33,7 @@ export const contactSchema = z.object({
   message: z
     .string()
     .min(20, "Please give us a little more detail (20 characters minimum)")
-    .max(4000, "That is longer than our form accepts — please trim it or use WhatsApp"),
+    .max(4000, "That is longer than our form accepts, please trim it or use WhatsApp"),
   [HONEYPOT_FIELD]: honeypot,
 });
 export type ContactInput = z.infer<typeof contactSchema>;

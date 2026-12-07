@@ -26,7 +26,7 @@ export const legalDocuments: Record<string, LegalDocument> = {
       {
         heading: "What we collect",
         body: [
-          "When you enquire about a fabric or place an order — over WhatsApp, by phone or in the shop — we collect your name, telephone number and, for delivery, your address. We need these to quote, cut, confirm and deliver, and we do not ask for anything beyond them.",
+          "When you enquire about a fabric or place an order, over WhatsApp, by phone or in the shop, we collect your name, telephone number and, for delivery, your address. We need these to quote, cut, confirm and deliver, and we do not ask for anything beyond them.",
           "The shop does not offer customer accounts, so there is no password of yours for us to store. If you subscribe to the newsletter, we store your email address and the page you subscribed from.",
           "We collect basic, aggregated analytics about how the site is used: which pages are visited and roughly where visitors are. This is not tied to your name or your orders.",
         ],
@@ -42,7 +42,7 @@ export const legalDocuments: Record<string, LegalDocument> = {
         heading: "What we never do",
         body: [
           "We do not sell your data. We do not rent it, trade it, or share it with advertisers or data brokers. There is no circumstance in which we would.",
-          "We do not store card details. Payment is taken on delivery, by mobile money, or by bank transfer — this site never handles a card number.",
+          "We do not store card details. Payment is taken on delivery, by mobile money, or by bank transfer, this site never handles a card number.",
         ],
       },
       {
@@ -94,7 +94,7 @@ export const legalDocuments: Record<string, LegalDocument> = {
         heading: "What it costs",
         body: [
           "Delivery within Yaoundé is same-day; elsewhere in Cameroon two to four days. Any delivery charge depends on where you are and how much you are taking, and is confirmed when you enquire.",
-          "Collection from the shop is always free. Tell us you would like to collect when you enquire, and we will message you when your cut is ready — usually within two hours during opening times.",
+          "Collection from the shop is always free. Tell us you would like to collect when you enquire, and we will message you when your cut is ready, usually within two hours during opening times.",
         ],
       },
       {
@@ -132,13 +132,13 @@ export const legalDocuments: Record<string, LegalDocument> = {
         heading: "Cut lengths",
         body: [
           "Cut lengths cannot be returned unless they are faulty. This is standard across the fabric trade, and the reason is simple: once a bolt is cut to your length, we cannot sell that piece to anyone else.",
-          "This is precisely why we offer a swatch service, publish weight and width on every listing, and confirm every order by WhatsApp before cutting. Use all three — they exist to prevent this situation.",
+          "This is precisely why we offer a swatch service, publish weight and width on every listing, and confirm every order by WhatsApp before cutting. Use all three, they exist to prevent this situation.",
         ],
       },
       {
         heading: "Faulty fabric",
         body: [
-          "If a fabric arrives with a flaw — a weaving fault, a printing error, a stain, damage in transit — tell us within seven days of delivery.",
+          "If a fabric arrives with a flaw (a weaving fault, a printing error, a stain, damage in transit), tell us within seven days of delivery.",
           "Send a photograph of the fault with the fabric laid flat. We replace from the same dye lot where we still have it, or refund in full where we do not. We pay the return postage.",
         ],
       },
@@ -151,14 +151,14 @@ export const legalDocuments: Record<string, LegalDocument> = {
       {
         heading: "Uncut items",
         body: [
-          "Full uncut pieces — a complete six-yard wax print, for example — may be returned within fourteen days provided the packaging is unopened and the piece is in resaleable condition. Return postage is yours unless the item was faulty.",
+          "Full uncut pieces, a complete six-yard wax print, for example, may be returned within fourteen days provided the packaging is unopened and the piece is in resaleable condition. Return postage is yours unless the item was faulty.",
         ],
       },
       {
         heading: "Colour",
         body: [
           "Screens vary, and a colour that looked right online may not look right in your hand. This is not a fault, and it is not covered by returns.",
-          "Order a swatch first whenever colour matters. There is a small charge for a set, refunded against your order — we confirm it when you enquire.",
+          "Order a swatch first whenever colour matters. There is a small charge for a set, refunded against your order, we confirm it when you enquire.",
         ],
       },
       {
@@ -194,7 +194,7 @@ export const legalDocuments: Record<string, LegalDocument> = {
       {
         heading: "Prices",
         body: [
-          "Prices are not published on the website. Each is agreed with you over WhatsApp, by phone or in the shop before you commit — usually below what you would pay to import the same cloth yourself. Any delivery charge is confirmed at the same time.",
+          "Prices are not published on the website. Each is agreed with you over WhatsApp, by phone or in the shop before you commit, usually below what you would pay to import the same cloth yourself. Any delivery charge is confirmed at the same time.",
           "We reserve the right to change prices, but never after an order has been confirmed. If a listed price is obviously wrong, we will tell you before we cut rather than silently charging the higher amount.",
         ],
       },
@@ -221,7 +221,7 @@ export const legalDocuments: Record<string, LegalDocument> = {
       {
         heading: "Liability",
         body: [
-          "Our liability for any order is limited to the value of that order. We are not liable for consequential loss — a missed event, a cancelled commission — arising from a delayed or faulty delivery.",
+          "Our liability for any order is limited to the value of that order. We are not liable for consequential loss (a missed event, a cancelled commission) arising from a delayed or faulty delivery.",
           "Nothing in these terms limits liability that cannot lawfully be limited.",
         ],
       },

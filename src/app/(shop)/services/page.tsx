@@ -13,6 +13,9 @@ import { SectionHeading } from "@/components/shared/section-heading";
 import { Reveal } from "@/components/shared/reveal";
 import { WhyChooseUs } from "@/components/shared/why-choose-us";
 import { ContactBanner } from "@/components/shared/contact-banner";
+import { PhotoPanel } from "@/components/shared/photo-panel";
+import { SafeImage as Image } from "@/components/shared/safe-image";
+import { getPagePhotos } from "@/lib/queries/showcase";
 import { WhatsAppIcon } from "@/components/shared/whatsapp-icon";
 
 export const metadata: Metadata = pageMetadata({
@@ -27,13 +30,18 @@ function ServiceIcon({ name }: { name: string }) {
   return <Component className="h-5 w-5" aria-hidden />;
 }
 
-export default function ServicesPage() {
+export const revalidate = 300;
+
+export default async function ServicesPage() {
+  // One real fabric photo per service, plus one for the closing section.
+  const photos = await getPagePhotos("services", services.length + 1);
+
   return (
     <>
       <PageHeader
         eyebrow="What we do"
         title="Services"
-        description="Six ways we work with customers — from a single yard cut over the counter to a five-hundred-metre uniform contract. All of them start with the same conversation about what the cloth has to do."
+        description="Six ways we work with customers, from a single yard cut over the counter to a five-hundred-metre uniform contract. All of them start with the same conversation about what the cloth has to do."
         breadcrumbs={[{ name: "Services", href: "/services" }]}
       />
 
@@ -55,13 +63,24 @@ export default function ServicesPage() {
             {services.map((service, i) => (
               <Reveal key={service.slug} delay={(i % 2) * 0.07}>
                 {/*
-                  Stacked below `sm` — a 38% image column beside text is far
+                  Stacked below `sm`, a 38% image column beside text is far
                   too narrow on a phone for either half to be legible.
                 */}
                 <a
                   href={`#${service.slug}`}
                   className="group flex h-full flex-col overflow-hidden rounded-4xl border border-border/70 bg-card transition-all duration-500 ease-luxe hover:-translate-y-1 hover:shadow-lift"
                 >
+                  <div className="relative aspect-[16/9] overflow-hidden bg-brand-900">
+                    <Image
+                      src={photos[i]}
+                      alt=""
+                      fill
+                      sizes="(min-width: 1024px) 45vw, 92vw"
+                      aria-hidden
+                      className="object-cover transition-transform duration-1000 ease-luxe group-hover:scale-[1.06]"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-brand-900/50 to-transparent" aria-hidden />
+                  </div>
                   <div className="flex flex-1 flex-col p-6 sm:p-7">
                     <span className="grid h-11 w-11 place-items-center rounded-2xl bg-brand-50 text-brand-600 transition-colors duration-500 group-hover:bg-brand-500 group-hover:text-white dark:bg-brand-800/60 dark:text-brand-200">
                       <ServiceIcon name={service.icon} />
@@ -93,9 +112,12 @@ export default function ServicesPage() {
             className={cn("scroll-mt-24 py-20 md:py-28", i % 2 === 1 && "bg-secondary/50")}
           >
             <div className="container">
-              <div
-                className="mx-auto max-w-3xl"
-              >
+              <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+                <PhotoPanel
+                  src={photos[i]}
+                  className={cn("w-full", i % 2 === 1 && "lg:order-2")}
+                  aspect="aspect-[16/11] lg:aspect-[4/5]"
+                />
                 <Reveal preset="up">
                   <p className="eyebrow">Service {String(i + 1).padStart(2, "0")}</p>
                   <h2 className="mt-4 text-display-sm">{service.title}</h2>
@@ -118,7 +140,7 @@ export default function ServicesPage() {
                       <a
                         href={whatsappLink(
                           siteConfig.contact.whatsapp,
-                          `Hello YADIMS — I would like to ask about ${service.title}.`,
+                          `Hello YADIMS, I would like to ask about ${service.title}.`,
                         )}
                         target="_blank"
                         rel="noreferrer noopener"
@@ -139,13 +161,25 @@ export default function ServicesPage() {
         ))}
       </section>
 
-      <section className="section">
+      {/* Photo band: the cards are solid, so they read over the cloth */}
+      <section className="section relative isolate overflow-hidden">
+        <Image
+          src={photos[services.length]}
+          alt=""
+          fill
+          sizes="100vw"
+          aria-hidden
+          className="-z-10 object-cover"
+        />
+        <div className="absolute inset-0 -z-10 bg-brand-900/80" aria-hidden />
         <div className="container">
-          <SectionHeading
-            eyebrow="Why YADIMS"
-            title="What a family shop can do that a warehouse cannot"
-            className="mb-16"
-          />
+          <div className="mx-auto mb-16 max-w-2xl text-center">
+            <p className="eyebrow text-gold-400">Why YADIMS</p>
+            <h2 className="mt-4 text-display-sm text-white md:text-display-md">
+              What a family shop can do that a warehouse cannot
+            </h2>
+            <span className="rule-gold mx-auto mt-6 block" aria-hidden />
+          </div>
           <WhyChooseUs items={whyChooseUs} />
         </div>
       </section>

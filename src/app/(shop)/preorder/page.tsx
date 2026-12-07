@@ -14,7 +14,7 @@ export const revalidate = 300;
 export const metadata: Metadata = pageMetadata({
   title: "Pre-Order Lace & Wedding Fabrics in Cameroon",
   description:
-    "Pre-order lace and wedding fabrics we bring in specially for you. Reserve with a 60% deposit at YADIMS Fabrics, Yaoundé — delivery across Cameroon.",
+    "Pre-order lace and wedding fabrics we bring in specially for you. Reserve with a 60% deposit at YADIMS Fabrics, Yaoundé, delivery across Cameroon.",
   path: "/preorder",
 });
 
@@ -32,7 +32,7 @@ const STEPS = [
   {
     icon: Clock,
     title: "We bring it in",
-    body: "Your cloth is sourced and set aside for you — no risk of it selling out while it is on its way.",
+    body: "Your cloth is sourced and set aside for you, no risk of it selling out while it is on its way.",
   },
 ];
 
@@ -44,7 +44,7 @@ export default async function PreorderPage() {
       <PageHeader
         eyebrow="Reserved to order"
         title="Pre-order fabrics"
-        description="Some of the finest cloth is brought in to order. Reserve the fabric you want with a 60% deposit and we source it for you — the balance is settled when it arrives."
+        description="Some of the finest cloth is brought in to order. Reserve the fabric you want with a 60% deposit and we source it for you, the balance is settled when it arrives."
         breadcrumbs={[{ name: "Pre-order", href: "/preorder" }]}
       />
 
@@ -92,7 +92,7 @@ export default async function PreorderPage() {
             <div className="rounded-4xl border border-dashed border-border py-24 text-center">
               <p className="font-display text-2xl">Nothing on pre-order just now</p>
               <p className="mx-auto mt-3 max-w-md text-sm text-muted-foreground">
-                There is a length you are after, tell us — we will source it and hold it for you
+                There is a length you are after, tell us, we will source it and hold it for you
                 with a deposit.
               </p>
               <Button asChild variant="luxe" className="mt-7">

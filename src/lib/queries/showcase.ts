@@ -43,3 +43,16 @@ export const getShowcasePhotos = cache(async (limit?: number): Promise<ShowcaseI
   );
   return limit ? all.slice(0, limit) : all;
 });
+
+/**
+ * `count` photo URLs for decorating a text-heavy page, starting at a point
+ * chosen by `seed` so different pages show different cloth. Falls back to
+ * the house gown still when no photos are published.
+ */
+export async function getPagePhotos(seed: string, count: number): Promise<string[]> {
+  const photos = await getShowcasePhotos().catch(() => [] as ShowcaseItem[]);
+  if (!photos.length) return Array.from({ length: count }, () => "/brand/hero-dresses-poster.jpg");
+  let hash = 0;
+  for (const ch of seed) hash = (hash * 31 + ch.charCodeAt(0)) >>> 0;
+  return Array.from({ length: count }, (_, i) => photos[(hash + i * 3) % photos.length].image_url);
+}

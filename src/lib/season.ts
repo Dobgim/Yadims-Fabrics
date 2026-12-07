@@ -54,11 +54,11 @@ export function getFestiveSeason(now = new Date()): FestiveSeason | null {
     year,
     beforeChristmas,
     headline: beforeChristmas
-      ? "Christmas & New Year fabrics — order early for delivery before the 25th"
-      : "New Year fabrics — still time to order for the 31st",
+      ? "Christmas & New Year fabrics, order early for delivery before the 25th"
+      : "New Year fabrics, still time to order for the 31st",
     headlineFr: beforeChristmas
-      ? "Tissus de fête pour Noël et le Nouvel An — commandez tôt"
-      : "Tissus pour la Saint-Sylvestre — il est encore temps de commander",
+      ? "Tissus de fête pour Noël et le Nouvel An, commandez tôt"
+      : "Tissus pour la Saint-Sylvestre, il est encore temps de commander",
   };
 }
 
@@ -89,7 +89,7 @@ const FESTIVE_DAYS: DailyMessage[] = [
   {
     title: "Sunday: plan your Christmas outfits",
     titleFr: "Dimanche : préparez vos tenues de fête",
-    body: "Send us your styles on WhatsApp today — we reply first thing Monday at 8:00.",
+    body: "Send us your styles on WhatsApp today, we reply first thing Monday at 8:00.",
   },
   {
     title: "Start your week with YADIMS Fabrics",
@@ -99,7 +99,7 @@ const FESTIVE_DAYS: DailyMessage[] = [
   {
     title: "Tuesday is for choosing your festive lace",
     titleFr: "Mardi, choisissez votre dentelle de fête",
-    body: "Beaded, French, sequin and tulle lace — ask us for photos and video of any bolt.",
+    body: "Beaded, French, sequin and tulle lace, ask us for photos and video of any bolt.",
   },
   {
     title: "Midweek: dress the whole family alike",
@@ -114,11 +114,11 @@ const FESTIVE_DAYS: DailyMessage[] = [
   {
     title: "Friday: fabric today, tailor this weekend",
     titleFr: "Vendredi : le tissu aujourd'hui, le couturier ce week-end",
-    body: "Same-day delivery in Yaoundé, next day in Douala, 2–4 days to every other region.",
+    body: "Same-day delivery in Yaoundé, next day in Douala, 2 to 4 days to every other region.",
   },
   {
-    title: "Saturday at Tam-Tam — open until 19:00",
-    titleFr: "Samedi à Tam-Tam — ouvert jusqu'à 19h",
+    title: "Saturday at Tam-Tam, open until 19:00",
+    titleFr: "Samedi à Tam-Tam, ouvert jusqu'à 19h",
     body: "Come and feel the cloth opposite Bali Hotel, or order on WhatsApp from home.",
   },
 ];
@@ -127,7 +127,7 @@ const EVERYDAY_DAYS: DailyMessage[] = [
   {
     title: "Sunday: plan the week's outfits",
     titleFr: "Dimanche : préparez vos tenues",
-    body: "Send us your styles on WhatsApp today — we reply first thing Monday at 8:00.",
+    body: "Send us your styles on WhatsApp today, we reply first thing Monday at 8:00.",
   },
   {
     title: "Start your week with YADIMS Fabrics",
@@ -137,7 +137,7 @@ const EVERYDAY_DAYS: DailyMessage[] = [
   {
     title: "Tuesday is for lace",
     titleFr: "Mardi, c'est la dentelle",
-    body: "Beaded, French, sequin and tulle lace — ask us for photos and video of any bolt.",
+    body: "Beaded, French, sequin and tulle lace, ask us for photos and video of any bolt.",
   },
   {
     title: "Midweek: planning a wedding or event?",
@@ -152,11 +152,11 @@ const EVERYDAY_DAYS: DailyMessage[] = [
   {
     title: "Friday: fabric today, tailor this weekend",
     titleFr: "Vendredi : le tissu aujourd'hui, le couturier ce week-end",
-    body: "Same-day delivery in Yaoundé, next day in Douala, 2–4 days to every other region.",
+    body: "Same-day delivery in Yaoundé, next day in Douala, 2 to 4 days to every other region.",
   },
   {
-    title: "Saturday at Tam-Tam — open until 19:00",
-    titleFr: "Samedi à Tam-Tam — ouvert jusqu'à 19h",
+    title: "Saturday at Tam-Tam, open until 19:00",
+    titleFr: "Samedi à Tam-Tam, ouvert jusqu'à 19h",
     body: "Come and feel the cloth opposite Bali Hotel, or order on WhatsApp from home.",
   },
 ];
@@ -199,6 +199,6 @@ export function countdownTarget(now = new Date()): { label: string; labelFr: str
  * 24 December") and it appears everywhere at once.
  */
 export const FESTIVE_OFFER = {
-  text: "Special Christmas prices — ask for yours on WhatsApp",
-  textFr: "Prix spéciaux de Noël — demandez sur WhatsApp",
+  text: "Special Christmas prices, ask for yours on WhatsApp",
+  textFr: "Prix spéciaux de Noël, demandez sur WhatsApp",
 };

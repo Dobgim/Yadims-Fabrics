@@ -15,7 +15,7 @@ import { WhatsAppIcon } from "@/components/shared/whatsapp-icon";
 export const metadata: Metadata = pageMetadata({
   title: "Contact Our Fabric Store in Tam-Tam, Yaoundé",
   description:
-    "Visit YADIMS Fabrics at Tam-Tam, opposite Bali Hotel, Yaoundé. WhatsApp +237 677 69 39 01 for lace, bridal and wholesale fabric orders. Open Mon–Sat.",
+    "Visit YADIMS Fabrics at Tam-Tam, opposite Bali Hotel, Yaoundé. WhatsApp +237 677 69 39 01 for lace, bridal and wholesale fabric orders. Open Monday to Saturday.",
   path: "/contact",
 });
 
@@ -66,8 +66,8 @@ const channels = [
   {
     icon: WhatsAppIcon,
     label: "WhatsApp",
-    value: "Fastest — same day in opening hours",
-    href: whatsappLink(siteConfig.contact.whatsapp, "Hello YADIMS —"),
+    value: "Fastest, same day in opening hours",
+    href: whatsappLink(siteConfig.contact.whatsapp, "Hello YADIMS, I have a question."),
     external: true,
   },
   {

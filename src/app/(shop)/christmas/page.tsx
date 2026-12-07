@@ -17,16 +17,16 @@ import { WhatsAppIcon } from "@/components/shared/whatsapp-icon";
 export const revalidate = 300;
 
 export const metadata: Metadata = pageMetadata({
-  title: "Christmas & New Year Fabrics in Cameroon – Lace & Aso-Ebi",
+  title: "Christmas & New Year Fabrics in Cameroon: Lace & Aso-Ebi",
   description:
-    "Festive lace, beaded lace, brocade and matching family aso-ebi for Christmas and New Year. Delivered across Cameroon — see the order-by date for your town.",
+    "Festive lace, beaded lace, brocade and matching family aso-ebi for Christmas and New Year. Delivered across Cameroon, see the order-by date for your town.",
   path: "/christmas",
 });
 
 const ideas = [
   {
     title: "Christmas Day & church",
-    body: "Beaded and French lace for the Christmas service and the family lunch — elegant without being bridal.",
+    body: "Beaded and French lace for the Christmas service and the family lunch, elegant without being bridal.",
   },
   {
     title: "Matching family outfits",
@@ -55,7 +55,7 @@ export default async function ChristmasPage() {
       <PageHeader
         eyebrow="Tissus de fête · Noël & Nouvel An"
         title="Christmas & New Year fabrics"
-        description="Lace, beaded lace, brocade and matched family cloth for the festive season — sent from our Yaoundé shop to every region of Cameroon. Tailors are busy in December, so order your fabric early."
+        description="Lace, beaded lace, brocade and matched family cloth for the festive season, sent from our Yaoundé shop to every region of Cameroon. Tailors are busy in December, so order your fabric early."
         breadcrumbs={[{ name: "Christmas fabrics", href: "/christmas" }]}
       >
         <Button asChild variant="luxe" size="lg" className="bg-[#25D366] text-white hover:bg-[#1EBE5A]">
@@ -116,7 +116,7 @@ export default async function ChristmasPage() {
             title={season ? "Order-by dates for your town" : "Delivery times"}
             description={
               season
-                ? "To receive your fabric in time — and leave your tailor time to sew — order by these dates."
+                ? "To receive your fabric in time, and leave your tailor time to sew, order by these dates."
                 : "The festive order-by dates appear here from mid-November."
             }
             className="mb-10"

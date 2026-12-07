@@ -28,7 +28,7 @@ export default function GlobalError({
       <div className="space-y-3">
         <h1 className="font-display text-3xl">Something came apart at the seam</h1>
         <p className="mx-auto max-w-md leading-relaxed text-muted-foreground">
-          An unexpected error stopped this page from loading. Trying again usually works — if it
+          An unexpected error stopped this page from loading. Trying again usually works, if it
           does not, message us and we will look into it.
         </p>
         {error.digest ? (

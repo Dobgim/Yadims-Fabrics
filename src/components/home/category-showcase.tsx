@@ -39,7 +39,7 @@ export function CategoryShowcase({ categories }: { categories: CategoryRow[] }) 
             `h-full` has to be carried all the way down from the grid cell.
             Without it on the anchor, the inner `lg:h-full` resolved against an
             auto-height parent, collapsed to zero, and the `fill` image on the
-            large tile had no box to paint into — it rendered as a black panel.
+            large tile had no box to paint into, it rendered as a black panel.
           */}
           <Link href={`/shop?category=${category.slug}`} className="block h-full">
             <div

@@ -22,7 +22,7 @@ const steps = [
   {
     icon: WhatsAppIcon,
     title: "Message us on WhatsApp",
-    body: "Tap “Enquire” on any fabric. The message is written for you — name, colour and length included.",
+    body: "Tap “Enquire” on any fabric. The message is written for you, with name, colour and length included.",
   },
   {
     icon: Handshake,
@@ -32,7 +32,7 @@ const steps = [
   {
     icon: Truck,
     title: "Collect or receive it",
-    body: "Pick it up from the shop, or have it delivered — same day anywhere in Yaoundé.",
+    body: "Pick it up from the shop, or have it delivered, same day anywhere in Yaoundé.",
   },
 ] as const;
 
@@ -72,7 +72,7 @@ export function HowToOrder() {
             <a
               href={whatsappLink(
                 siteConfig.contact.whatsapp,
-                `Hello ${siteConfig.shortName} — I would like to order some fabric.`,
+                `Hello ${siteConfig.shortName}, I would like to order some fabric.`,
               )}
               target="_blank"
               rel="noreferrer noopener"

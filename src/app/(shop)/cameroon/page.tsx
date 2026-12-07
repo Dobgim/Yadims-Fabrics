@@ -18,7 +18,7 @@ import { WhatsAppIcon } from "@/components/shared/whatsapp-icon";
 export const revalidate = 300;
 
 export const metadata: Metadata = pageMetadata({
-  title: "Fabric Delivery Across Cameroon – All 10 Regions",
+  title: "Fabric Delivery Across Cameroon: All 10 Regions",
   description:
     "Lace, bridal and aso-ebi fabric delivered to Yaoundé, Douala, Buea, Bamenda, Bafoussam, Garoua, Maroua, Ngaoundéré, Bertoua and Ebolowa. Order on WhatsApp.",
   path: "/cameroon",
@@ -32,7 +32,7 @@ export default function CameroonPage() {
       <PageHeader
         eyebrow="Livraison partout au Cameroun"
         title="Fabric delivered to all 10 regions of Cameroon"
-        description="One shop in Yaoundé, customers in every region. Message us on WhatsApp from anywhere in Cameroon — we send photos and video of the real fabric, agree the price, and deliver to your town."
+        description="One shop in Yaoundé, customers in every region. Message us on WhatsApp from anywhere in Cameroon, we send photos and video of the real fabric, agree the price, and deliver to your town."
         breadcrumbs={[{ name: "Delivery across Cameroon", href: "/cameroon" }]}
       >
         <Button asChild variant="luxe" size="lg" className="bg-[#25D366] text-white hover:bg-[#1EBE5A]">

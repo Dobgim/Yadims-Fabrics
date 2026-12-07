@@ -74,7 +74,7 @@ export default async function HomePage() {
           <SectionHeading
             eyebrow="Browse by cloth"
             title="Featured categories"
-            description="Each one chosen because we could source it well — not because the shelf needed filling."
+            description="Each one chosen because we could source it well, not because the shelf needed filling."
             action={
               <Button asChild variant="outline">
                 <Link href="/shop">
@@ -101,7 +101,7 @@ export default async function HomePage() {
           <SectionHeading
             eyebrow="Chosen by the house"
             title="Featured fabrics"
-            description="The bolts we would reach for first — and the ones we most often talk customers into."
+            description="The bolts we would reach for first, and the ones we most often talk customers into."
             className="mb-14"
           />
           <Reveal preset="fade">

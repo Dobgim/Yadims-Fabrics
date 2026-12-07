@@ -36,17 +36,17 @@ function status(now: Date) {
 
   if (today && minutes >= toMinutes(today.open) && minutes < toMinutes(today.close)) {
     const closingSoon = toMinutes(today.close) - minutes <= 60;
-    return { open: true, text: closingSoon ? `Open now — closes soon, at ${today.close}` : `Open now — until ${today.close}` };
+    return { open: true, text: closingSoon ? `Open now, closes soon at ${today.close}` : `Open now, until ${today.close}` };
   }
   if (today && minutes < toMinutes(today.open)) {
-    return { open: false, text: `Closed — opens today at ${today.open}` };
+    return { open: false, text: `Closed, opens today at ${today.open}` };
   }
   for (let ahead = 1; ahead <= 7; ahead++) {
     const next = (day + ahead) % 7;
     const slot = hoursFor(next);
     if (slot) {
       const when = ahead === 1 ? "tomorrow" : DAY_NAMES[next];
-      return { open: false, text: `Closed — opens ${when} at ${slot.open}` };
+      return { open: false, text: `Closed, opens ${when} at ${slot.open}` };
     }
   }
   return null;

@@ -17,7 +17,7 @@ export function ProductVideos({ videos, name }: { videos: string[] | undefined; 
         <SectionHeading
           eyebrow="See it move"
           title="The fabric in motion"
-          description="How this cloth drapes, catches the light and falls off the bolt — filmed in the shop."
+          description="How this cloth drapes, catches the light and falls off the bolt, filmed in the shop."
           className="mb-12"
         />
 

@@ -52,7 +52,7 @@ const CONFIG = {
     remove: deleteCategory,
     hrefFor: (slug: string) => `/shop?category=${slug}`,
     slugPrefix: "yadimsfabrics.com/shop?category=",
-    blurb: "Grouped by fibre and construction — silk, lace, jacquard. This is what the shop filters use.",
+    blurb: "Grouped by fibre and construction: silk, lace, jacquard. This is what the shop filters use.",
   },
   collection: {
     noun: "collection",
@@ -61,7 +61,7 @@ const CONFIG = {
     remove: deleteCollection,
     hrefFor: (slug: string) => `/collections/${slug}`,
     slugPrefix: "yadimsfabrics.com/collections/",
-    blurb: "Grouped by occasion — bridal, aso-ebi, evening. This is what customers actually shop by.",
+    blurb: "Grouped by occasion: bridal, aso-ebi, evening. This is what customers actually shop by.",
   },
 } as const;
 
@@ -284,7 +284,7 @@ function TaxonomyForm({
           bucket="products"
           label="Category image"
           defaultValue={category?.image_url ? [category.image_url] : []}
-          hint="Landscape works best — this sits behind the category name."
+          hint="Landscape works best, this sits behind the category name."
         />
       ) : (
         <div className="grid gap-5 sm:grid-cols-2">

@@ -377,7 +377,7 @@ export async function deleteMediaAsset(publicUrl: string): Promise<ActionResult>
 
   const match = publicUrl.match(/\/storage\/v1\/object\/public\/([^/]+)\/(.+)$/);
   if (!match) {
-    return { ok: false, message: "That image is bundled with the site, not uploaded — it cannot be deleted here." };
+    return { ok: false, message: "That image is bundled with the site, not uploaded, it cannot be deleted here." };
   }
 
   const [, bucket, path] = match;

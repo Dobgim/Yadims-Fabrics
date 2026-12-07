@@ -30,7 +30,7 @@ export function QuartierOrder({
   const where = place ? `${place}, Yaoundé` : "Yaoundé";
   const href = whatsappLink(
     siteConfig.contact.whatsapp,
-    `Hello YADIMS — I am in ${where}. I would like to order fabric for delivery today. Please send me photos and prices.`,
+    `Hello YADIMS, I am in ${where}. I would like to order fabric for delivery today. Please send me photos and prices.`,
   );
 
   const dark = tone === "dark";

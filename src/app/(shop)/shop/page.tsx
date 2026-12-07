@@ -82,7 +82,7 @@ export default async function ShopPage({
       <PageHeader
         eyebrow="The full shelf"
         title="Shop fabrics"
-        description="The whole shelf, filtered however you need it. Every listing publishes weight, width, fibre content and origin — the four things a photograph cannot tell you."
+        description="The whole shelf, filtered however you need it. Every listing publishes weight, width, fibre content and origin, the four things a photograph cannot tell you."
         breadcrumbs={[{ name: "Shop", href: "/shop" }]}
       />
 

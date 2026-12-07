@@ -58,7 +58,7 @@ export function ImageUploader({
   const upload = React.useCallback(
     async (files: FileList | File[]) => {
       if (!supabase) {
-        toast.error("Storage is unavailable — Supabase is not configured.");
+        toast.error("Storage is unavailable, Supabase is not configured.");
         return;
       }
 

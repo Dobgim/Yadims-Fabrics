@@ -14,7 +14,7 @@ export default async function AdminCollectionsPage() {
     <div className="space-y-7">
       <AdminPageHeader
         title="Collections"
-        description="Collections group fabric by what it is for rather than what it is made of — this is what customers actually shop by."
+        description="Collections group fabric by what it is for rather than what it is made of, this is what customers actually shop by."
       />
       <TaxonomyManager
         kind="collection"

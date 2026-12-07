@@ -68,7 +68,7 @@ export function WelcomePopup() {
   const season = getFestiveSeason();
   const whatsappHref = whatsappLink(
     siteConfig.contact.whatsapp,
-    "Hello YADIMS — I am on your website and would like to order fabric. Please send me photos and prices.",
+    "Hello YADIMS, I am on your website and would like to order fabric. Please send me photos and prices.",
   );
 
   return (
@@ -133,7 +133,7 @@ export function WelcomePopup() {
                 Welcome to YADIMS Fabrics
               </h2>
               <p id="welcome-body" className="mx-auto mt-3 max-w-sm text-sm leading-relaxed text-white/75 sm:text-base">
-                Where you find your desired fabric — lace, beaded lace, brocade, aso-ebi and bridal
+                Where you find your desired fabric: lace, beaded lace, brocade, aso-ebi and bridal
                 cloth, chosen by hand and delivered across Cameroon.
               </p>
               <p lang="fr" className="mt-1.5 text-xs italic text-white/55">
@@ -144,7 +144,7 @@ export function WelcomePopup() {
                 <p className="mx-auto mt-4 inline-flex items-center gap-2 rounded-full bg-gold-400/15 px-4 py-1.5 text-xs font-medium text-gold-300">
                   <Gift className="h-3.5 w-3.5" aria-hidden />
                   {season.beforeChristmas
-                    ? "Christmas orders are open — order early"
+                    ? "Christmas orders are open, order early"
                     : "New Year orders are open"}
                 </p>
               ) : null}

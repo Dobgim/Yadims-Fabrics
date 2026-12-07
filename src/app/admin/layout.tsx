@@ -10,7 +10,7 @@ import { Wordmark } from "@/components/layout/wordmark";
 import { AdminSidebar, AdminTopbar } from "@/components/admin/admin-shell";
 
 export const metadata: Metadata = {
-  title: { default: "Admin", template: "%s — YADIMS Admin" },
+  title: { default: "Admin", template: "%s, YADIMS Admin" },
   robots: { index: false, follow: false },
 };
 
@@ -54,8 +54,8 @@ function AdminNotConfigured() {
       <div className="max-w-lg space-y-3">
         <h1 className="font-display text-3xl">The dashboard needs a database</h1>
         <p className="leading-relaxed text-muted-foreground">
-          The storefront runs on the fabrics bundled with the site. To add your own — with
-          photographs, prices and stock — the shop needs somewhere to keep them. That takes about
+          The storefront runs on the fabrics bundled with the site. To add your own, with
+          photographs, prices and stock, the shop needs somewhere to keep them. That takes about
           fifteen minutes, once, and costs nothing.
         </p>
       </div>

@@ -164,7 +164,7 @@ export function MasonryGallery({ items, categories }: MasonryGalleryProps) {
                 <a
                   href={whatsappLink(
                     siteConfig.contact.whatsapp,
-                    `Hello YADIMS — I saw "${active.title}" in your gallery and would like to order it. ${
+                    `Hello YADIMS, I saw "${active.title}" in your gallery and would like to order it. ${
                       active.href ? `${siteConfig.url}${active.href}` : `${siteConfig.url}/gallery`
                     }`,
                   )}

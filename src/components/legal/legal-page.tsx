@@ -4,9 +4,13 @@ import { formatDate } from "@/lib/utils";
 import { footerNav } from "@/config/site";
 import { PageHeader } from "@/components/shared/page-header";
 import type { LegalDocument } from "@/data/legal";
+import { PhotoPanel } from "@/components/shared/photo-panel";
+import { getPagePhotos } from "@/lib/queries/showcase";
 
 /** Shared renderer for all four policy documents. */
-export function LegalPage({ document }: { document: LegalDocument }) {
+export async function LegalPage({ document }: { document: LegalDocument }) {
+  const [photo] = await getPagePhotos(document.slug, 1);
+
   return (
     <>
       <PageHeader
@@ -49,6 +53,13 @@ export function LegalPage({ document }: { document: LegalDocument }) {
                   </li>
                 ))}
             </ul>
+
+            <PhotoPanel
+              src={photo}
+              aspect="aspect-[3/4]"
+              className="mt-12 hidden lg:block"
+              sizes="16rem"
+            />
           </nav>
 
           <article className="max-w-2xl">

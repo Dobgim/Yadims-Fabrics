@@ -37,7 +37,7 @@ export function ShareFabric({ name, slug }: { name: string; slug: string }) {
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(url);
-      toast.success("Link copied — paste it anywhere to share this fabric.");
+      toast.success("Link copied, paste it anywhere to share this fabric.");
     } catch {
       toast.error("Could not copy the link on this device.");
     }

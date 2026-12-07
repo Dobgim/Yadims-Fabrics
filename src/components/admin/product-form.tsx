@@ -142,7 +142,7 @@ export function ProductForm({
 
       <FormSection
         title="Photographs"
-        description="The first image is the one customers see on the shop grid. Shoot the cloth in daylight against a plain surface — colour accuracy matters more than styling."
+        description="The first image is the one customers see on the shop grid. Shoot the cloth in daylight against a plain surface, colour accuracy matters more than styling."
       >
         <ImageUploader
           name="images"
@@ -156,7 +156,7 @@ export function ProductForm({
 
       <FormSection
         title="Videos"
-        description="Short clips of the cloth moving — how it drapes, catches light, falls off the bolt. A phone video in daylight is exactly right. Shown after the photographs on the product page."
+        description="Short clips of the cloth moving: how it drapes, catches light, falls off the bolt. A phone video in daylight is exactly right. Shown after the photographs on the product page."
       >
         <VideoUploader name="videos" max={6} defaultValue={product?.videos ?? []} label="Product videos" />
       </FormSection>
@@ -247,7 +247,7 @@ export function ProductForm({
               name="category_id"
               defaultValue={product?.category_id ?? ""}
             >
-              <option value="">— none —</option>
+              <option value="">None</option>
               {categories.map((category) => (
                 <option key={category.id} value={category.id}>
                   {category.name}
@@ -262,7 +262,7 @@ export function ProductForm({
               name="collection_id"
               defaultValue={product?.collection_id ?? ""}
             >
-              <option value="">— none —</option>
+              <option value="">None</option>
               {collections.map((collection) => (
                 <option key={collection.id} value={collection.id}>
                   {collection.name}
@@ -273,9 +273,9 @@ export function ProductForm({
 
           <Field label="Status" htmlFor="status" error={err("status")}>
             <SelectField id="status" name="status" defaultValue={product?.status ?? "draft"}>
-              <option value="draft">Draft — hidden</option>
-              <option value="active">Active — on sale</option>
-              <option value="archived">Archived — withdrawn</option>
+              <option value="draft">Draft (hidden)</option>
+              <option value="active">Active (on sale)</option>
+              <option value="archived">Archived (withdrawn)</option>
             </SelectField>
           </Field>
         </div>

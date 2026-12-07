@@ -10,9 +10,9 @@ import { ContactBanner } from "@/components/shared/contact-banner";
 export const revalidate = 300;
 
 export const metadata: Metadata = pageMetadata({
-  title: "Lace & Bridal Fabric Photo Gallery – Yaoundé, Cameroon",
+  title: "Lace & Bridal Fabric Photo Gallery: Yaoundé, Cameroon",
   description:
-    "Photos of every lace, beaded lace, brocade and bridal fabric at YADIMS Fabrics, Tam-Tam, Yaoundé — plus the shop and our customers' outfits. Order any one on WhatsApp.",
+    "Photos of every lace, beaded lace, brocade and bridal fabric at YADIMS Fabrics, Tam-Tam, Yaoundé, plus the shop and our customers' outfits. Order any one on WhatsApp.",
   path: "/gallery",
 });
 
@@ -24,7 +24,7 @@ export default async function GalleryPage() {
       <PageHeader
         eyebrow="Inside the shop"
         title="Gallery"
-        description="Every fabric we sell, the bolt wall, the lace table, and the pieces our customers have made — photographed as they are. Tap any photo to order it on WhatsApp."
+        description="Every fabric we sell, the bolt wall, the lace table, and the pieces our customers have made, photographed as they are. Tap any photo to order it on WhatsApp."
         breadcrumbs={[{ name: "Gallery", href: "/gallery" }]}
       />
 

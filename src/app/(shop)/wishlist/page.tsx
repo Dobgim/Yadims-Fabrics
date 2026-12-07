@@ -21,7 +21,7 @@ export default async function WishlistPage() {
       <PageHeader
         eyebrow="Saved for later"
         title="Your wishlist"
-        description="Fabrics you have set aside. Stock moves — if something here matters, tell us and we will hold a length against your name."
+        description="Fabrics you have set aside. Stock moves, if something here matters, tell us and we will hold a length against your name."
         breadcrumbs={[{ name: "Wishlist", href: "/wishlist" }]}
       />
 

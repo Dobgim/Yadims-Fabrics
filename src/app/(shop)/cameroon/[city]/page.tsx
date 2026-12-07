@@ -31,6 +31,8 @@ import {
   locationWhatsappHref,
 } from "@/components/locations/location-blocks";
 import { QuartierOrder } from "@/components/locations/quartier-order";
+import { SafeImage as Image } from "@/components/shared/safe-image";
+import { getPagePhotos } from "@/lib/queries/showcase";
 import { WhatsAppIcon } from "@/components/shared/whatsapp-icon";
 
 export const revalidate = 300;
@@ -89,7 +91,11 @@ export default async function LocationPage({
   const faqs = locationFaqs(location);
   const isHome = location.tier === "same-day";
 
-  const [featured, newArrivals] = await Promise.all([getFeaturedProducts(8), getNewArrivals(8)]);
+  const [featured, newArrivals, [stepsPhoto]] = await Promise.all([
+    getFeaturedProducts(8),
+    getNewArrivals(8),
+    getPagePhotos(`city-${location.slug}`, 1),
+  ]);
   // Featured first, then new arrivals, without repeats.
   const seen = new Set<string>();
   const products = [...featured, ...newArrivals]
@@ -213,7 +219,7 @@ export default async function LocationPage({
                 ))}
               </ul>
               <p className="mt-4 text-sm text-muted-foreground">
-                Not listed? We deliver to every part of Yaoundé — just tell us where you are on
+                Not listed? We deliver to every part of Yaoundé, just tell us where you are on
                 WhatsApp. Nearby towns such as Soa, Mfou and Obala are covered too; we confirm the
                 delivery day when you order.
               </p>
@@ -233,7 +239,7 @@ export default async function LocationPage({
               </h2>
               <p className="mt-5 leading-relaxed text-muted-foreground">
                 Luxury lace, beaded bridal lace, French and sequin lace, brocade and matched
-                aso-ebi cloth — the same bolts we sell over the counter in Yaoundé, photographed
+                aso-ebi cloth, the same bolts we sell over the counter in Yaoundé, photographed
                 honestly and sent to {location.city}. What customers in the {location.region}{" "}
                 most often buy for: {location.occasions.charAt(0).toLowerCase()}
                 {location.occasions.slice(1)}
@@ -270,13 +276,17 @@ export default async function LocationPage({
       ) : null}
 
       {/* ------------------------------------------------ How to order */}
-      <section className="section">
+      <section className="section relative isolate overflow-hidden">
+        <Image src={stepsPhoto} alt="" fill sizes="100vw" aria-hidden className="-z-10 object-cover" />
+        <div className="absolute inset-0 -z-10 bg-brand-900/80" aria-hidden />
         <div className="container">
-          <SectionHeading
-            eyebrow="Simple"
-            title={`How to order from ${location.city}`}
-            className="mb-14"
-          />
+          <div className="mx-auto mb-14 max-w-2xl text-center">
+            <p className="eyebrow text-gold-400">Simple</p>
+            <h2 className="mt-4 text-display-sm text-white md:text-display-md">
+              How to order from {location.city}
+            </h2>
+            <span className="rule-gold mx-auto mt-6 block" aria-hidden />
+          </div>
           <ol className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
             {steps.map((step, i) => (
               <li key={step.title} className="rounded-4xl border border-border bg-card p-7">

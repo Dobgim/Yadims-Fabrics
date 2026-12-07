@@ -27,7 +27,7 @@ export const DEFAULT_OG_IMAGE = {
 export const HOME_TITLE = "YADIMS Fabrics | Luxury Lace & Bridal Fabric Store in Yaoundé";
 
 export const HOME_DESCRIPTION =
-  "Luxury lace, beaded bridal lace, brocade and aso-ebi fabrics at YADIMS Fabrics, Yaoundé. Order on WhatsApp — delivered to Douala, Buea, Bamenda & all 10 regions.";
+  "Luxury lace, beaded bridal lace, brocade and aso-ebi fabrics at YADIMS Fabrics, Yaoundé. Order on WhatsApp, delivered to Douala, Buea, Bamenda & all 10 regions.";
 
 export const SEO_KEYWORDS = [
   // English
@@ -149,7 +149,7 @@ export function productDescription(
   if (lead.length < 70 && !lead.toLowerCase().includes(product.name.toLowerCase())) {
     lead = `${product.name}. ${lead}`;
   }
-  return describeWithTail(lead, " Buy in Yaoundé or order on WhatsApp — delivery across Cameroon.");
+  return describeWithTail(lead, " Buy in Yaoundé or order on WhatsApp, delivery across Cameroon.");
 }
 
 /** `lead`, cut so that `lead + tail` stays within 160 characters, as a sentence. */
@@ -175,5 +175,5 @@ export function productImageAlt(
   const colours = product.colors.slice(0, 2).join(" and ");
   if (colours) parts.push(`in ${colours.toLowerCase()}`);
   const view = index > 0 ? ` (view ${index + 1})` : "";
-  return `${parts.join(", ")}${view} — YADIMS Fabrics, Yaoundé`;
+  return `${parts.join(", ")}${view}, YADIMS Fabrics, Yaoundé`;
 }

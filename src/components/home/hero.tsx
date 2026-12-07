@@ -92,6 +92,14 @@ const DUST = [
 
 const noopSubscribe = () => () => {};
 
+/** Tracks whether the screen is at least tablet width (matches Tailwind `md`). */
+const WIDE_QUERY = "(min-width: 768px)";
+function subscribeWide(callback: () => void) {
+  const media = window.matchMedia(WIDE_QUERY);
+  media.addEventListener("change", callback);
+  return () => media.removeEventListener("change", callback);
+}
+
 export function Hero() {
   const reduceMotion = useReducedMotion();
   const { scrollYProgress } = useScroll();
@@ -99,6 +107,14 @@ export function Hero() {
   const [videoReady, setVideoReady] = React.useState(false);
   // The film is only mounted after hydration, and never on data-saver or slow
   // connections — the drape and live silk beneath already look finished.
+  // Phones are portrait and the film is landscape: as a full-screen
+  // background it would be cropped to a sliver. On phones it plays whole, in
+  // a frame above the headline; on wider screens it fills the background.
+  const wide = React.useSyncExternalStore(
+    subscribeWide,
+    () => window.matchMedia(WIDE_QUERY).matches,
+    () => true,
+  );
   const allowVideo = React.useSyncExternalStore(
     noopSubscribe,
     () => !prefersLightMedia(),
@@ -149,10 +165,10 @@ export function Hero() {
         <SilkBackdrop className="absolute inset-0 h-full w-full" />
 
         {/*
-          3 — the gown film. The live silk beneath covers its loading time.
+          3, the gown film. The live silk beneath covers its loading time.
           Skipped under reduced motion, where the live silk holds a still frame.
         */}
-        {!reduceMotion && allowVideo ? (
+        {!reduceMotion && allowVideo && wide ? (
           <video
             src={VIDEO}
             poster={POSTER}
@@ -183,7 +199,7 @@ export function Hero() {
         />
 
         {/*
-          4 — the owner's own shelves, if supplied. A plain <img>: routing a
+          4, the owner's own shelves, if supplied. A plain <img>: routing a
           not-yet-uploaded file through the optimiser answers 400 and fills the
           console with noise, whereas a native <img> fails silently.
         */}
@@ -203,7 +219,7 @@ export function Hero() {
 
       {/*
         Scrims. Lighter than they would otherwise need to be, because the
-        multiply layer above already carries the colour — these only buy
+        multiply layer above already carries the colour, these only buy
         contrast for the copy, so the folds stay legible behind it.
       */}
       <div
@@ -265,8 +281,29 @@ export function Hero() {
       {/* -------------------------------------------------- Content */}
       <motion.div
         style={{ y: copyY, opacity: copyOpacity }}
-        className="container flex flex-col items-center py-28 text-center [text-shadow:0_2px_24px_rgba(0,0,0,0.5)] md:py-32"
+        className="container flex flex-col items-center pb-24 pt-8 text-center [text-shadow:0_2px_24px_rgba(0,0,0,0.5)] md:py-32"
       >
+        {/* Phones: the whole film, uncropped, in a frame */}
+        {!wide ? (
+          <div className="hero-rise mb-10 w-full overflow-hidden rounded-3xl shadow-2xl ring-1 ring-gold-400/40 md:hidden">
+            {!reduceMotion && allowVideo ? (
+              <video
+                src={VIDEO}
+                poster={POSTER}
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="metadata"
+                aria-hidden
+                className="block aspect-video w-full bg-brand-900 object-contain"
+              />
+            ) : (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={POSTER} alt="" aria-hidden className="block aspect-video w-full object-cover" />
+            )}
+          </div>
+        ) : null}
         <p className="hero-rise flex items-center gap-4 text-eyebrow font-medium uppercase text-gold-400">
           <span className="h-px w-8 bg-gold-400/70 sm:w-12" aria-hidden />
           Luxury Lace &amp; Bridal Fabrics · Yaoundé
@@ -295,10 +332,10 @@ export function Hero() {
           className="hero-rise mt-9 max-w-2xl text-balance text-lg leading-relaxed text-white/75"
           style={delay(0.82)}
         >
-          Beaded lace, bridal lace, brocade and aso-ebi wedding fabrics — sourced directly from the
+          Beaded lace, bridal lace, brocade and aso-ebi wedding fabrics, sourced directly from the
           mills and artisan houses that make them, and sold in Yaoundé, Cameroon by someone who has
-          sewn with every one. Same-day delivery anywhere in Yaoundé — Bastos, Mendong,
-          Biyem-Assi, Odza and every quartier — and to all ten regions of Cameroon.
+          sewn with every one. Same-day delivery anywhere in Yaoundé, Bastos, Mendong,
+          Biyem-Assi, Odza and every quartier, and to all ten regions of Cameroon.
         </p>
 
         <div
@@ -310,7 +347,7 @@ export function Hero() {
             <a
               href={whatsappLink(
                 siteConfig.contact.whatsapp,
-                "Hello YADIMS — I would like to order fabric. Please send me photos and prices.",
+                "Hello YADIMS, I would like to order fabric. Please send me photos and prices.",
               )}
               target="_blank"
               rel="noreferrer noopener"

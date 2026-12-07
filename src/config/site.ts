@@ -5,7 +5,7 @@ export const siteConfig = {
   shortName: "YADIMS",
   tagline: "The Art of Fine Fabrics",
   description:
-    "YADIMS Fabrics & Seams is a family-owned house of fine textiles — luxury lace, bridal silks, traditional weaves and premium evening fabrics, sourced with care and sold by the yard.",
+    "YADIMS Fabrics & Seams is a family-owned house of fine textiles: luxury lace, bridal silks, traditional weaves and premium evening fabrics, sourced with care and sold by the yard.",
   url: publicEnv.NEXT_PUBLIC_SITE_URL,
   locale: "en_GB",
   currency: "XAF",
@@ -24,8 +24,8 @@ export const siteConfig = {
     },
     mapQuery: "Bali Hotel, Tam-Tam, Yaounde, Cameroon",
     hours: [
-      { day: "Monday – Friday", time: "8:00 — 18:30" },
-      { day: "Saturday", time: "8:00 — 19:00" },
+      { day: "Monday to Friday", time: "8:00 to 18:30" },
+      { day: "Saturday", time: "8:00 to 19:00" },
       { day: "Sunday", time: "Closed" },
     ],
     /**

@@ -53,7 +53,7 @@ export function ChristmasSection({
 
   const whatsappHref = whatsappLink(
     siteConfig.contact.whatsapp,
-    `Hello YADIMS — I would like to order fabric for ${target.label}. Please send me your Christmas prices and photos.`,
+    `Hello YADIMS, I would like to order fabric for ${target.label}. Please send me your Christmas prices and photos.`,
   );
 
   return (

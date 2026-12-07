@@ -183,7 +183,7 @@ export function DataTable<T>({
       {pageCount > 1 ? (
         <div className="flex items-center justify-between text-sm">
           <p className="text-muted-foreground">
-            Showing {(current - 1) * pageSize + 1}–{Math.min(current * pageSize, sorted.length)} of{" "}
+            Showing {(current - 1) * pageSize + 1} to {Math.min(current * pageSize, sorted.length)} of{" "}
             {sorted.length}
           </p>
           <div className="flex gap-2">

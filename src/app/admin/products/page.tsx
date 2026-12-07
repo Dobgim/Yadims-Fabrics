@@ -14,7 +14,7 @@ export default async function AdminProductsPage() {
     <div className="space-y-7">
       <AdminPageHeader
         title="Products"
-        description="Every bolt on the shelf. Weight, width and origin are published on the storefront, so keep them accurate — customers buy on those numbers."
+        description="Every bolt on the shelf. Weight, width and origin are published on the storefront, so keep them accurate, customers buy on those numbers."
       />
       <ProductsTable products={products} />
     </div>

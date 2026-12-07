@@ -47,7 +47,7 @@ export function ProductPurchasePanel({ product }: { product: ProductRow }) {
       {preorder ? (
         <p className="inline-flex items-center gap-2 rounded-full bg-gold-100 px-3.5 py-1.5 text-xs font-medium text-brand-900 dark:bg-gold-400/20 dark:text-gold-200">
           <Clock className="h-3.5 w-3.5" aria-hidden />
-          Pre-order — reserve with a {deposit}% deposit
+          Pre-order: reserve with a {deposit}% deposit
         </p>
       ) : (
         <p
@@ -64,7 +64,7 @@ export function ProductPurchasePanel({ product }: { product: ProductRow }) {
           />
           {inStock
             ? `${product.stock_quantity} ${product.unit}s on the bolt`
-            : "Currently off the shelf — ask us to reorder"}
+            : "Currently off the shelf, ask us to reorder"}
         </p>
       )}
 
@@ -82,7 +82,7 @@ export function ProductPurchasePanel({ product }: { product: ProductRow }) {
         <div className="flex items-start gap-3 rounded-2xl bg-secondary/60 p-4 text-sm">
           <WhatsAppIcon className="mt-0.5 h-4 w-4 shrink-0 text-brand-500" aria-hidden />
           <p className="leading-relaxed text-muted-foreground">
-            Price is agreed on WhatsApp — tell us how much you need and we will quote you, often below
+            Price is agreed on WhatsApp, tell us how much you need and we will quote you, often below
             what you would pay to import it yourself.
           </p>
         </div>
@@ -104,7 +104,7 @@ export function ProductPurchasePanel({ product }: { product: ProductRow }) {
             unit={product.unit}
           />
           <p className="text-sm text-muted-foreground">
-            How much you are after, roughly — you can change your mind in the chat.
+            How much you are after, roughly, you can change your mind in the chat.
           </p>
         </div>
 
@@ -132,7 +132,7 @@ export function ProductPurchasePanel({ product }: { product: ProductRow }) {
         <div className="flex items-start gap-3 rounded-3xl bg-secondary/60 p-5 text-sm">
           <Ruler className="mt-0.5 h-4 w-4 shrink-0 text-brand-500" aria-hidden />
           <p className="leading-relaxed text-muted-foreground">
-            Ask for a swatch first if the exact colour matters — a screen never gets white quite
+            Ask for a swatch first if the exact colour matters, a screen never gets white quite
             right.
           </p>
         </div>

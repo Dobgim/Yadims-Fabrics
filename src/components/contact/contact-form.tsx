@@ -105,7 +105,7 @@ export function ContactForm() {
       <SubmitButton />
 
       <p className="text-xs leading-relaxed text-muted-foreground">
-        We reply within one working day. Your details are used only to answer this message — see our{" "}
+        We reply within one working day. Your details are used only to answer this message, see our{" "}
         <a href="/privacy-policy" className="link-underline text-brand-600">
           privacy policy
         </a>

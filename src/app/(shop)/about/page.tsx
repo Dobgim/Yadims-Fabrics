@@ -8,15 +8,21 @@ import { SectionHeading } from "@/components/shared/section-heading";
 import { Reveal } from "@/components/shared/reveal";
 import { WhyChooseUs } from "@/components/shared/why-choose-us";
 import { ContactBanner } from "@/components/shared/contact-banner";
+import { PhotoPanel } from "@/components/shared/photo-panel";
+import { getPagePhotos } from "@/lib/queries/showcase";
 
 export const metadata: Metadata = pageMetadata({
-  title: "About Us – Family-Owned Fabric Shop in Yaoundé",
+  title: "About Us: Family-Owned Fabric Shop in Yaoundé",
   description:
     "YADIMS Fabrics & Seams is a family-owned fabric shop in Tam-Tam, Yaoundé, selling lace, bridal and traditional fabrics we would sew with ourselves.",
   path: "/about",
 });
 
-export default function AboutPage() {
+export const revalidate = 300;
+
+export default async function AboutPage() {
+  const [storyPhoto, sidePhoto] = await getPagePhotos("about", 2);
+
   return (
     <>
       <PageHeader
@@ -28,8 +34,19 @@ export default function AboutPage() {
 
       {/* Story */}
       <section className="section">
-        <div className="container">
-          <Reveal preset="up" className="mx-auto flex max-w-3xl flex-col justify-center">
+        <div className="container grid items-center gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
+          {/* Two photos of the cloth, stacked with an offset */}
+          <div className="relative mx-auto w-full max-w-md lg:max-w-none">
+            <PhotoPanel src={storyPhoto} aspect="aspect-[4/5]" className="w-[85%]" />
+            <PhotoPanel
+              src={sidePhoto}
+              aspect="aspect-square"
+              className="absolute -bottom-8 right-0 w-[45%] border-4 border-background"
+              sizes="(min-width: 1024px) 18vw, 40vw"
+            />
+          </div>
+
+          <Reveal preset="up" className="flex flex-col justify-center">
             <p className="eyebrow">Our story</p>
             <h2 className="mt-4 text-display-md">
               Why we opened
@@ -81,12 +98,12 @@ export default function AboutPage() {
             {
               icon: Target,
               title: "Mission",
-              body: "To put genuinely good cloth within reach of the people who sew in this city — honestly described, fairly priced, and explained by someone who knows what it will do.",
+              body: "To put genuinely good cloth within reach of the people who sew in this city, honestly described, fairly priced, and explained by someone who knows what it will do.",
             },
             {
               icon: Eye,
               title: "Vision",
-              body: "To be the house West African designers name first when asked where their fabric comes from — and to still be a family shop when they say it.",
+              body: "To be the house West African designers name first when asked where their fabric comes from, and to still be a family shop when they say it.",
             },
             {
               icon: Compass,

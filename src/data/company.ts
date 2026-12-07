@@ -9,7 +9,7 @@ export const services = [
       "The heart of the shop. Every bolt on the wall, cut to any length you need, with someone on hand who has actually sewn with the fabric you are holding. We publish weight, width and fibre content on every product because those three numbers decide whether a fabric can do what your design asks of it.",
     points: [
       "One-yard minimum on almost everything",
-      "Continuous cuts — no joins mid-length",
+      "Continuous cuts, no joins mid-length",
       "Weight, width and fibre content published for every bolt",
       "Swatch service before you commit",
     ],
@@ -20,7 +20,7 @@ export const services = [
     icon: "Warehouse",
     summary: "Trade pricing for ateliers, uniform contracts and retail resellers.",
     detail:
-      "Wholesale pricing begins at 50 metres, with further tiers at 200 and 500. Trade accounts see new arrivals before they reach the shop floor and move to 30-day terms after three settled orders. Bring us a spec sheet and we will quote against it — including the yardage arithmetic.",
+      "Wholesale pricing begins at 50 metres, with further tiers at 200 and 500. Trade accounts see new arrivals before they reach the shop floor and move to 30-day terms after three settled orders. Bring us a spec sheet and we will quote against it, including the yardage arithmetic.",
     points: [
       "Tiered pricing from 50 / 200 / 500 metres",
       "Single dye lot guaranteed in writing",
@@ -48,7 +48,7 @@ export const services = [
     icon: "Sparkles",
     summary: "Sit down with your sketch and work out what the garment actually needs.",
     detail:
-      "A forty-five minute appointment, in shop or over video, with the sketch or reference image in front of us. We work backwards from the silhouette to the fabric — weight first, then hand, then colour. Ask us about it on WhatsApp; it is free with a fabric order, and any fee is credited against whatever you buy.",
+      "A forty-five minute appointment, in shop or over video, with the sketch or reference image in front of us. We work backwards from the silhouette to the fabric, weight first, then hand, then colour. Ask us about it on WhatsApp; it is free with a fabric order, and any fee is credited against whatever you buy.",
     points: [
       "45 minutes, in shop or by video call",
       "Silhouette-first, not swatch-first",
@@ -62,7 +62,7 @@ export const services = [
     icon: "MessageCircleQuestion",
     summary: "Send a photograph on WhatsApp and get a straight answer the same day.",
     detail:
-      "Send us a reference image, tell us what you are making and what your budget is, and we will come back with two or three honest options — including, quite often, the advice that a cheaper fabric is the better choice for what you are building. Same-day during opening hours.",
+      "Send us a reference image, tell us what you are making and what your budget is, and we will come back with two or three honest options, including, quite often, the advice that a cheaper fabric is the better choice for what you are building. Same-day during opening hours.",
     points: [
       "Same-day WhatsApp response in opening hours",
       "Two or three options, with the trade-offs stated",
@@ -118,7 +118,7 @@ export const timeline = [
   {
     year: "Early 2026",
     title: "The decision",
-    body: "Too many trips to buy cloth that turned out to be nothing like the photograph. We decided a shop could be run the other way round — numbers published, origin named, nothing oversold.",
+    body: "Too many trips to buy cloth that turned out to be nothing like the photograph. We decided a shop could be run the other way round, numbers published, origin named, nothing oversold.",
   },
   {
     year: "2026",
@@ -133,7 +133,7 @@ export const timeline = [
   {
     year: "Today",
     title: "Yadims online",
-    body: "The full shelf, photographed honestly and shipped nationwide — with the same person on the other end of the WhatsApp message.",
+    body: "The full shelf, photographed honestly and shipped nationwide, with the same person on the other end of the WhatsApp message.",
   },
 ] as const;
 

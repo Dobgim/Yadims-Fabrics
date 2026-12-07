@@ -29,7 +29,7 @@ export default async function CollectionsPage() {
       <PageHeader
         eyebrow="Grouped by purpose"
         title="The collections"
-        description="We group fabric by what it is for, not by what it is made of. A bride does not need a fibre taxonomy — she needs the eleven bolts that will actually work for her gown."
+        description="We group fabric by what it is for, not by what it is made of. A bride does not need a fibre taxonomy, she needs the eleven bolts that will actually work for her gown."
         breadcrumbs={[{ name: "Collections", href: "/collections" }]}
       />
 
@@ -54,7 +54,7 @@ export default async function CollectionsPage() {
                     {collection.cover_image_url ? (
                       <Image
                         src={collection.cover_image_url}
-                        alt={`${collection.name} collection — fabrics at YADIMS, Yaoundé`}
+                        alt={`${collection.name} collection, fabrics at YADIMS, Yaoundé`}
                         fill
                         sizes={wide ? "100vw" : "(min-width: 768px) 50vw, 100vw"}
                         className="object-cover transition-transform duration-1000 ease-luxe group-hover:scale-[1.07]"

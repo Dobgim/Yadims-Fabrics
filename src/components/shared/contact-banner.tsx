@@ -30,7 +30,7 @@ export function ContactBanner() {
 
         <p className="max-w-xl text-lg leading-relaxed text-white/70">
           Visit us at Tam-Tam, opposite Bali Hotel, or send a picture of what you are making and we
-          will suggest two or three fabrics — usually the same day.
+          will suggest two or three fabrics, usually the same day.
         </p>
 
         <div className="flex flex-wrap items-center justify-center gap-4">
@@ -38,7 +38,7 @@ export function ContactBanner() {
             <a
               href={whatsappLink(
                 siteConfig.contact.whatsapp,
-                "Hello YADIMS — I would like a fabric recommendation.",
+                "Hello YADIMS, I would like a fabric recommendation.",
               )}
               target="_blank"
               rel="noreferrer noopener"

@@ -52,7 +52,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
           <p className="mt-5 max-w-md font-display text-3xl leading-snug text-white">
             Cut to the length you need, by people who have sewn with it.
           </p>
-          <p className="mt-5 text-sm text-white/55">Tam-Tam, opposite Bali Hotel — Yaoundé</p>
+          <p className="mt-5 text-sm text-white/55">Tam-Tam, opposite Bali Hotel, Yaoundé</p>
         </div>
       </aside>
     </div>

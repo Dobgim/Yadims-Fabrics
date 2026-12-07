@@ -13,7 +13,7 @@ export function locationWhatsappHref(location?: Location, extra = "") {
   const where = location ? ` I am in ${location.city}.` : "";
   return whatsappLink(
     siteConfig.contact.whatsapp,
-    `Hello YADIMS —${where} I would like to order fabric${extra}. Please send me photos and prices.`,
+    `Hello YADIMS,${where} I would like to order fabric${extra}. Please send me photos and prices.`,
   );
 }
 
@@ -98,10 +98,10 @@ export function CutoffTable({ showFestive }: { showFestive: boolean }) {
             {showFestive ? (
               <>
                 <th scope="col" className="px-5 py-4 font-medium">
-                  Order by — Christmas
+                  Order by, Christmas
                 </th>
                 <th scope="col" className="px-5 py-4 font-medium">
-                  Order by — New Year
+                  Order by, New Year
                 </th>
               </>
             ) : null}

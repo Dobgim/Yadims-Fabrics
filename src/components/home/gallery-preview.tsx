@@ -67,7 +67,7 @@ export function InstagramStrip() {
           <p className="eyebrow">New arrivals first on Instagram</p>
           <h2 className="mt-3 text-display-sm">Follow @{handle}</h2>
           <p className="mt-2 max-w-xl text-muted-foreground">
-            New bolts, finished outfits and Christmas styles — posted as they land in the shop.
+            New bolts, finished outfits and Christmas styles, posted as they land in the shop.
           </p>
         </div>
         <a

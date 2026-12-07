@@ -43,7 +43,7 @@ export function ShopResults({
             <p className="font-display text-2xl">Nothing matches those filters</p>
             <p className="max-w-sm text-sm text-muted-foreground">
               Try widening the price range or clearing a colour. If you know what you need and
-              cannot find it, message us — we source specially.
+              cannot find it, message us, we source specially.
             </p>
           </div>
           <div className="flex gap-3">

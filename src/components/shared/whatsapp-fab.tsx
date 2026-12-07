@@ -24,10 +24,10 @@ export function WhatsAppFab() {
   // can answer without asking.
   const city = locations.find((l) => pathname === `/cameroon/${l.slug}`);
   const message = pathname.startsWith("/shop/")
-    ? `Hello YADIMS — I would like to order this fabric: ${siteConfig.url}${pathname}`
+    ? `Hello YADIMS, I would like to order this fabric: ${siteConfig.url}${pathname}`
     : city
-      ? `Hello YADIMS — I am in ${city.city}. I would like to order fabric. Please send me photos and prices.`
-      : "Hello YADIMS — I would like to order fabric. Please send me photos and prices.";
+      ? `Hello YADIMS, I am in ${city.city}. I would like to order fabric. Please send me photos and prices.`
+      : "Hello YADIMS, I would like to order fabric. Please send me photos and prices.";
 
   return (
     <motion.a

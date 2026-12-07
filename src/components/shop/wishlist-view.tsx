@@ -53,8 +53,8 @@ export function WishlistView({ products }: { products: ProductRow[] }) {
   const enquireAll = whatsappLink(
     siteConfig.contact.whatsapp,
     [
-      `Hello ${siteConfig.shortName} — I would like prices and availability for these fabrics:`,
-      ...saved.map((p, i) => `${i + 1}. ${p.name} — ${siteConfig.url}/shop/${p.slug}`),
+      `Hello ${siteConfig.shortName}, I would like prices and availability for these fabrics:`,
+      ...saved.map((p, i) => `${i + 1}. ${p.name}, ${siteConfig.url}/shop/${p.slug}`),
     ].join("\n"),
   );
 

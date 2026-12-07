@@ -54,7 +54,7 @@ export const deliveryCopy: Record<
     cashOnDelivery: true,
   },
   standard: {
-    label: "2–4 working days",
+    label: "2 to 4 working days",
     labelFr: "2 à 4 jours ouvrables",
     detail: "Sent from Yaoundé and delivered in two to four working days.",
     cashOnDelivery: false,
@@ -71,13 +71,13 @@ export const locations: Location[] = [
     towns: ["Mbalmayo", "Obala", "Mfou", "Soa", "Nanga-Eboko"],
     francophone: true,
     tier: "same-day",
-    title: "Fabric Shop in Yaoundé – Same-Day Delivery to Every Quartier",
+    title: "Fabric Shop in Yaoundé: Same-Day Delivery to Every Quartier",
     description:
       "Lace, bridal lace, brocade and aso-ebi from our shop at Tam-Tam, Yaoundé. Same-day delivery to Bastos, Mendong, Biyem-Assi, Odza and every quartier.",
     intro:
-      "Our only shop is here, at Tam-Tam opposite Bali Hotel. Come in and handle the lace before you buy, or send us a WhatsApp message and we deliver the same working day anywhere in Yaoundé — Bastos, Biyem-Assi, Mvog-Mbi, Emana, Nkolbisson, Odza, Mendong and beyond.",
+      "Our only shop is here, at Tam-Tam opposite Bali Hotel. Come in and handle the lace before you buy, or send us a WhatsApp message and we deliver the same working day anywhere in Yaoundé, Bastos, Biyem-Assi, Mvog-Mbi, Emana, Nkolbisson, Odza, Mendong and beyond.",
     introFr:
-      "Notre boutique de tissus se trouve à Tam-Tam, en face de l'Hôtel Bali. Dentelle perlée, dentelle de mariage, brocart et tissus aso-ebi — venez toucher le tissu, ou commandez sur WhatsApp et recevez-le le jour même partout à Yaoundé.",
+      "Notre boutique de tissus se trouve à Tam-Tam, en face de l'Hôtel Bali. Dentelle perlée, dentelle de mariage, brocart et tissus aso-ebi, venez toucher le tissu, ou commandez sur WhatsApp et recevez-le le jour même partout à Yaoundé.",
     occasions:
       "Weddings and traditional weddings (la dot), church celebrations, graduations, office parties and the end-of-year season.",
   },
@@ -90,11 +90,11 @@ export const locations: Location[] = [
     towns: ["Edéa", "Nkongsamba", "Loum", "Mbanga", "Manjo"],
     francophone: true,
     tier: "next-day",
-    title: "Lace & Wedding Fabrics in Douala – Next-Day Delivery",
+    title: "Lace & Wedding Fabrics in Douala: Next-Day Delivery",
     description:
-      "Buy luxury lace, beaded bridal lace, brocade and aso-ebi fabric in Douala. Order on WhatsApp, delivered next day — cash on delivery or Mobile Money.",
+      "Buy luxury lace, beaded bridal lace, brocade and aso-ebi fabric in Douala. Order on WhatsApp, delivered next day, cash on delivery or Mobile Money.",
     intro:
-      "Douala customers order from our Yaoundé shop over WhatsApp and receive their cloth the next working day — Akwa, Bonapriso, Bonanjo, Makepe, Bonamoussadi, Kotto, Logpom, Bépanda, Deido or PK. You can pay cash when it arrives, or by Mobile Money.",
+      "Douala customers order from our Yaoundé shop over WhatsApp and receive their cloth the next working day in Akwa, Bonapriso, Bonanjo, Makepe, Bonamoussadi, Kotto, Logpom, Bépanda, Deido or PK. You can pay cash when it arrives, or by Mobile Money.",
     introFr:
       "Vous cherchez de la dentelle ou du tissu de mariage à Douala ? Commandez sur WhatsApp et recevez votre tissu dès le lendemain, avec paiement à la livraison ou par Mobile Money / Orange Money.",
     occasions:
@@ -109,9 +109,9 @@ export const locations: Location[] = [
     towns: ["Limbe", "Kumba", "Tiko", "Mutengene", "Mamfe"],
     francophone: false,
     tier: "standard",
-    title: "Lace & Wedding Fabric in Buea, Limbe & Kumba – Delivered",
+    title: "Lace & Wedding Fabric in Buea, Limbe & Kumba: Delivered",
     description:
-      "Luxury lace, beaded bridal lace, brocade and aso-ebi fabric delivered to Buea, Limbe, Kumba and Tiko in 2–4 working days. Order on WhatsApp, pay by Mobile Money.",
+      "Luxury lace, beaded bridal lace, brocade and aso-ebi fabric delivered to Buea, Limbe, Kumba and Tiko in 2 to 4 working days. Order on WhatsApp, pay by Mobile Money.",
     intro:
       "From Molyko and Great Soppo to Limbe, Mutengene, Tiko and Kumba, we send cloth from our Yaoundé shop to the whole South-West. Send us a photo of the style you want on WhatsApp, we suggest the right fabric and quantity, and it reaches you in two to four working days.",
     introFr:
@@ -129,11 +129,11 @@ export const locations: Location[] = [
     towns: ["Kumbo", "Ndop", "Wum", "Nkambe", "Mbengwi"],
     francophone: false,
     tier: "standard",
-    title: "Lace & Wedding Fabric in Bamenda – Delivered from Yaoundé",
+    title: "Lace & Wedding Fabric in Bamenda: Delivered from Yaoundé",
     description:
-      "Order luxury lace, beaded bridal lace, brocade and aso-ebi fabric to Bamenda, Kumbo and Ndop. Delivered in 2–4 working days — order on WhatsApp.",
+      "Order luxury lace, beaded bridal lace, brocade and aso-ebi fabric to Bamenda, Kumbo and Ndop. Delivered in 2 to 4 working days, order on WhatsApp.",
     intro:
-      "Bamenda customers — Commercial Avenue, Nkwen, Mile 4, Up Station, Bambili and beyond — order from us on WhatsApp and receive their cloth in two to four working days. We also send to Kumbo, Ndop, Wum and Nkambe. Ask us for photos and video of any bolt before you decide.",
+      "Bamenda customers in Commercial Avenue, Nkwen, Mile 4, Up Station, Bambili and beyond order from us on WhatsApp and receive their cloth in two to four working days. We also send to Kumbo, Ndop, Wum and Nkambe. Ask us for photos and video of any bolt before you decide.",
     introFr:
       "Dentelle, brocart et tissus de mariage livrés à Bamenda et dans le Nord-Ouest en 2 à 4 jours ouvrables. Commandez sur WhatsApp.",
     occasions:
@@ -149,9 +149,9 @@ export const locations: Location[] = [
     towns: ["Dschang", "Mbouda", "Foumban", "Bangangté", "Bafang"],
     francophone: true,
     tier: "standard",
-    title: "Tissus & Dentelle à Bafoussam – Lace & Wedding Fabric",
+    title: "Tissus & Dentelle à Bafoussam: Lace & Wedding Fabric",
     description:
-      "Dentelle perlée, brocart et tissus aso-ebi livrés à Bafoussam, Dschang, Mbouda et Foumban en 2 à 4 jours. Lace and wedding fabric delivered — order on WhatsApp.",
+      "Dentelle perlée, brocart et tissus aso-ebi livrés à Bafoussam, Dschang, Mbouda et Foumban en 2 à 4 jours. Lace and wedding fabric delivered, order on WhatsApp.",
     intro:
       "We deliver lace, brocade and matched party cloth from our Yaoundé shop to Bafoussam, Dschang, Mbouda, Bangangté, Bafang and Foumban in two to four working days. For family and group orders we hold one dye lot so every piece matches.",
     introFr:
@@ -168,11 +168,11 @@ export const locations: Location[] = [
     towns: ["Meiganga", "Tibati", "Banyo", "Tignère"],
     francophone: true,
     tier: "standard",
-    title: "Tissus & Dentelle à Ngaoundéré – Lace Fabric Delivered",
+    title: "Tissus & Dentelle à Ngaoundéré: Lace Fabric Delivered",
     description:
-      "Dentelle, brocart et tissus de mariage livrés à Ngaoundéré, Meiganga et Tibati en 2 à 4 jours. Lace and brocade fabric delivered from Yaoundé — order on WhatsApp.",
+      "Dentelle, brocart et tissus de mariage livrés à Ngaoundéré, Meiganga et Tibati en 2 à 4 jours. Lace and brocade fabric delivered from Yaoundé, order on WhatsApp.",
     intro:
-      "Customers in Ngaoundéré and across the Adamawa — Meiganga, Tibati, Banyo — order lace and brocade from our Yaoundé shop and receive it in two to four working days. Send us the style and we tell you the exact length to buy.",
+      "Customers in Ngaoundéré and across the Adamawa (Meiganga, Tibati, Banyo) order lace and brocade from our Yaoundé shop and receive it in two to four working days. Send us the style and we tell you the exact length to buy.",
     introFr:
       "Dentelle, brocart et tissus de cérémonie livrés à Ngaoundéré et dans l'Adamaoua en 2 à 4 jours ouvrables. Commandez sur WhatsApp, payez par Mobile Money.",
     occasions: "Weddings, family celebrations, Ramadan and Tabaski outfits, and end-of-year parties.",
@@ -186,9 +186,9 @@ export const locations: Location[] = [
     towns: ["Guider", "Figuil", "Pitoa", "Poli", "Tcholliré"],
     francophone: true,
     tier: "standard",
-    title: "Tissus & Dentelle à Garoua – Lace & Brocade Delivered",
+    title: "Tissus & Dentelle à Garoua: Lace & Brocade Delivered",
     description:
-      "Dentelle, brocart et tissus de mariage livrés à Garoua et Guider en 2 à 4 jours ouvrables. Lace and brocade fabric delivered from Yaoundé — order on WhatsApp.",
+      "Dentelle, brocart et tissus de mariage livrés à Garoua et Guider en 2 à 4 jours ouvrables. Lace and brocade fabric delivered from Yaoundé, order on WhatsApp.",
     intro:
       "We deliver lace, brocade and wedding cloth to Garoua, Guider, Pitoa and the rest of the North region in two to four working days. Ask for photos and video of any bolt on WhatsApp before you buy.",
     introFr:
@@ -204,11 +204,11 @@ export const locations: Location[] = [
     towns: ["Kousséri", "Mokolo", "Yagoua", "Mora", "Kaélé"],
     francophone: true,
     tier: "standard",
-    title: "Tissus & Dentelle à Maroua – Lace & Brocade Delivered",
+    title: "Tissus & Dentelle à Maroua: Lace & Brocade Delivered",
     description:
-      "Dentelle, brocart et tissus de cérémonie livrés à Maroua, Kousséri et Yagoua en 2 à 4 jours. Lace and brocade fabric delivered from Yaoundé — order on WhatsApp.",
+      "Dentelle, brocart et tissus de cérémonie livrés à Maroua, Kousséri et Yagoua en 2 à 4 jours. Lace and brocade fabric delivered from Yaoundé, order on WhatsApp.",
     intro:
-      "Customers in Maroua and across the Far North — Kousséri, Mokolo, Yagoua, Kaélé — order from us on WhatsApp and receive their cloth in two to four working days. We confirm the arrival day before you pay.",
+      "Customers in Maroua and across the Far North (Kousséri, Mokolo, Yagoua, Kaélé) order from us on WhatsApp and receive their cloth in two to four working days. We confirm the arrival day before you pay.",
     introFr:
       "Dentelle, brocart et tissus de cérémonie livrés à Maroua et dans l'Extrême-Nord en 2 à 4 jours ouvrables. Commande sur WhatsApp, paiement par Mobile Money.",
     occasions: "Weddings, Ramadan and Tabaski outfits, family ceremonies and end-of-year celebrations.",
@@ -222,9 +222,9 @@ export const locations: Location[] = [
     towns: ["Batouri", "Abong-Mbang", "Yokadouma", "Bélabo"],
     francophone: true,
     tier: "standard",
-    title: "Tissus & Dentelle à Bertoua – Lace & Wedding Fabric",
+    title: "Tissus & Dentelle à Bertoua: Lace & Wedding Fabric",
     description:
-      "Dentelle perlée, brocart et tissus de mariage livrés à Bertoua, Batouri et Abong-Mbang en 2 à 4 jours. Lace and wedding fabric delivered — order on WhatsApp.",
+      "Dentelle perlée, brocart et tissus de mariage livrés à Bertoua, Batouri et Abong-Mbang en 2 à 4 jours. Lace and wedding fabric delivered, order on WhatsApp.",
     intro:
       "We send lace, brocade and wedding cloth from Yaoundé to Bertoua, Batouri, Bélabo and Abong-Mbang in two to four working days. Tell us the style and the number of people, and we work out the yardage.",
     introFr:
@@ -242,7 +242,7 @@ export const locations: Location[] = [
     tier: "standard",
     title: "Tissus & Dentelle à Ebolowa, Kribi & Sangmélima",
     description:
-      "Dentelle, brocart et tissus de mariage livrés à Ebolowa, Kribi et Sangmélima en 2 à 4 jours. Lace and wedding fabric delivered from Yaoundé — order on WhatsApp.",
+      "Dentelle, brocart et tissus de mariage livrés à Ebolowa, Kribi et Sangmélima en 2 à 4 jours. Lace and wedding fabric delivered from Yaoundé, order on WhatsApp.",
     intro:
       "We deliver lace, brocade and wedding cloth to Ebolowa, Kribi, Sangmélima and Ambam in two to four working days. For weddings and family events we hold one dye lot so every guest's cloth matches.",
     introFr:
@@ -267,7 +267,7 @@ export function locationFaqs(location: Location): { q: string; a: string }[] {
         ? `Where is your fabric shop in ${location.city}?`
         : `Do you have a fabric shop in ${location.city}?`,
       a: local
-        ? "Our shop is at Tam-Tam, opposite Bali Hotel, Yaoundé. It is open Monday to Friday 8:00–18:30 and Saturday 8:00–19:00."
+        ? "Our shop is at Tam-Tam, opposite Bali Hotel, Yaoundé. It is open Monday to Friday 8:00 to 18:30 and Saturday 8:00 to 19:00."
         : `Our shop is in Yaoundé (Tam-Tam, opposite Bali Hotel), and we deliver to ${location.city}. Most customers in the ${location.region} order on WhatsApp: we send photos and video of the fabric, confirm the price, and dispatch it.`,
     },
     {
