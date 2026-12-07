@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Clock, Facebook, Instagram, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { Clock, Facebook, Instagram, Mail, MapPin, Phone } from "lucide-react";
 
 import { pageMetadata } from "@/lib/seo";
 import { siteConfig } from "@/config/site";
@@ -10,6 +10,7 @@ import { PageHeader } from "@/components/shared/page-header";
 import { Reveal } from "@/components/shared/reveal";
 import { OpenStatus } from "@/components/shared/open-status";
 import { ContactForm } from "@/components/contact/contact-form";
+import { WhatsAppIcon } from "@/components/shared/whatsapp-icon";
 
 export const metadata: Metadata = pageMetadata({
   title: "Contact Our Fabric Store in Tam-Tam, Yaoundé",
@@ -63,7 +64,7 @@ function MapEmbed() {
 
 const channels = [
   {
-    icon: MessageCircle,
+    icon: WhatsAppIcon,
     label: "WhatsApp",
     value: "Fastest — same day in opening hours",
     href: whatsappLink(siteConfig.contact.whatsapp, "Hello YADIMS —"),

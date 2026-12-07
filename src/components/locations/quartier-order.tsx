@@ -1,11 +1,12 @@
 "use client";
 
 import * as React from "react";
-import { MapPin, MessageCircle } from "lucide-react";
+import { MapPin } from "lucide-react";
 
 import { siteConfig } from "@/config/site";
 import { yaoundeQuartiers } from "@/data/locations";
 import { cn, whatsappLink } from "@/lib/utils";
+import { WhatsAppIcon } from "@/components/shared/whatsapp-icon";
 
 const OTHER = "__other__";
 
@@ -103,7 +104,7 @@ export function QuartierOrder({
           rel="noreferrer noopener"
           className="inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-full bg-[#25D366] px-6 text-base font-medium text-white shadow-lift transition-transform duration-300 hover:scale-[1.03] active:scale-95"
         >
-          <MessageCircle className="h-5 w-5" aria-hidden /> Order on WhatsApp
+          <WhatsAppIcon className="h-5 w-5" aria-hidden /> Order on WhatsApp
         </a>
       </div>
 

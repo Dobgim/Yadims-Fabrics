@@ -1,11 +1,12 @@
 "use client";
 
 import * as React from "react";
-import { Link2, MessageCircle, Share2 } from "lucide-react";
+import { Link2, Share2 } from "lucide-react";
 import { toast } from "sonner";
 
 import { siteConfig } from "@/config/site";
 import { Button } from "@/components/ui/button";
+import { WhatsAppIcon } from "@/components/shared/whatsapp-icon";
 
 const noopSubscribe = () => () => {};
 
@@ -51,7 +52,7 @@ export function ShareFabric({ name, slug }: { name: string; slug: string }) {
           target="_blank"
           rel="noreferrer noopener"
         >
-          <MessageCircle /> WhatsApp
+          <WhatsAppIcon /> WhatsApp
         </a>
       </Button>
       {canShare ? (

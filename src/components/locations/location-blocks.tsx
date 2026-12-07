@@ -1,11 +1,12 @@
 import Link from "next/link";
-import { ArrowRight, Gift, MapPin, MessageCircle } from "lucide-react";
+import { ArrowRight, Gift, MapPin } from "lucide-react";
 
 import { siteConfig } from "@/config/site";
 import { deliveryCopy, locations, type Location } from "@/data/locations";
 import { festiveCutoffs, getFestiveSeason } from "@/lib/season";
 import { cn, whatsappLink } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
+import { WhatsAppIcon } from "@/components/shared/whatsapp-icon";
 
 /** WhatsApp link that tells the shop straight away where the customer is. */
 export function locationWhatsappHref(location?: Location, extra = "") {
@@ -73,7 +74,7 @@ export function FestiveBanner({
             target="_blank"
             rel="noreferrer noopener"
           >
-            <MessageCircle /> Order on WhatsApp
+            <WhatsAppIcon /> Order on WhatsApp
           </a>
         </Button>
       </div>

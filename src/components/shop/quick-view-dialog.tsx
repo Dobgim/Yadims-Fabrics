@@ -3,7 +3,7 @@
 import * as React from "react";
 import { SafeImage as Image } from "@/components/shared/safe-image";
 import Link from "next/link";
-import { ArrowRight, MessageCircle } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 import { fabricEnquiryLink } from "@/lib/utils";
 import { productImageAlt } from "@/lib/seo";
@@ -19,6 +19,7 @@ import {
 import { ColorPicker } from "@/components/shop/color-picker";
 import { QuantityStepper } from "@/components/shop/quantity-stepper";
 import type { ProductRow } from "@/types/database";
+import { WhatsAppIcon } from "@/components/shared/whatsapp-icon";
 
 interface QuickViewDialogProps {
   product: ProductRow;
@@ -115,7 +116,7 @@ export function QuickViewDialog({ product, open, onOpenChange }: QuickViewDialog
                     target="_blank"
                     rel="noreferrer noopener"
                   >
-                    <MessageCircle /> {product.is_preorder ? "Pre-order" : "Enquire"}
+                    <WhatsAppIcon /> {product.is_preorder ? "Pre-order" : "Enquire"}
                   </a>
                 </Button>
               </div>

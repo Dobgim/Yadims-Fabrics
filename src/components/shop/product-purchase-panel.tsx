@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { Clock, Heart, MessageCircle, Ruler, Truck } from "lucide-react";
+import { Clock, Heart, Ruler, Truck } from "lucide-react";
 
 import { cn, fabricEnquiryLink } from "@/lib/utils";
 import { siteConfig } from "@/config/site";
@@ -12,6 +12,7 @@ import { QuantityStepper } from "@/components/shop/quantity-stepper";
 import { ShareFabric } from "@/components/shop/share-fabric";
 import { useStore } from "@/components/providers/store-provider";
 import type { ProductRow } from "@/types/database";
+import { WhatsAppIcon } from "@/components/shared/whatsapp-icon";
 
 /**
  * The panel beside a fabric. The shop sells by enquiry — the customer picks a
@@ -79,7 +80,7 @@ export function ProductPurchasePanel({ product }: { product: ProductRow }) {
         </div>
       ) : (
         <div className="flex items-start gap-3 rounded-2xl bg-secondary/60 p-4 text-sm">
-          <MessageCircle className="mt-0.5 h-4 w-4 shrink-0 text-brand-500" aria-hidden />
+          <WhatsAppIcon className="mt-0.5 h-4 w-4 shrink-0 text-brand-500" aria-hidden />
           <p className="leading-relaxed text-muted-foreground">
             Price is agreed on WhatsApp — tell us how much you need and we will quote you, often below
             what you would pay to import it yourself.
@@ -109,7 +110,7 @@ export function ProductPurchasePanel({ product }: { product: ProductRow }) {
 
         <Button asChild variant="luxe" size="xl" className="w-full">
           <a href={enquiry} target="_blank" rel="noreferrer noopener">
-            <MessageCircle /> {preorder ? "Pre-order on WhatsApp" : "Enquire on WhatsApp"}
+            <WhatsAppIcon /> {preorder ? "Pre-order on WhatsApp" : "Enquire on WhatsApp"}
           </a>
         </Button>
 

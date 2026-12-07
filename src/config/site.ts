@@ -48,6 +48,8 @@ export const siteConfig = {
 
 export const mainNav = [
   { title: "Shop", href: "/shop" },
+  { title: "Christmas", href: "/christmas" },
+  { title: "Gallery", href: "/gallery" },
   { title: "Pre-Order", href: "/preorder" },
   { title: "Services", href: "/services" },
   { title: "About", href: "/about" },

@@ -1,16 +1,18 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, MessageCircle } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 import { getFeaturedProducts, getNewArrivals } from "@/lib/queries/products";
 import { pageMetadata } from "@/lib/seo";
-import { getFestiveSeason } from "@/lib/season";
+import { getFestiveSeason, shopWeekday } from "@/lib/season";
+import { ChristmasSection } from "@/components/home/christmas-section";
 import { Button } from "@/components/ui/button";
 import { PageHeader } from "@/components/shared/page-header";
 import { SectionHeading } from "@/components/shared/section-heading";
 import { ContactBanner } from "@/components/shared/contact-banner";
 import { ProductGrid } from "@/components/shop/product-grid";
 import { CutoffTable, RegionLinks, locationWhatsappHref } from "@/components/locations/location-blocks";
+import { WhatsAppIcon } from "@/components/shared/whatsapp-icon";
 
 export const revalidate = 300;
 
@@ -62,10 +64,12 @@ export default async function ChristmasPage() {
             target="_blank"
             rel="noreferrer noopener"
           >
-            <MessageCircle /> Order on WhatsApp
+            <WhatsAppIcon /> Order on WhatsApp
           </a>
         </Button>
       </PageHeader>
+
+      {season ? <ChristmasSection initialWeekday={shopWeekday()} /> : null}
 
       <section className="section">
         <div className="container">

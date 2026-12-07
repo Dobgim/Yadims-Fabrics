@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight, Banknote, Check, MapPin, MessageCircle, Phone, Truck } from "lucide-react";
+import { ArrowRight, Banknote, Check, MapPin, Phone, Truck } from "lucide-react";
 
 import { siteConfig } from "@/config/site";
 import {
@@ -31,6 +31,7 @@ import {
   locationWhatsappHref,
 } from "@/components/locations/location-blocks";
 import { QuartierOrder } from "@/components/locations/quartier-order";
+import { WhatsAppIcon } from "@/components/shared/whatsapp-icon";
 
 export const revalidate = 300;
 export const dynamicParams = false;
@@ -130,7 +131,7 @@ export default async function LocationPage({
         <div className="flex flex-wrap gap-3">
           <Button asChild variant="luxe" size="lg">
             <a href={locationWhatsappHref(location)} target="_blank" rel="noreferrer noopener">
-              <MessageCircle /> Order on WhatsApp
+              <WhatsAppIcon /> Order on WhatsApp
             </a>
           </Button>
           <Button asChild variant="outline" size="lg">

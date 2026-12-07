@@ -5,6 +5,7 @@ import { useReducedMotion } from "framer-motion";
 
 import { cn } from "@/lib/utils";
 import { brand } from "@/data/images";
+import { prefersLightMedia } from "@/lib/connection";
 
 interface BackgroundVideoProps {
   src?: string;
@@ -34,7 +35,7 @@ export function BackgroundVideo({
 
   React.useEffect(() => {
     const el = wrapperRef.current;
-    if (!el || reduceMotion) return;
+    if (!el || reduceMotion || prefersLightMedia()) return;
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {

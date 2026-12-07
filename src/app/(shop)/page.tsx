@@ -21,7 +21,11 @@ import { SectionHeading } from "@/components/shared/section-heading";
 import { WhyChooseUs } from "@/components/shared/why-choose-us";
 import { ContactBanner } from "@/components/shared/contact-banner";
 import { Reveal } from "@/components/shared/reveal";
-import { FestiveBanner, RegionLinks } from "@/components/locations/location-blocks";
+import { RegionLinks } from "@/components/locations/location-blocks";
+import { ChristmasSection } from "@/components/home/christmas-section";
+import { GalleryPreview, InstagramStrip } from "@/components/home/gallery-preview";
+import { getShowcasePhotos } from "@/lib/queries/showcase";
+import { getFestiveSeason, shopWeekday } from "@/lib/season";
 import { QuartierOrder } from "@/components/locations/quartier-order";
 
 export const revalidate = 300;
@@ -38,6 +42,8 @@ export default async function HomePage() {
       getProductsByCollectionSlug("premium", 3),
     ]);
 
+  const showcase = await getShowcasePhotos();
+
   const weddingCollection = collections.find((c) => c.slug === "wedding");
   const laceCollection = collections.find((c) => c.slug === "stone-lace");
 
@@ -51,7 +57,7 @@ export default async function HomePage() {
   return (
     <>
       <Hero />
-      <FestiveBanner />
+      {getFestiveSeason() ? <ChristmasSection initialWeekday={shopWeekday()} /> : null}
 
       {/* ----------------------------------- Order from your quartier */}
       <section className="py-12 md:py-16">
@@ -189,6 +195,10 @@ export default async function HomePage() {
         </div>
       </section>
       ) : null}
+
+      {/* ------------------------------------------------- Gallery */}
+      <GalleryPreview items={showcase.slice(0, 12)} total={showcase.length} />
+      <InstagramStrip />
 
       {/* ------------------------------------------ All ten regions */}
       <section className="section">

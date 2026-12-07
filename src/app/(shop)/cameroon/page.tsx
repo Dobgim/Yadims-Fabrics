@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { MessageCircle } from "lucide-react";
+
 
 import { pageMetadata } from "@/lib/seo";
 import { getFestiveSeason } from "@/lib/season";
@@ -13,6 +13,7 @@ import {
   RegionLinks,
   locationWhatsappHref,
 } from "@/components/locations/location-blocks";
+import { WhatsAppIcon } from "@/components/shared/whatsapp-icon";
 
 export const revalidate = 300;
 
@@ -36,7 +37,7 @@ export default function CameroonPage() {
       >
         <Button asChild variant="luxe" size="lg">
           <a href={locationWhatsappHref()} target="_blank" rel="noreferrer noopener">
-            <MessageCircle /> Order on WhatsApp
+            <WhatsAppIcon /> Order on WhatsApp
           </a>
         </Button>
       </PageHeader>

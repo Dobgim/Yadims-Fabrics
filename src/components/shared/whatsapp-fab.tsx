@@ -2,12 +2,13 @@
 
 import { usePathname } from "next/navigation";
 import { motion } from "framer-motion";
-import { MessageCircle } from "lucide-react";
+
 
 import { siteConfig } from "@/config/site";
 import { locations } from "@/data/locations";
 import { luxeEase } from "@/lib/motion";
 import { whatsappLink } from "@/lib/utils";
+import { WhatsAppIcon } from "@/components/shared/whatsapp-icon";
 
 /**
  * The shop takes every order on WhatsApp, so this button is on screen from
@@ -40,7 +41,7 @@ export function WhatsAppFab() {
     >
       <span className="relative grid h-7 w-7 place-items-center">
         <span className="absolute inset-0 rounded-full bg-white/30 animate-ping" aria-hidden />
-        <MessageCircle className="h-6 w-6" aria-hidden />
+        <WhatsAppIcon className="h-6 w-6" aria-hidden />
       </span>
       <span className="text-sm font-semibold">Order on WhatsApp</span>
     </motion.a>

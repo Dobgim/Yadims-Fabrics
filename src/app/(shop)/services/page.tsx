@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Check, MessageCircle } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import * as Icons from "lucide-react";
 
 import { pageMetadata } from "@/lib/seo";
@@ -13,6 +13,7 @@ import { SectionHeading } from "@/components/shared/section-heading";
 import { Reveal } from "@/components/shared/reveal";
 import { WhyChooseUs } from "@/components/shared/why-choose-us";
 import { ContactBanner } from "@/components/shared/contact-banner";
+import { WhatsAppIcon } from "@/components/shared/whatsapp-icon";
 
 export const metadata: Metadata = pageMetadata({
   title: "Wholesale Fabric, Aso-Ebi & Bridal Fabric Services",
@@ -122,7 +123,7 @@ export default function ServicesPage() {
                         target="_blank"
                         rel="noreferrer noopener"
                       >
-                        <MessageCircle /> Enquire
+                        <WhatsAppIcon /> Enquire
                       </a>
                     </Button>
                     <Button asChild variant="outline">

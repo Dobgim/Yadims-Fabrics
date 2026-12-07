@@ -10,6 +10,11 @@ import { luxeEase } from "@/lib/motion";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import type { GalleryItemRow } from "@/types/database";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import { siteConfig } from "@/config/site";
+import { whatsappLink } from "@/lib/utils";
+import { WhatsAppIcon } from "@/components/shared/whatsapp-icon";
 
 const aspectClass = {
   portrait: "aspect-[3/4]",
@@ -18,7 +23,7 @@ const aspectClass = {
 } as const;
 
 interface MasonryGalleryProps {
-  items: GalleryItemRow[];
+  items: (GalleryItemRow & { href?: string })[];
   categories: readonly string[];
 }
 
@@ -153,6 +158,31 @@ export function MasonryGallery({ items, categories }: MasonryGalleryProps) {
                   {(lightbox ?? 0) + 1} / {visible.length}
                 </p>
               </figcaption>
+
+              {/* Every photo can be ordered from: ask about this one. */}
+              <div className="mt-4 flex flex-wrap gap-3">
+                <a
+                  href={whatsappLink(
+                    siteConfig.contact.whatsapp,
+                    `Hello YADIMS — I saw "${active.title}" in your gallery and would like to order it. ${
+                      active.href ? `${siteConfig.url}${active.href}` : `${siteConfig.url}/gallery`
+                    }`,
+                  )}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  className="inline-flex h-11 items-center gap-2 rounded-full bg-[#25D366] px-5 text-sm font-semibold text-white"
+                >
+                  <WhatsAppIcon className="h-4 w-4" /> Order this on WhatsApp
+                </a>
+                {active.href ? (
+                  <Link
+                    href={active.href}
+                    className="inline-flex h-11 items-center gap-2 rounded-full bg-white/15 px-5 text-sm font-medium text-white backdrop-blur hover:bg-white/25"
+                  >
+                    See this fabric <ArrowRight className="h-4 w-4" />
+                  </Link>
+                ) : null}
+              </div>
 
               <Button
                 variant="glass"

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Heart, MessageCircle } from "lucide-react";
+import { Heart } from "lucide-react";
 
 import { siteConfig } from "@/config/site";
 import { whatsappLink } from "@/lib/utils";
@@ -10,6 +10,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { ProductGrid } from "@/components/shop/product-grid";
 import { useStore } from "@/components/providers/store-provider";
 import type { ProductRow } from "@/types/database";
+import { WhatsAppIcon } from "@/components/shared/whatsapp-icon";
 
 export function WishlistView({ products }: { products: ProductRow[] }) {
   const { wishlist, hydrated } = useStore();
@@ -67,7 +68,7 @@ export function WishlistView({ products }: { products: ProductRow[] }) {
         <div className="flex flex-wrap gap-2">
           <Button asChild variant="luxe" size="sm">
             <a href={enquireAll} target="_blank" rel="noreferrer noopener">
-              <MessageCircle /> Ask about {saved.length === 1 ? "it" : `all ${saved.length}`} on WhatsApp
+              <WhatsAppIcon /> Ask about {saved.length === 1 ? "it" : `all ${saved.length}`} on WhatsApp
             </a>
           </Button>
           <Button asChild variant="outline" size="sm">

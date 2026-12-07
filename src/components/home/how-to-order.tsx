@@ -1,11 +1,12 @@
 import Link from "next/link";
-import { ArrowRight, Handshake, MessageCircle, Search, Truck } from "lucide-react";
+import { ArrowRight, Handshake, Search, Truck } from "lucide-react";
 
 import { siteConfig } from "@/config/site";
 import { whatsappLink } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/shared/reveal";
 import { SectionHeading } from "@/components/shared/section-heading";
+import { WhatsAppIcon } from "@/components/shared/whatsapp-icon";
 
 /**
  * There is no cart or checkout, which is exactly what makes a first-time
@@ -19,7 +20,7 @@ const steps = [
     body: "Browse the shop online, save the ones you like, or come and handle the cloth at Tam-Tam.",
   },
   {
-    icon: MessageCircle,
+    icon: WhatsAppIcon,
     title: "Message us on WhatsApp",
     body: "Tap “Enquire” on any fabric. The message is written for you — name, colour and length included.",
   },
@@ -76,7 +77,7 @@ export function HowToOrder() {
               target="_blank"
               rel="noreferrer noopener"
             >
-              <MessageCircle /> Start on WhatsApp
+              <WhatsAppIcon /> Start on WhatsApp
             </a>
           </Button>
           <Button asChild variant="outline" size="lg">

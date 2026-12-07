@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { MessageCircle } from "lucide-react";
+
 
 import { pageMetadata } from "@/lib/seo";
 import { faqGroups } from "@/data/content";
@@ -16,6 +16,7 @@ import {
 import { PageHeader } from "@/components/shared/page-header";
 import { Reveal } from "@/components/shared/reveal";
 import { FaqJsonLd } from "@/components/seo/json-ld";
+import { WhatsAppIcon } from "@/components/shared/whatsapp-icon";
 
 export const metadata: Metadata = pageMetadata({
   title: "Fabric Buying FAQs – Delivery, Lace & Wholesale",
@@ -78,7 +79,7 @@ export default function FaqsPage() {
                     target="_blank"
                     rel="noreferrer noopener"
                   >
-                    <MessageCircle /> WhatsApp us
+                    <WhatsAppIcon /> WhatsApp us
                   </a>
                 </Button>
                 <Button asChild variant="outline">

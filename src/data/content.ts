@@ -8,6 +8,7 @@
 
 export const galleryCategories = [
   "All",
+  "Fabrics",
   "Store",
   "Fabric Displays",
   "New Stock",

@@ -1,11 +1,12 @@
 import Link from "next/link";
-import { ArrowRight, MessageCircle, Phone } from "lucide-react";
+import { ArrowRight, Phone } from "lucide-react";
 
 import { siteConfig } from "@/config/site";
 import { whatsappLink } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { BackgroundVideo } from "@/components/shared/background-video";
 import { OpenStatus } from "@/components/shared/open-status";
+import { WhatsAppIcon } from "@/components/shared/whatsapp-icon";
 
 export function ContactBanner() {
   return (
@@ -42,7 +43,7 @@ export function ContactBanner() {
               target="_blank"
               rel="noreferrer noopener"
             >
-              <MessageCircle /> Message on WhatsApp
+              <WhatsAppIcon /> Message on WhatsApp
             </a>
           </Button>
 
