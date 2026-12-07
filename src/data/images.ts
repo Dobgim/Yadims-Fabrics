@@ -29,6 +29,13 @@ export const brand = {
   heroVideo: "/brand/hero-dresses.mp4",
   /** A frame of the film, shown while it loads. */
   heroPoster: "/brand/hero-dresses-poster.jpg",
+  /**
+   * Christmas section photo: a red-and-gold decorated tree with wrapped gifts.
+   * Photo by Lisett Kruusimäe on Pexels (pexels.com/photo/14387639; Pexels
+   * License: free for commercial use, no attribution required). Seasonal mood
+   * only — not presented as anything the shop sells.
+   */
+  christmasTree: "/brand/christmas-tree.jpg",
 } as const;
 
 /** Shown wherever a photograph has not been uploaded yet. */

@@ -12,7 +12,8 @@ import { WhatsAppIcon } from "@/components/shared/whatsapp-icon";
 
 /**
  * The shop takes every order on WhatsApp, so this button is on screen from
- * the first second and opens WhatsApp in one tap. (It used to wait for the
+ * the first second and opens WhatsApp in one tap. Just the round WhatsApp
+ * logo, so it covers as little of the page as possible. (It used to wait for the
  * visitor to scroll and then need a second tap — many phone visitors never
  * scroll, so they never saw it.)
  */
@@ -34,16 +35,19 @@ export function WhatsAppFab() {
       target="_blank"
       rel="noreferrer noopener"
       aria-label="Order on WhatsApp"
+      title="Order on WhatsApp"
       initial={{ opacity: 0, scale: 0.8, y: 16 }}
       animate={{ opacity: 1, scale: 1, y: 0 }}
       transition={{ duration: 0.45, delay: 0.8, ease: luxeEase }}
-      className="fixed bottom-5 right-4 z-40 flex h-14 items-center gap-2.5 rounded-full bg-[#25D366] pl-4 pr-5 text-white shadow-lift transition-transform duration-300 hover:scale-105 active:scale-95 sm:bottom-8 sm:right-8"
+      className="group fixed bottom-5 right-4 z-40 flex items-center sm:bottom-8 sm:right-8"
     >
-      <span className="relative grid h-7 w-7 place-items-center">
-        <span className="absolute inset-0 rounded-full bg-white/30 animate-ping" aria-hidden />
-        <WhatsAppIcon className="h-6 w-6" aria-hidden />
+      {/* Label slides out on hover (mouse only) — the round logo alone takes no room */}
+      <span className="pointer-events-none mr-3 hidden translate-x-2 rounded-full bg-white px-4 py-2 text-sm font-semibold text-brand-900 opacity-0 shadow-lift transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100 md:block">
+        Order on WhatsApp
       </span>
-      <span className="text-sm font-semibold">Order on WhatsApp</span>
+      <span className="grid h-14 w-14 place-items-center rounded-full bg-[#25D366] text-white shadow-lift transition-transform duration-300 group-hover:scale-110 group-active:scale-95">
+        <WhatsAppIcon className="h-8 w-8" />
+      </span>
     </motion.a>
   );
 }
