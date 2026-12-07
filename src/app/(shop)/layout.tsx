@@ -3,6 +3,7 @@ import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 import { AnnouncementBar } from "@/components/layout/announcement-bar";
 import { WhatsAppFab } from "@/components/shared/whatsapp-fab";
+import { WelcomePopup } from "@/components/shared/welcome-popup";
 import { ScrollProgress } from "@/components/shared/scroll-progress";
 
 // Re-render storefront pages at least hourly so the seasonal (Christmas /
@@ -24,6 +25,7 @@ export default async function StorefrontLayout({ children }: { children: React.R
       </main>
       <Footer />
       <WhatsAppFab />
+      <WelcomePopup />
     </div>
   );
 }

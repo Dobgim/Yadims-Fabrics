@@ -35,7 +35,7 @@ export default function CameroonPage() {
         description="One shop in Yaoundé, customers in every region. Message us on WhatsApp from anywhere in Cameroon — we send photos and video of the real fabric, agree the price, and deliver to your town."
         breadcrumbs={[{ name: "Delivery across Cameroon", href: "/cameroon" }]}
       >
-        <Button asChild variant="luxe" size="lg">
+        <Button asChild variant="luxe" size="lg" className="bg-[#25D366] text-white hover:bg-[#1EBE5A]">
           <a href={locationWhatsappHref()} target="_blank" rel="noreferrer noopener">
             <WhatsAppIcon /> Order on WhatsApp
           </a>

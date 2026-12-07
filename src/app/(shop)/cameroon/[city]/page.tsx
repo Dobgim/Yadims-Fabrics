@@ -129,12 +129,12 @@ export default async function LocationPage({
         ]}
       >
         <div className="flex flex-wrap gap-3">
-          <Button asChild variant="luxe" size="lg">
+          <Button asChild variant="luxe" size="lg" className="bg-[#25D366] text-white hover:bg-[#1EBE5A]">
             <a href={locationWhatsappHref(location)} target="_blank" rel="noreferrer noopener">
               <WhatsAppIcon /> Order on WhatsApp
             </a>
           </Button>
-          <Button asChild variant="outline" size="lg">
+          <Button asChild variant="glass" size="lg">
             <a href={siteConfig.contact.phoneHref}>
               <Phone /> {siteConfig.contact.phone}
             </a>

@@ -58,7 +58,7 @@ export default async function ChristmasPage() {
         description="Lace, beaded lace, brocade and matched family cloth for the festive season — sent from our Yaoundé shop to every region of Cameroon. Tailors are busy in December, so order your fabric early."
         breadcrumbs={[{ name: "Christmas fabrics", href: "/christmas" }]}
       >
-        <Button asChild variant="luxe" size="lg">
+        <Button asChild variant="luxe" size="lg" className="bg-[#25D366] text-white hover:bg-[#1EBE5A]">
           <a
             href={locationWhatsappHref(undefined, " for Christmas")}
             target="_blank"

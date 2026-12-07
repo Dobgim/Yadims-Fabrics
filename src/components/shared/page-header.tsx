@@ -4,6 +4,21 @@ import { ChevronRight } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 import { BreadcrumbJsonLd } from "@/components/seo/json-ld";
+import { brand } from "@/data/images";
+import { getShowcasePhotos } from "@/lib/queries/showcase";
+
+/**
+ * A photograph for a header that was not given one: one of the shop's own
+ * fabric or gallery photos, chosen by the page title so each page keeps the
+ * same picture and neighbouring pages differ. Falls back to the gown still.
+ */
+async function pickHeaderImage(seed: string): Promise<string> {
+  const photos = await getShowcasePhotos().catch(() => []);
+  if (!photos.length) return brand.heroPoster;
+  let hash = 0;
+  for (const ch of seed) hash = (hash * 31 + ch.charCodeAt(0)) >>> 0;
+  return photos[hash % photos.length].image_url;
+}
 
 interface Crumb {
   name: string;
@@ -22,10 +37,11 @@ interface PageHeaderProps {
 }
 
 /**
- * Shared page masthead. With an `image` it renders as a dark editorial banner;
- * without one it falls back to a quiet, typographic header on the page canvas.
+ * Shared page masthead: a dark editorial banner over a photograph. Pages that
+ * pass no `image` get one of the shop's own photos (never a plain white
+ * header — the owner wants every page to show cloth).
  */
-export function PageHeader({
+export async function PageHeader({
   eyebrow,
   title,
   description,
@@ -35,7 +51,8 @@ export function PageHeader({
   className,
   children,
 }: PageHeaderProps) {
-  const dark = Boolean(image);
+  const background = image ?? (await pickHeaderImage(title));
+  const dark = true;
   const centered = align === "center";
   const crumbs: Crumb[] = [{ name: "Home", href: "/" }, ...breadcrumbs];
 
@@ -47,12 +64,21 @@ export function PageHeader({
         className,
       )}
     >
-      {image ? (
-        <>
-          <Image src={image} alt="" fill sizes="100vw" className="-z-10 object-cover" aria-hidden />
-          <div className="absolute inset-0 -z-10 bg-brand-900/80" aria-hidden />
-        </>
-      ) : null}
+      <Image
+        src={background}
+        alt=""
+        fill
+        priority
+        sizes="100vw"
+        className="-z-10 object-cover"
+        aria-hidden
+      />
+      {/* Deep green on the text side, letting the cloth show through on the other */}
+      <div
+        className="absolute inset-0 -z-10 bg-gradient-to-r from-brand-900/95 via-brand-900/75 to-brand-900/35"
+        aria-hidden
+      />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-brand-900/60 to-transparent" aria-hidden />
 
       <div
         className={cn(
