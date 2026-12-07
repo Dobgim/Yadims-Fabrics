@@ -19,7 +19,6 @@ import { brand, shopPhotos } from "@/data/images";
 import { SilkBackdrop } from "@/components/home/silk-backdrop";
 import { Button } from "@/components/ui/button";
 import { whatsappLink } from "@/lib/utils";
-import { prefersLightMedia } from "@/lib/connection";
 import { WhatsAppIcon } from "@/components/shared/whatsapp-icon";
 
 /**
@@ -90,20 +89,11 @@ const DUST = [
   { left: "94%", bottom: "20%", size: 4, duration: "18s", delay: "12s", drift: "-10px" },
 ];
 
-const noopSubscribe = () => () => {};
-
 export function Hero() {
   const reduceMotion = useReducedMotion();
   const { scrollYProgress } = useScroll();
   const [photoLoaded, setPhotoLoaded] = React.useState(false);
   const [videoReady, setVideoReady] = React.useState(false);
-  // The film is only mounted after hydration, and never on data-saver or slow
-  // connections — the drape and live silk beneath already look finished.
-  const allowVideo = React.useSyncExternalStore(
-    noopSubscribe,
-    () => !prefersLightMedia(),
-    () => false,
-  );
 
   const bgY = useTransform(scrollYProgress, [0, 0.4], ["0%", reduceMotion ? "0%" : "14%"]);
   const bgScale = useTransform(scrollYProgress, [0, 0.4], [1, reduceMotion ? 1 : 1.14]);
@@ -152,7 +142,7 @@ export function Hero() {
           3, the gown film. The live silk beneath covers its loading time.
           Skipped under reduced motion, where the live silk holds a still frame.
         */}
-        {!reduceMotion && allowVideo ? (
+        {!reduceMotion ? (
           <video
             src={VIDEO}
             poster={POSTER}
