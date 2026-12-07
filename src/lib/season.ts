@@ -202,3 +202,32 @@ export const FESTIVE_OFFER = {
   text: "Special Christmas prices, ask for yours on WhatsApp",
   textFr: "Prix spéciaux de Noël, demandez sur WhatsApp",
 };
+
+/**
+ * The New Year greeting for the welcome pop-up. In December it looks ahead
+ * ("Shop with us into 2027"); in the first half of January it wishes a happy
+ * New Year. The year is computed, so it never needs editing.
+ */
+export function newYearGreeting(now = new Date()):
+  | { year: number; ahead: boolean; title: string; titleFr: string }
+  | null {
+  const { year, month, day } = shopToday(now);
+  if (month === 12) {
+    const next = year + 1;
+    return {
+      year: next,
+      ahead: true,
+      title: `Shop with us into ${next} and be satisfied`,
+      titleFr: `Entrez en ${next} avec YADIMS Fabrics`,
+    };
+  }
+  if (month === 1 && day <= 15) {
+    return {
+      year,
+      ahead: false,
+      title: `Happy New Year ${year}! Start the year in style with YADIMS Fabrics`,
+      titleFr: `Bonne année ${year} ! Commencez l'année avec élégance`,
+    };
+  }
+  return null;
+}

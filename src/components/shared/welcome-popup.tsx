@@ -4,11 +4,11 @@ import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, Gift, X } from "lucide-react";
+import { ArrowRight, Gift, Sparkles, X } from "lucide-react";
 
 import { siteConfig } from "@/config/site";
 import { brand } from "@/data/images";
-import { getFestiveSeason } from "@/lib/season";
+import { getFestiveSeason, newYearGreeting } from "@/lib/season";
 import { luxeEase } from "@/lib/motion";
 import { whatsappLink } from "@/lib/utils";
 import { WhatsAppIcon } from "@/components/shared/whatsapp-icon";
@@ -66,9 +66,12 @@ export function WelcomePopup() {
   }, [open, close]);
 
   const season = getFestiveSeason();
+  const newYear = newYearGreeting();
   const whatsappHref = whatsappLink(
     siteConfig.contact.whatsapp,
-    "Hello YADIMS, I am on your website and would like to order fabric. Please send me photos and prices.",
+    newYear?.ahead
+      ? `Hello YADIMS, I am on your website and would like to order fabric for Christmas and the New Year ${newYear.year}. Please send me photos and prices.`
+      : "Hello YADIMS, I am on your website and would like to order fabric. Please send me photos and prices.",
   );
 
   return (
@@ -99,7 +102,7 @@ export function WelcomePopup() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 60 }}
             transition={{ duration: 0.55, ease: luxeEase }}
-            className="pointer-events-auto relative overflow-hidden rounded-4xl bg-brand-900 text-white shadow-2xl md:w-[30rem]"
+            className="pointer-events-auto relative max-h-[calc(100svh-1.5rem)] overflow-y-auto rounded-4xl bg-brand-900 text-white shadow-2xl md:w-[30rem]"
           >
             {/* Gold sheen across the top */}
             <div
@@ -147,6 +150,23 @@ export function WelcomePopup() {
                     ? "Christmas orders are open, order early"
                     : "New Year orders are open"}
                 </p>
+              ) : null}
+
+              {/* New Year banner: big gold year, then the invitation */}
+              {newYear ? (
+                <div className="relative mx-auto mt-5 overflow-hidden rounded-3xl border border-gold-400/40 bg-gradient-to-br from-gold-400/20 via-gold-400/5 to-transparent px-5 py-4">
+                  <Sparkles className="absolute left-3 top-3 h-4 w-4 text-gold-300" aria-hidden />
+                  <Sparkles className="absolute bottom-3 right-3 h-3.5 w-3.5 text-gold-300/70" aria-hidden />
+                  <p className="font-display text-5xl leading-none text-gold-300 [text-shadow:0_0_24px_rgba(245,215,122,0.45)] sm:text-6xl">
+                    {newYear.year}
+                  </p>
+                  <p className="mt-2 font-display text-lg leading-snug text-white">
+                    {newYear.title}
+                  </p>
+                  <p lang="fr" className="mt-1 text-xs italic text-white/60">
+                    {newYear.titleFr}
+                  </p>
+                </div>
               ) : null}
 
               <div className="mt-6 flex flex-col gap-2.5">
