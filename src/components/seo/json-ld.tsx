@@ -235,3 +235,39 @@ export function LocationServiceJsonLd({ location }: { location: Location }) {
     />
   );
 }
+
+/** An article in the Fabric Guide, published by the store. */
+export function ArticleJsonLd({
+  slug,
+  headline,
+  description,
+  published,
+  image,
+}: {
+  slug: string;
+  headline: string;
+  description: string;
+  published: string;
+  image: string;
+}) {
+  const url = `${siteConfig.url}/guides/${slug}`;
+  return (
+    <JsonLd
+      data={{
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "@id": `${url}#article`,
+        headline,
+        description,
+        url,
+        mainEntityOfPage: url,
+        datePublished: published,
+        dateModified: published,
+        inLanguage: "en",
+        image: image.startsWith("http") ? image : `${siteConfig.url}${image}`,
+        author: { "@id": `${siteConfig.url}/#store` },
+        publisher: { "@id": `${siteConfig.url}/#store` },
+      }}
+    />
+  );
+}

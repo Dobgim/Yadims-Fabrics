@@ -67,6 +67,7 @@ export const footerNav = {
     { title: "Our Story", href: "/about" },
     { title: "Services", href: "/services" },
     { title: "Delivery Across Cameroon", href: "/cameroon" },
+    { title: "Fabric Guide", href: "/guides" },
     { title: "Contact", href: "/contact" },
   ],
   care: [

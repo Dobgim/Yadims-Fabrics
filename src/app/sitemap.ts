@@ -3,6 +3,7 @@ import type { MetadataRoute } from "next";
 import { siteConfig } from "@/config/site";
 import { legalSlugs } from "@/data/legal";
 import { locations } from "@/data/locations";
+import { guides } from "@/data/guides";
 import { DEFAULT_OG_IMAGE } from "@/lib/seo";
 import { getAllProducts, getCollections } from "@/lib/queries/products";
 
@@ -29,6 +30,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       { url: `${base}/contact`, changeFrequency: "monthly", priority: 0.7 },
       { url: `${base}/christmas`, changeFrequency: "daily", priority: 0.9 },
       { url: `${base}/cameroon`, changeFrequency: "weekly", priority: 0.9 },
+      { url: `${base}/guides`, changeFrequency: "weekly", priority: 0.8 },
     ] satisfies MetadataRoute.Sitemap
   ).map((entry) => ({ ...entry, lastModified: now }));
 
@@ -38,6 +40,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...staticRoutes,
     // One page per region of Cameroon, so "fabric Douala", "tissu Bafoussam"
     // and the rest each have a page that answers them.
+    ...guides.map((guide) => ({
+      url: `${base}/guides/${guide.slug}`,
+      lastModified: new Date(guide.published),
+      changeFrequency: "monthly" as const,
+      priority: 0.75,
+    })),
     ...locations.map((location) => ({
       url: `${base}/cameroon/${location.slug}`,
       lastModified: now,

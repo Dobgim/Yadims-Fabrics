@@ -25,6 +25,7 @@ import { RegionLinks } from "@/components/locations/location-blocks";
 import { ChristmasSection } from "@/components/home/christmas-section";
 import { GalleryPreview, InstagramStrip } from "@/components/home/gallery-preview";
 import { getShowcasePhotos } from "@/lib/queries/showcase";
+import { guides } from "@/data/guides";
 import { getFestiveSeason, shopWeekday } from "@/lib/season";
 import { QuartierOrder } from "@/components/locations/quartier-order";
 
@@ -199,6 +200,43 @@ export default async function HomePage() {
       {/* ------------------------------------------------- Gallery */}
       <GalleryPreview items={showcase.slice(0, 12)} total={showcase.length} />
       <InstagramStrip />
+
+      {/* --------------------------------------------- Fabric Guide */}
+      <section className="section bg-secondary/50">
+        <div className="container">
+          <SectionHeading
+            eyebrow="Guide du tissu · Fabric Guide"
+            title="Answers before you buy"
+            description="How many yards you need, which lace to choose, how to organise aso-ebi, and more."
+            action={
+              <Button asChild variant="outline">
+                <Link href="/guides">
+                  All guides <ArrowRight />
+                </Link>
+              </Button>
+            }
+            className="mb-12"
+          />
+          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {guides.map((guide) => (
+              <li key={guide.slug}>
+                <Link
+                  href={`/guides/${guide.slug}`}
+                  className="group flex h-full flex-col rounded-3xl border border-border bg-card p-6 transition-all duration-500 ease-luxe hover:-translate-y-1 hover:shadow-lift"
+                >
+                  <span className="font-display text-lg leading-snug">{guide.headline}</span>
+                  <span lang="fr" className="mt-1 text-xs italic text-muted-foreground">
+                    {guide.titleFr}
+                  </span>
+                  <span className="mt-4 inline-flex items-center gap-1.5 text-sm text-brand-600 transition-transform duration-500 ease-luxe group-hover:translate-x-1">
+                    Read <ArrowRight className="h-3.5 w-3.5" />
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
 
       {/* ------------------------------------------ All ten regions */}
       <section className="section">
