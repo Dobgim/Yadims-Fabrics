@@ -1,5 +1,6 @@
 import { siteConfig } from "@/config/site";
 import { deliveryCopy, locations, type Location } from "@/data/locations";
+import { hasPublicPrice } from "@/lib/commerce";
 import type { ProductRow } from "@/types/database";
 import { DEFAULT_OG_IMAGE, HOME_DESCRIPTION, SEO_BRAND, SEO_KEYWORDS, productDescription } from "@/lib/seo";
 
@@ -147,9 +148,16 @@ export function ProductJsonLd({ product }: { product: ProductRow }) {
         offers: {
           "@type": "Offer",
           url: `${siteConfig.url}/shop/${product.slug}`,
-          // No price. It is agreed per customer on WhatsApp and is not
-          // published, so none is asserted here. Availability still tells
-          // search engines the fabric is in stock and enquirable.
+          // A price only when public prices are switched on (see
+          // lib/commerce.ts): it must match what the page shows. Otherwise
+          // none is asserted; availability still says the fabric is in stock.
+          ...(hasPublicPrice(product)
+            ? {
+                price: Number(product.price),
+                priceCurrency: product.currency || "XAF",
+                itemCondition: "https://schema.org/NewCondition",
+              }
+            : {}),
           availability:
             product.stock_quantity > 0
               ? "https://schema.org/InStock"

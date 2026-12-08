@@ -180,9 +180,8 @@ export const productSchema = z.object({
   sku: optionalText(40),
   short_description: optionalText(200),
   description: optionalText(6000),
-  // Prices are agreed with the customer over WhatsApp and are not shown on the
-  // site, so the editor no longer asks for one. The column stays (NOT NULL) and
-  // defaults to 0 for any row the form does not set.
+  // Price per unit, in the product's currency. Shown publicly only when
+  // NEXT_PUBLIC_SHOW_PRICES is on (lib/commerce.ts); 0 means not set.
   price: z.coerce.number().min(0).default(0),
   compare_at_price: optionalNumber,
   currency: z.string().trim().min(3).max(3).default("XAF"),

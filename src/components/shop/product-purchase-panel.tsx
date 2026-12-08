@@ -13,6 +13,7 @@ import { ShareFabric } from "@/components/shop/share-fabric";
 import { useStore } from "@/components/providers/store-provider";
 import type { ProductRow } from "@/types/database";
 import { WhatsAppIcon } from "@/components/shared/whatsapp-icon";
+import { publicPriceLabel } from "@/lib/commerce";
 
 /**
  * The panel beside a fabric. The shop sells by enquiry — the customer picks a
@@ -42,8 +43,13 @@ export function ProductPurchasePanel({ product }: { product: ProductRow }) {
     depositPercent: deposit,
   });
 
+  const priceLabel = publicPriceLabel(product);
+
   return (
     <div className="space-y-7">
+      {priceLabel ? (
+        <p className="font-display text-3xl text-brand-700 dark:text-brand-200">{priceLabel}</p>
+      ) : null}
       {preorder ? (
         <p className="inline-flex items-center gap-2 rounded-full bg-gold-100 px-3.5 py-1.5 text-xs font-medium text-brand-900 dark:bg-gold-400/20 dark:text-gold-200">
           <Clock className="h-3.5 w-3.5" aria-hidden />

@@ -162,10 +162,10 @@ export function ProductForm({
       </FormSection>
 
       <FormSection
-        title="Stock & origin"
-        description="Prices are agreed with each customer on WhatsApp, so there is none here. Just set how the cloth is sold, how much is on the bolt, and where it comes from."
+        title="Price, stock & origin"
+        description="Set how the cloth is sold, its price, how much is on the bolt, and where it comes from. The price is only shown on the website when public prices are switched on; it is also what Google Merchant Center uses."
       >
-        <div className="grid gap-5 sm:grid-cols-3">
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           <Field label="Sold by" htmlFor="unit" error={err("unit")}>
             <SelectField id="unit" name="unit" defaultValue={product?.unit ?? "yard"}>
               {UNITS.map((unit) => (
@@ -174,6 +174,23 @@ export function ProductForm({
                 </option>
               ))}
             </SelectField>
+          </Field>
+
+          <Field
+            label="Price per unit (FCFA)"
+            htmlFor="price"
+            error={err("price")}
+            hint="For one yard (or one of whatever it is sold by). Leave 0 if not set."
+          >
+            <Input
+              id="price"
+              name="price"
+              type="number"
+              min={0}
+              step={50}
+              defaultValue={product?.price ?? 0}
+              inputMode="numeric"
+            />
           </Field>
 
           <Field

@@ -3,6 +3,7 @@
 import * as React from "react";
 import { SafeImage as Image } from "@/components/shared/safe-image";
 import Link from "next/link";
+import { publicPriceLabel } from "@/lib/commerce";
 import { motion } from "framer-motion";
 import { Eye, Heart } from "lucide-react";
 
@@ -67,6 +68,11 @@ export function ProductCard({ product, view = "grid", priority, className }: Pro
                   {product.name}
                 </Link>
               </h3>
+              {publicPriceLabel(product) ? (
+                <p className="text-sm font-semibold text-brand-700 dark:text-brand-200">
+                  {publicPriceLabel(product)}
+                </p>
+              ) : null}
               <p className="line-clamp-2 text-sm leading-relaxed text-muted-foreground">
                 {product.short_description}
               </p>
@@ -181,6 +187,11 @@ export function ProductCard({ product, view = "grid", priority, className }: Pro
               {product.name}
             </Link>
           </h3>
+          {publicPriceLabel(product) ? (
+            <p className="text-sm font-semibold text-brand-700 dark:text-brand-200">
+              {publicPriceLabel(product)}
+            </p>
+          ) : null}
           <ColorDots colors={product.colors} />
           {product.short_description ? (
             <p className="mt-auto line-clamp-2 pt-2 text-sm leading-relaxed text-muted-foreground">
